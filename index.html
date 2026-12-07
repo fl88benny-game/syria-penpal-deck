@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨越邊界的溫柔｜敘利亞筆友與難民議題</title>
+  <!-- 線上時載入 Noto 字體；離線投影會自動退回 PingFang TC／微軟正黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================
+       策展雜誌風設計系統
+       單一設計畫布 1600×900：由 JS 等比例縮放，投影與平板皆不需捲動。
+       ========================================================== */
+    :root {
+      --paper:#F8F5F0; --paper-deep:#F1ECE4; --card:#FFFDFA;
+      --ink:#2C2A29; --ink-soft:#4A4643; --muted:#6F6862;
+      --olive:#4A6B5D; --olive-dark:#3A5649; --olive-soft:#E5ECE6; --olive-line:#B9C9BF;
+      --terra:#C86D51; --terra-dark:#A0513A; --terra-soft:#F6E5DC;
+      --line:#E5DED4;
+      /* 舊變數名稱保留給行內樣式使用 */
+      --teal:var(--olive); --gold:var(--terra); --white:var(--card);
+      --shadow-sm:0 1px 2px rgba(44,42,41,.05),0 4px 14px rgba(44,42,41,.06);
+      --shadow-md:0 2px 6px rgba(44,42,41,.05),0 14px 34px rgba(44,42,41,.09);
+      --shadow-lg:0 6px 14px rgba(44,42,41,.07),0 28px 60px rgba(44,42,41,.16);
+      --ease:cubic-bezier(.22,.61,.36,1);
+      --spring:cubic-bezier(.34,1.4,.64,1);
+      --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+      --serif:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+    }
+    * { box-sizing:border-box; }
+    html,body { margin:0; width:100%; height:100%; overflow:hidden; }
+    body { background:#1E1C1B; color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    button { color:inherit; font:inherit; cursor:pointer; }
+    button:focus-visible,a:focus-visible { outline:3px solid var(--terra); outline-offset:5px; }
+    button:disabled { opacity:.25; cursor:default; }
+    a { color:var(--olive); text-underline-offset:3px; }
+    a:hover { color:var(--terra); }
+    #viewport { position:fixed; inset:0; overflow:hidden; }
+    #deck { position:absolute; width:1600px; height:900px; overflow:hidden; overflow:clip; transform-origin:top left; touch-action:pan-y;
+      background:
+        radial-gradient(circle at 6% 112%, rgba(200,109,81,.06) 0 190px, transparent 191px),
+        radial-gradient(ellipse at 50% 0%, #FCFAF6 0%, transparent 65%),
+        var(--paper);
+      box-shadow:0 30px 80px rgba(0,0,0,.35); }
+    /* 右上角裝飾：雙層同心弧，呼應「跨越邊界」 */
+    #deck::before { content:""; position:absolute; width:620px; height:620px; right:-330px; top:-400px; border:70px solid var(--olive-soft); border-radius:50%; pointer-events:none; opacity:.85; }
+    #deck::after { content:""; position:absolute; width:300px; height:300px; right:-150px; top:-210px; border:2px solid rgba(200,109,81,.35); border-radius:50%; pointer-events:none; }
+
+    /* ---------- 頂部進度與資訊列 ---------- */
+    .progress-track { position:absolute; top:0; left:0; width:100%; height:6px; background:rgba(74,107,93,.12); z-index:10; }
+    #progress { height:100%; width:10%; background:linear-gradient(90deg,var(--olive) 0%,var(--olive) 70%,var(--terra) 100%); border-radius:0 6px 6px 0; transition:width .6s var(--ease); }
+    .topbar { position:absolute; top:26px; left:100px; right:100px; height:44px; display:flex; justify-content:space-between; align-items:center; gap:20px; z-index:4; }
+    .brand { display:inline-flex; align-items:center; gap:12px; font-size:16px; font-weight:700; letter-spacing:4px; color:var(--ink-soft); }
+    .brand::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--terra); box-shadow:16px 0 0 -2px var(--olive); margin-right:16px; }
+    .top-actions { display:flex; align-items:center; gap:22px; }
+    #counter { font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:3px; color:var(--ink-soft); }
+    .outline-button { border:1.5px solid var(--olive-line); background:rgba(255,253,250,.7); border-radius:999px; padding:9px 22px; font-size:16px; font-weight:600; color:var(--olive-dark); transition:background .25s var(--ease),color .25s var(--ease),border-color .25s,transform .2s var(--ease),box-shadow .25s; }
+    .outline-button:hover { background:var(--olive); color:#fff; border-color:var(--olive); box-shadow:0 6px 18px rgba(74,107,93,.28); transform:translateY(-1px); }
+    .outline-button:active { transform:translateY(0) scale(.97); box-shadow:none; }
+
+    /* ---------- 投影片與過場動畫 ---------- */
+    .slide { display:none; position:absolute; inset:102px 100px 98px; }
+    .slide.active { display:block; animation:slideIn .65s var(--ease) both; }
+    /* 內容逐層浮現：眉標 → 標題 → 導言 → 主內容 */
+    .slide.active > * { animation:riseIn .7s var(--ease) both; }
+    .slide.active > :nth-child(1) { animation-delay:.04s; }
+    .slide.active > :nth-child(2) { animation-delay:.10s; }
+    .slide.active > :nth-child(3) { animation-delay:.16s; }
+    .slide.active > :nth-child(4) { animation-delay:.22s; }
+    .slide.active > :nth-child(5) { animation-delay:.28s; }
+    .slide.active > :nth-child(n+6) { animation-delay:.32s; }
+    @keyframes slideIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes riseIn { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+    @keyframes fadeSwap { from { opacity:0; transform:translateY(10px) scale(.99); } to { opacity:1; transform:none; } }
+
+    /* ---------- 字級層次（投影優先） ---------- */
+    .eyebrow { display:flex; align-items:center; gap:14px; margin:0 0 14px; color:var(--terra); font-size:16px; font-weight:700; letter-spacing:3.5px; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:34px; height:2px; background:var(--terra); flex:none; }
+    .eyebrow .tag { letter-spacing:1px; text-transform:none; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-family:var(--serif); font-size:78px; font-weight:700; line-height:1.15; letter-spacing:2px; margin-bottom:22px; color:var(--ink); }
+    h2 { font-size:44px; font-weight:900; line-height:1.28; margin-bottom:12px; letter-spacing:.5px; color:var(--ink); }
+    h3 { font-size:27px; font-weight:700; line-height:1.4; margin-bottom:12px; color:var(--ink); }
+    p { font-size:23px; line-height:1.65; margin-bottom:16px; color:var(--ink-soft); }
+    strong { color:var(--ink); }
+    .intro { color:var(--muted); font-size:22px; line-height:1.6; margin-bottom:26px; }
+    .tag { display:inline-flex; align-items:center; padding:6px 14px; border-radius:999px; background:var(--olive-soft); color:var(--olive-dark); font-size:16px; font-weight:700; letter-spacing:.5px; line-height:1.4; vertical-align:middle; }
+    .tag.warm { background:var(--terra-soft); color:var(--terra-dark); }
+    .small { font-size:17px; line-height:1.6; color:var(--muted); }
+    .note { position:relative; border-left:4px solid var(--terra); border-radius:0 14px 14px 0; padding:14px 20px; background:linear-gradient(90deg,#F5EBE3,#F7F1EA); font-size:18px; line-height:1.65; color:var(--ink-soft); }
+    .note strong { color:var(--terra-dark); }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:38px; }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:28px; box-shadow:var(--shadow-md); }
+    .list { margin:0; padding-left:28px; font-size:22px; line-height:1.75; color:var(--ink-soft); }
+    .list li { margin-bottom:8px; padding-left:6px; }
+    .list li::marker { color:var(--terra); font-weight:700; }
+
+    /* ---------- 照片框 ---------- */
+    .photo { position:relative; display:block; margin:0; background:var(--paper-deep); border-radius:22px; overflow:hidden; min-width:0; box-shadow:var(--shadow-md); isolation:isolate; }
+    .photo img { display:block; width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--ease); }
+    .photo:hover img { transform:scale(1.035); }
+    .photo figcaption { position:absolute; bottom:0; left:0; right:0; padding:36px 22px 15px; background:linear-gradient(180deg,rgba(28,26,25,0) 0%,rgba(28,26,25,.55) 45%,rgba(28,26,25,.82) 100%); color:#fff; font-size:17px; font-weight:500; line-height:1.4; letter-spacing:.5px; }
+
+    /* 缺圖備援：設計稿中的「待置入相框」——裁切角標、圖示、主題與檔名標籤 */
+    .photo.missing {
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:22px 26px 46px; text-align:center;
+      box-shadow:inset 0 0 0 1px rgba(74,107,93,.18);
+      background:
+        linear-gradient(var(--olive),var(--olive)) top 14px left 14px / 22px 2px no-repeat,
+        linear-gradient(var(--olive),var(--olive)) top 14px left 14px / 2px 22px no-repeat,
+        linear-gradient(var(--olive),var(--olive)) top 14px right 14px / 22px 2px no-repeat,
+        linear-gradient(var(--olive),var(--olive)) top 14px right 14px / 2px 22px no-repeat,
+        linear-gradient(var(--olive),var(--olive)) bottom 14px left 14px / 22px 2px no-repeat,
+        linear-gradient(var(--olive),var(--olive)) bottom 14px left 14px / 2px 22px no-repeat,
+        linear-gradient(var(--olive),var(--olive)) bottom 14px right 14px / 22px 2px no-repeat,
+        linear-gradient(var(--olive),var(--olive)) bottom 14px right 14px / 2px 22px no-repeat,
+        repeating-linear-gradient(-45deg,rgba(74,107,93,.05) 0 1.5px,transparent 1.5px 13px),
+        linear-gradient(160deg,#F4EFE8,#ECE5DA);
+      outline:1.5px dashed rgba(74,107,93,.32); outline-offset:-26px;
+      transition:box-shadow .3s var(--ease),outline-color .3s;
+    }
+    .photo.missing:hover { outline-color:rgba(200,109,81,.6); box-shadow:inset 0 0 0 1px rgba(200,109,81,.3),var(--shadow-sm); }
+    .photo.missing img { display:none; }
+    .photo.missing::before {
+      content:attr(data-topic); position:relative; z-index:1; max-width:92%;
+      padding-top:74px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%234A6B5D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23FFFDFA' stroke='%23D6E0D9' stroke-width='1.5'/%3E%3Crect x='17' y='21' width='30' height='23' rx='3'/%3E%3Ccircle cx='26' cy='29' r='2.6'/%3E%3Cpath d='M47 38l-8-8-14 14'/%3E%3Cpath d='M45 15v8M41 19h8' stroke='%23C86D51'/%3E%3C/svg%3E") top center / 60px 60px no-repeat;
+      font-size:21px; font-weight:700; line-height:1.45; color:var(--ink-soft); letter-spacing:.5px;
+    }
+    .photo.missing::after {
+      content:attr(data-file); position:relative; z-index:1; max-width:92%; overflow-wrap:anywhere;
+      padding:5px 14px 5px 32px; border-radius:999px; border:1px solid var(--olive-line); color:var(--olive-dark);
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C86D51' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M4 1.5h5.5L13 5v9.5H4z'/%3E%3Cpath d='M9.5 1.5V5H13'/%3E%3C/svg%3E") 12px center / 14px no-repeat, var(--card);
+      font:500 15px/1.4 ui-monospace,"SF Mono",Consolas,monospace; letter-spacing:.2px; box-shadow:0 2px 6px rgba(44,42,41,.06);
+    }
+    .photo.missing figcaption { padding:0 20px 36px; background:transparent; color:var(--muted); font-size:14px; font-weight:500; letter-spacing:1px; }
+    .photo.missing figcaption::before { content:"待置入 · "; color:var(--terra); font-weight:700; }
+    /* 小尺寸相框：縮小圖示，避免擠壓 */
+    .culture-top .photo.missing, .school-photo.missing, .ngo-photo.missing { gap:8px; padding:14px 20px 36px; outline-offset:-12px; }
+    .culture-top .photo.missing::before, .school-photo.missing::before, .ngo-photo.missing::before { padding-top:50px; background-size:42px 42px; font-size:18px; }
+    .culture-top .photo.missing::after, .school-photo.missing::after, .ngo-photo.missing::after { font-size:13px; padding:3px 12px 3px 28px; background-position:10px center,0 0; }
+    .culture-top .photo.missing figcaption, .school-photo.missing figcaption, .ngo-photo.missing figcaption { padding-bottom:20px; font-size:13px; }
+
+    /* ---------- 左右導覽與底部 ---------- */
+    .nav-arrow { position:absolute; top:calc(50% - 30px); width:56px; height:56px; display:flex; align-items:center; justify-content:center; padding:0 0 4px; border:1px solid var(--line); border-radius:50%; background:rgba(255,253,250,.92); color:var(--olive-dark); font-size:34px; line-height:1; z-index:5; box-shadow:var(--shadow-sm); transition:background .25s var(--ease),color .25s,transform .25s var(--ease),box-shadow .25s,opacity .25s; }
+    .nav-arrow:not(:disabled):hover { background:var(--olive); color:#fff; border-color:var(--olive); box-shadow:0 10px 24px rgba(74,107,93,.32); }
+    #prev:not(:disabled):hover { transform:translateX(-3px); } #next:not(:disabled):hover { transform:translateX(3px); }
+    .nav-arrow:not(:disabled):active { transform:scale(.92) !important; }
+    .nav-arrow:disabled { opacity:0; pointer-events:none; }
+    #prev { left:22px; } #next { right:22px; }
+    .footer { position:absolute; left:100px; right:100px; height:44px; display:flex; align-items:center; justify-content:space-between; gap:24px; border-top:1px solid var(--line); padding-top:14px; box-sizing:content-box; bottom:16px; }
+    .footer-hint { font-size:15px; color:var(--muted); letter-spacing:.5px; width:330px; }
+    #dots { display:flex; gap:4px; align-items:center; }
+    .dot { height:30px; min-width:26px; border:0; padding:0 6px; background:transparent; border-radius:999px; display:flex; align-items:center; justify-content:center; }
+    .dot::after { content:""; display:block; width:10px; height:10px; background:#CFC6BA; border-radius:999px; transition:width .45s var(--ease),background .3s,transform .2s var(--ease); }
+    .dot:hover::after { background:var(--terra); transform:scale(1.25); }
+    .dot:active::after { transform:scale(.85); }
+    .dot[aria-current="step"]::after { width:34px; background:var(--olive); transform:none; }
+    #section-label { display:flex; align-items:center; justify-content:flex-end; gap:10px; font-size:16px; font-weight:700; width:330px; text-align:right; color:var(--olive-dark); letter-spacing:1px; }
+    #section-label::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--terra); }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* ---------- 共用按鈕 ---------- */
+    .solid-button { display:inline-flex; align-items:center; justify-content:center; gap:16px; border:0; padding:17px 30px; border-radius:999px; background:var(--olive); color:#fff; text-decoration:none; font-size:21px; font-weight:700; letter-spacing:1px; box-shadow:0 10px 24px rgba(74,107,93,.3); transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s; }
+    .solid-button span { display:inline-block; transition:transform .3s var(--spring); }
+    .solid-button:hover { background:var(--olive-dark); color:#fff; transform:translateY(-2px); box-shadow:0 16px 32px rgba(74,107,93,.36); }
+    .solid-button:hover span { transform:translateX(5px); }
+    .solid-button:active { transform:translateY(0) scale(.97); box-shadow:0 4px 10px rgba(74,107,93,.3); }
+
+    /* 01 封面 */
+    .cover-layout { display:grid; grid-template-columns:1.1fr 1fr; gap:64px; height:100%; align-items:center; }
+    .cover-layout h1 { position:relative; padding-bottom:22px; }
+    .cover-layout h1::after { content:""; position:absolute; left:2px; bottom:0; width:88px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--terra) 0 60%,var(--olive) 60%); }
+    .cover-layout .photo { height:620px; border-radius:140px 28px 28px 28px; box-shadow:26px 26px 0 -4px var(--terra-soft),var(--shadow-lg); }
+    .cover-layout .photo.missing::before { font-size:24px; }
+    .cover-sub { display:inline-block; font-size:22px; font-weight:700; color:var(--olive-dark); background:var(--olive-soft); padding:6px 16px; border-radius:10px; margin-bottom:18px; }
+    .cover-label { margin-top:28px; font-size:17px; letter-spacing:2px; color:var(--muted); }
+
+    /* 02 時間軸 */
+    .timeline { display:grid; grid-template-columns:repeat(4,1fr); gap:26px; position:relative; margin-top:42px; }
+    .timeline::before { content:""; position:absolute; top:54px; left:0; right:0; height:0; border-top:2px dashed var(--olive-line); }
+    .phase { border:1px solid var(--line); background:var(--card); border-radius:24px; text-align:left; padding:30px 28px; height:350px; position:relative; overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s; }
+    .phase::after { content:""; position:absolute; top:0; left:0; right:0; height:5px; background:var(--olive); transform:scaleX(0); transform-origin:left; transition:transform .45s var(--ease); }
+    .phase:nth-child(4)::after { background:var(--terra); }
+    .phase:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); border-color:transparent; }
+    .phase:hover::after { transform:scaleX(1); }
+    .phase:active { transform:translateY(-3px) scale(.985); box-shadow:var(--shadow-md); }
+    .phase-number { display:flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:50%; background:var(--olive); color:#fff; margin-bottom:22px; font-size:19px; font-weight:700; box-shadow:0 0 0 6px var(--card),0 0 0 7px var(--olive-line); transition:transform .4s var(--spring); }
+    .phase:nth-child(4) .phase-number { background:var(--terra); box-shadow:0 0 0 6px var(--card),0 0 0 7px #E9C3B5; }
+    .phase:hover .phase-number { transform:scale(1.1) rotate(-6deg); }
+    .phase h3 { margin-top:16px; font-size:28px; }
+    .phase p { font-size:20px; line-height:1.65; color:var(--muted); }
+    .phase .jump { position:absolute; left:28px; bottom:26px; color:var(--olive); font-size:17px; font-weight:700; letter-spacing:.5px; transition:color .25s,letter-spacing .35s var(--ease); }
+    .phase:hover .jump { color:var(--terra); letter-spacing:2px; }
+
+    /* 03 翻卡 */
+    .culture-top { display:grid; grid-template-columns:1.4fr 1fr; gap:36px; margin-top:20px; }
+    .culture-top p strong { color:var(--terra-dark); }
+    .culture-top .photo { height:208px; }
+    .flip-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:20px; }
+    .flip { border:0; padding:0; background:transparent; perspective:1400px; height:231px; text-align:left; }
+    .flip-inner { display:block; position:relative; width:100%; height:100%; transition:transform .8s var(--ease); transform-style:preserve-3d; }
+    .flip:hover .flip-inner { transform:translateY(-6px); }
+    .flip[aria-pressed="true"] .flip-inner { transform:rotateY(180deg); }
+    .flip[aria-pressed="true"]:hover .flip-inner { transform:translateY(-6px) rotateY(180deg); }
+    .flip:active .flip-inner { transform:scale(.97); transition-duration:.15s; }
+    .flip[aria-pressed="true"]:active .flip-inner { transform:scale(.97) rotateY(180deg); }
+    .face { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:26px 28px; border:1px solid var(--line); background:var(--card); border-radius:22px; backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:var(--shadow-sm); transition:box-shadow .35s var(--ease); overflow:hidden; }
+    .flip:hover .face { box-shadow:var(--shadow-lg); }
+    .flip-grid .face.front::after { content:""; position:absolute; right:-46px; bottom:-46px; width:130px; height:130px; border-radius:50%; border:16px solid var(--terra-soft); pointer-events:none; transition:transform .5s var(--ease); }
+    .flip-grid .flip:hover .face.front::after { transform:scale(1.15); }
+    .face.back { transform:rotateY(180deg); background:linear-gradient(150deg,var(--olive) 0%,var(--olive-dark) 100%); border-color:transparent; color:#fff; }
+    .face.back strong { color:#fff; }
+    .face.back .description { color:rgba(255,255,255,.88); }
+    .face strong { display:block; font-size:29px; font-weight:900; margin:8px 0; }
+    .face .description { font-size:21px; line-height:1.6; color:var(--ink-soft); }
+    .face .mini { font-size:15px; font-weight:700; letter-spacing:2.5px; color:var(--terra); }
+    .face .mini:last-child { margin-top:10px; color:var(--olive); letter-spacing:1px; transition:transform .3s var(--ease); }
+    .flip:hover .face .mini:last-child { transform:translateX(6px); }
+
+    /* 04 戰前／戰後 */
+    .war-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:42px; margin-top:20px; }
+    .war-grid h3 { color:var(--olive-dark); }
+    .compare-photo { height:395px; }
+    .compare-photo:not([hidden]) { animation:fadeSwap .55s var(--ease) both; }
+    .segmented { display:inline-flex; gap:4px; margin-bottom:16px; padding:5px; background:var(--paper-deep); border:1px solid var(--line); border-radius:999px; }
+    .segmented button { padding:9px 26px; font-size:19px; font-weight:600; border:0; background:transparent; border-radius:999px; color:var(--muted); transition:background .3s var(--ease),color .25s,box-shadow .3s,transform .15s; }
+    .segmented button:hover { color:var(--ink); background:rgba(255,255,255,.7); }
+    .segmented button:active { transform:scale(.96); }
+    .segmented button[aria-pressed="true"] { background:var(--olive); color:#fff; box-shadow:0 4px 12px rgba(74,107,93,.3); }
+    .caption-text { margin:14px 0 0; font-size:18px; color:var(--ink-soft); font-weight:500; }
+
+    /* 05 3D 明信片 */
+    .postcard-grid { display:grid; grid-template-columns:1.55fr 1fr; gap:38px; margin-top:20px; }
+    #postcard { width:100%; height:430px; perspective:1800px; }
+    #postcard .face { padding:30px 26px 26px; border-radius:14px; background:#FFFDF8; box-shadow:var(--shadow-md); }
+    /* 航空信封斜紋邊 */
+    #postcard .face.front::before { content:""; position:absolute; top:0; left:0; right:0; height:8px; background:repeating-linear-gradient(-45deg,var(--terra) 0 14px,#FFFDF8 14px 22px,var(--olive) 22px 36px,#FFFDF8 36px 44px); }
+    #postcard:hover .face { box-shadow:var(--shadow-lg); }
+    #postcard:hover .flip-inner { transform:translateY(-6px) rotateX(2deg); }
+    #postcard[aria-pressed="true"]:hover .flip-inner { transform:translateY(-6px) rotateY(180deg) rotateX(-2deg); }
+    #postcard .face.back { padding:14px; background:#FFFDF8; border-color:var(--line); }
+    .post-front-grid { display:grid; grid-template-columns:1.25fr .85fr; gap:26px; height:100%; align-items:center; }
+    .letter { font-family:Georgia,"Times New Roman",var(--serif); font-size:22px; line-height:1.7; color:var(--ink-soft); }
+    .letter strong { font-size:25px; font-style:italic; color:var(--olive-dark); }
+    .letter .wish { color:var(--terra-dark); font-style:italic; font-weight:700; font-size:21px; }
+    .post-front-grid .photo { height:305px; border-radius:8px; box-shadow:0 2px 8px rgba(44,42,41,.1); transform:rotate(1.5deg); }
+    .post-front-grid .photo.missing::before { font-size:18px; padding-top:58px; background-size:48px 48px; }
+    .post-front-grid .photo.missing::after { font-size:12px; padding:3px 10px 3px 26px; background-position:9px center,0 0; }
+    .post-back-photo { height:100%; border-radius:8px; }
+    #postcard-side { font-weight:600; color:var(--olive-dark) !important; }
+    .postcard-grid .list strong { color:var(--terra-dark); }
+    .ngo-photo { height:200px; margin-top:18px; }
+
+    /* 06 學校與挑戰 */
+    .school-grid { display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:20px; }
+    .school-table { width:100%; border-collapse:separate; border-spacing:0; background:var(--card); border-radius:18px; overflow:hidden; font-size:19px; box-shadow:var(--shadow-sm); border:1px solid var(--line); }
+    .school-table th,.school-table td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); line-height:1.4; }
+    .school-table tbody tr:last-child th,.school-table tbody tr:last-child td { border-bottom:0; }
+    .school-table thead th { background:var(--olive); color:#fff; font-weight:700; letter-spacing:.5px; }
+    .school-table tbody th { color:var(--olive-dark); background:var(--olive-soft); }
+    .school-table tbody td:last-child { color:var(--terra-dark); font-weight:500; }
+    .school-table tbody tr { transition:background .2s; }
+    .school-table tbody tr:hover td { background:#FBF6F0; }
+    .school-photo { height:175px; margin-top:18px; }
+    .challenge { border:1px solid var(--line); background:var(--card); border-radius:16px; margin-bottom:10px; overflow:hidden; box-shadow:0 1px 2px rgba(44,42,41,.04); transition:box-shadow .3s var(--ease),border-color .3s; position:relative; }
+    .challenge::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--terra); transform:scaleY(0); transition:transform .35s var(--ease); }
+    .challenge:has(button[aria-expanded="true"]) { box-shadow:var(--shadow-md); border-color:transparent; }
+    .challenge:has(button[aria-expanded="true"])::before { transform:scaleY(1); }
+    .challenge:hover { box-shadow:var(--shadow-sm); }
+    .challenge button { width:100%; border:0; background:transparent; display:flex; justify-content:space-between; align-items:center; text-align:left; padding:14px 20px; font-size:22px; font-weight:700; transition:background .2s,color .2s; }
+    .challenge button:hover { background:#FBF7F2; color:var(--olive-dark); }
+    .challenge button:active { background:var(--olive-soft); }
+    .challenge button[aria-expanded="true"] { color:var(--olive-dark); }
+    .challenge button span:last-child { display:flex; align-items:center; justify-content:center; flex:none; width:34px; height:34px; border-radius:50%; background:var(--olive-soft); font-size:22px; color:var(--olive-dark); transition:background .25s,color .25s,transform .35s var(--ease); }
+    .challenge button:hover span:last-child { transform:rotate(90deg); }
+    .challenge button[aria-expanded="true"] span:last-child { background:var(--terra); color:#fff; transform:none; }
+    .challenge-body { padding:0 22px 16px; font-size:19px; line-height:1.65; color:var(--ink-soft); }
+    .challenge-body:not([hidden]) { animation:fadeSwap .4s var(--ease) both; }
+
+    /* 07 逃亡路線；此為示意節點，不代表精確地理位置。 */
+    .route-layout { display:grid; grid-template-columns:1.45fr .75fr; gap:36px; margin-top:20px; }
+    .route-track { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; position:relative; padding-top:16px; }
+    .route-track::before { content:""; position:absolute; top:46px; left:12%; right:12%; border-top:3px dashed rgba(200,109,81,.5); }
+    .route-node { border:0; background:transparent; position:relative; text-align:center; padding:0 5px; border-radius:16px; }
+    .route-node .num { display:flex; width:60px; height:60px; margin:0 auto 15px; border-radius:50%; align-items:center; justify-content:center; background:var(--card); border:2px solid var(--olive-line); font-size:22px; font-weight:700; color:var(--olive-dark); box-shadow:0 0 0 6px var(--paper); transition:transform .35s var(--spring),background .3s,border-color .3s,color .3s,box-shadow .35s var(--ease); }
+    .route-node:hover .num { transform:translateY(-4px) scale(1.08); border-color:var(--terra); color:var(--terra); box-shadow:0 0 0 6px var(--paper),0 10px 20px rgba(44,42,41,.12); }
+    .route-node:active .num { transform:scale(.92); }
+    .route-node[aria-pressed="true"] .num { background:var(--olive); color:#fff; border-color:var(--olive); box-shadow:0 0 0 6px var(--paper),0 0 0 10px rgba(74,107,93,.22),0 10px 22px rgba(74,107,93,.3); animation:nodePulse 2.4s ease-out infinite; }
+    .route-node[aria-pressed="true"]:hover .num { color:#fff; }
+    @keyframes nodePulse { 0%,100% { box-shadow:0 0 0 6px var(--paper),0 0 0 10px rgba(74,107,93,.22),0 10px 22px rgba(74,107,93,.3); } 50% { box-shadow:0 0 0 6px var(--paper),0 0 0 16px rgba(74,107,93,.08),0 10px 22px rgba(74,107,93,.3); } }
+    .route-node strong { font-size:20px; display:block; transition:color .25s; }
+    .route-node[aria-pressed="true"] strong { color:var(--olive-dark); }
+    .route-node small { display:block; font-size:16px; margin-top:6px; color:var(--muted); }
+    .route-detail { margin-top:24px; min-height:260px; padding:28px 32px; border-left:6px solid var(--olive); }
+    .route-detail p { font-size:23px; line-height:1.7; margin-bottom:0; }
+    .backpack-photo { height:290px; }
+    .prompt { padding:22px 26px; margin-top:20px; background:linear-gradient(150deg,var(--olive),var(--olive-dark)); border-radius:20px; color:#fff; box-shadow:0 12px 26px rgba(74,107,93,.28); }
+    .prompt h3 { color:#F3D6CB; letter-spacing:1px; }
+    .prompt p { font-size:22px; margin:0; color:#fff; }
+
+    /* 08 分頁 */
+    .tabs { display:flex; gap:8px; margin:24px 0 24px; padding:6px; background:var(--paper-deep); border:1px solid var(--line); border-radius:18px; }
+    .tab { flex:1; border:0; border-radius:13px; padding:14px 10px; background:transparent; font-size:20px; font-weight:600; color:var(--muted); transition:background .3s var(--ease),color .25s,box-shadow .3s,transform .15s; }
+    .tab:hover { background:rgba(255,253,250,.85); color:var(--ink); }
+    .tab:active { transform:scale(.97); }
+    .tab[aria-selected="true"] { background:var(--olive); color:#fff; box-shadow:0 6px 16px rgba(74,107,93,.3); }
+    .tab-panel { display:grid; grid-template-columns:1fr 1.05fr; gap:40px; align-items:center; }
+    .tab-panel:not([hidden]) { animation:fadeSwap .5s var(--ease) both; }
+    .tab-panel[hidden] { display:none; }
+    .extension-photo { height:365px; }
+    .tab-copy p { font-size:23px; line-height:1.7; }
+    .tab-copy .note { font-size:18px; }
+
+    /* 09 結語 */
+    .end-layout { display:grid; grid-template-columns:1.6fr .8fr; gap:56px; align-items:center; margin-top:34px; }
+    .value-path { display:flex; align-items:stretch; gap:16px; margin:26px 0; }
+    .value { flex:1; padding:20px 22px; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--olive); border-radius:4px 4px 18px 18px; box-shadow:var(--shadow-sm); transition:transform .3s var(--ease),box-shadow .3s; }
+    .value:nth-of-type(3) { border-top-color:var(--terra); }
+    .value:hover { transform:translateY(-5px); box-shadow:var(--shadow-md); }
+    .value strong { display:block; font-size:27px; font-weight:900; margin-bottom:8px; }
+    .value span { font-size:18px; color:var(--muted); line-height:1.65; }
+    .value-arrow { align-self:center; color:var(--terra); font-size:28px; }
+    .end-layout .note { border-radius:0 18px 18px 0; }
+    .resource-card { text-align:center; padding:30px 26px; background:var(--card); border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow-md); }
+    .qr-photo { width:270px; height:270px; margin:0 auto; background:#fff; border-radius:18px; box-shadow:0 0 0 1px var(--line); }
+    .qr-photo img { object-fit:contain; padding:12px; }
+    .qr-photo:hover img { transform:none; }
+    .resource-card h3 { margin-top:22px; color:var(--olive-dark); }
+
+    /* W1／W2 週次卡與 W3 新增區塊 */
+    .week-grid { display:grid; grid-template-columns:1fr 1.25fr .78fr; gap:24px; margin-top:16px; align-items:stretch; }
+    .week-card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px 24px 18px; box-shadow:var(--shadow-sm); transition:transform .3s var(--ease),box-shadow .3s; }
+    .week-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+    .week-card h3 { display:inline-block; margin:0 0 8px 10px; font-size:25px; vertical-align:middle; }
+    .week-card p { font-size:18px; line-height:1.55; margin-bottom:8px; }
+    .week-card p:last-child { margin-bottom:0; }
+    .week-card strong { color:var(--terra-dark); }
+    .week-no { display:inline-flex; align-items:center; justify-content:center; min-width:46px; height:30px; padding:0 10px; border-radius:999px; background:var(--olive); color:#fff; font-size:16px; font-weight:700; letter-spacing:1px; vertical-align:middle; }
+    .week-card .qa { font-family:Georgia,"Times New Roman",var(--serif); font-style:italic; color:var(--olive-dark); background:var(--olive-soft); border-radius:10px; padding:6px 12px; }
+    .week-key { color:var(--muted); font-size:17px !important; }
+    .week-grid .photo { height:auto; min-height:220px; }
+    #slide-4 .flip { height:200px; }
+    #slide-4 .flip-grid { margin-top:14px; }
+    .week-title { display:flex; align-items:center; gap:12px; margin-bottom:12px; color:var(--olive-dark); }
+    .rose-note { padding:10px 16px; margin-bottom:12px; border-radius:12px; background:var(--terra-soft); font-size:18px; line-height:1.55; color:var(--ink-soft); }
+    .rose-note strong { color:var(--terra-dark); margin-right:6px; }
+    .war-list { font-size:19px; line-height:1.55; }
+    .war-list li { margin-bottom:6px; }
+    .war-list strong { color:var(--olive-dark); }
+    .stat-row { display:flex; gap:14px; margin-top:12px; }
+    .stat { flex:1; padding:10px 16px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--terra); border-radius:12px; box-shadow:var(--shadow-sm); }
+    .stat span { display:block; font-size:15px; color:var(--muted); letter-spacing:1px; }
+    .stat strong { font-size:24px; font-weight:900; color:var(--terra-dark); }
+    .eyebrow { white-space:nowrap; }
+
+    /* ---------- 背景音樂控制 ---------- */
+    .music { position:relative; }
+    .music-button { display:inline-flex; align-items:center; gap:10px; border:1.5px solid var(--olive-line); background:rgba(255,253,250,.7); border-radius:999px; padding:8px 20px 8px 14px; font-size:16px; font-weight:600; color:var(--olive-dark); transition:background .25s var(--ease),color .25s,border-color .25s,transform .2s var(--ease),box-shadow .25s; }
+    .music-button:hover { border-color:var(--olive); box-shadow:0 6px 18px rgba(74,107,93,.18); transform:translateY(-1px); }
+    .music-button:active { transform:scale(.97); box-shadow:none; }
+    .music-icon { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:var(--olive-soft); flex:none; transition:background .25s; }
+    .music-icon .bars { display:none; align-items:flex-end; gap:2px; height:14px; }
+    .music-icon .bars i { display:block; width:3px; height:100%; border-radius:2px; background:currentColor; transform-origin:bottom; animation:eq 1s ease-in-out infinite; }
+    .music-icon .bars i:nth-child(2) { animation-delay:-.35s; } .music-icon .bars i:nth-child(3) { animation-delay:-.7s; } .music-icon .bars i:nth-child(4) { animation-delay:-.15s; }
+    @keyframes eq { 0%,100% { transform:scaleY(.3); } 50% { transform:scaleY(1); } }
+    .music-button[aria-pressed="true"] { background:var(--terra-soft); border-color:var(--terra); color:var(--terra-dark); }
+    .music-button[aria-pressed="true"] .music-icon { background:var(--terra); color:#fff; }
+    .music-button[aria-pressed="true"] .music-note { display:none; }
+    .music-button[aria-pressed="true"] .bars { display:inline-flex; }
+    .music.is-error .music-button { border-style:dashed; border-color:#D9C9BC; color:var(--muted); background:rgba(255,253,250,.5); }
+    .music.is-error .music-icon { background:var(--paper-deep); }
+    .music-panel { position:absolute; top:calc(100% + 10px); right:0; display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-md); font-size:15px; font-weight:600; color:var(--ink-soft); white-space:nowrap; opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s; z-index:20; }
+    .music-panel::before { content:""; position:absolute; top:-12px; left:0; right:0; height:12px; }
+    .music:hover .music-panel, .music:focus-within .music-panel { opacity:1; visibility:visible; transform:none; transition:opacity .25s var(--ease),transform .25s var(--ease); }
+    .music.is-error .music-panel { display:none; }
+    .music-panel input[type=range] { width:150px; accent-color:var(--olive); cursor:pointer; }
+    .music-panel output { min-width:42px; text-align:right; font-variant-numeric:tabular-nums; color:var(--olive-dark); }
+
+    /* ---------- Slide 2 即時互動文字雲 ---------- */
+    .wc-layout { display:grid; grid-template-columns:32fr 68fr; gap:30px; margin-top:20px; height:548px; }
+    .wc-side { display:flex; flex-direction:column; gap:14px; min-width:0; }
+    .wc-qr-card { display:flex; gap:20px; align-items:center; padding:20px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow-md); }
+    .wc-qr { position:relative; flex:none; width:180px; height:180px; border-radius:16px; background:#fff; box-shadow:inset 0 0 0 1px var(--line); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .wc-qr img { width:164px; height:164px; display:block; }
+    .wc-qr-hint { margin:0; padding:16px; font-size:15px; line-height:1.55; text-align:center; color:var(--muted);
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A6B5D' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Cpath d='M14 14h3v3M21 14v.01M14 21h.01M17 21h4v-4'/%3E%3C/svg%3E") top 18px center / 38px no-repeat;
+      padding-top:66px; }
+    .wc-qr-copy { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .wc-qr-copy strong { font-size:22px; font-weight:900; color:var(--olive-dark); }
+    .wc-qr-copy span { font-size:17px; line-height:1.5; color:var(--ink-soft); }
+    .wc-url { margin-top:4px; font:500 12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted); overflow-wrap:anywhere; }
+    .wc-url:empty { display:none; }
+    .wc-stats { display:flex; align-items:baseline; gap:12px; padding:14px 20px; border-radius:18px; background:var(--olive); color:rgba(255,255,255,.88); font-size:18px; font-weight:500; box-shadow:0 10px 24px rgba(74,107,93,.25); }
+    .wc-stats strong { font-size:34px; font-weight:900; color:#fff; margin:0 2px; font-variant-numeric:tabular-nums; display:inline-block; }
+    .wc-stats strong.bump { animation:bump .5s var(--spring); }
+    @keyframes bump { 0% { transform:scale(1); } 40% { transform:scale(1.25); color:#F6D3C6; } 100% { transform:scale(1); } }
+    .wc-divider { color:rgba(255,255,255,.4); }
+    .wc-presenter label { display:block; margin-bottom:6px; font-size:15px; font-weight:700; letter-spacing:1.5px; color:var(--terra); }
+    .wc-input-row { display:flex; gap:8px; }
+    .wc-input-row input { flex:1; min-width:0; height:52px; padding:0 18px; border:1.5px solid var(--olive-line); border-radius:14px; background:var(--card); font:500 19px var(--sans); color:var(--ink); transition:border-color .2s,box-shadow .2s; }
+    .wc-input-row input:focus { outline:none; border-color:var(--olive); box-shadow:0 0 0 4px rgba(74,107,93,.15); }
+    .wc-send { flex:none; width:52px; height:52px; border:0; border-radius:14px; background:var(--terra); color:#fff; font-size:26px; font-weight:700; box-shadow:0 6px 14px rgba(200,109,81,.3); transition:transform .2s var(--ease),background .2s; }
+    .wc-send:hover { background:var(--terra-dark); transform:translateY(-1px); }
+    .wc-send:active { transform:scale(.94); }
+    .wc-tools { display:flex; gap:10px; }
+    .wc-chip { padding:8px 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-size:15px; font-weight:600; color:var(--ink-soft); transition:border-color .2s,color .2s,transform .15s; }
+    .wc-chip:hover { border-color:var(--olive); color:var(--olive-dark); }
+    .wc-chip:active { transform:scale(.96); }
+    .wc-status { display:flex; align-items:center; gap:8px; margin:auto 0 0; font-size:14px; color:var(--muted); }
+    .wc-dot { width:8px; height:8px; border-radius:50%; background:#C9BFB3; flex:none; }
+    .wc-status.is-live .wc-dot { background:var(--olive); animation:livePulse 1.8s ease-out infinite; }
+    .wc-status.is-error .wc-dot { background:var(--terra); }
+    @keyframes livePulse { 0% { box-shadow:0 0 0 0 rgba(74,107,93,.5); } 100% { box-shadow:0 0 0 10px rgba(74,107,93,0); } }
+    .wc-canvas { position:relative; overflow:hidden; border-radius:28px; border:1px solid var(--line); box-shadow:var(--shadow-md);
+      background:radial-gradient(circle at 50% 50%, #FFFDFA 0%, #FBF7F1 60%, #F5EFE6 100%); }
+    .wc-canvas::before { content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(74,107,93,.12) 1px, transparent 1.2px); background-size:22px 22px; opacity:.6; pointer-events:none; }
+    .wc-word { position:absolute; left:0; top:0; white-space:nowrap; line-height:1.15; padding:0 6px; cursor:default; border-radius:10px; transition:left .7s var(--ease),top .7s var(--ease),font-size .7s var(--ease),background .2s,transform .25s var(--spring); }
+    .wc-word:hover { background:rgba(255,255,255,.9); transform:scale(1.06); z-index:2; box-shadow:var(--shadow-sm); }
+    .wc-word::after { content:attr(data-count); position:absolute; left:50%; bottom:calc(100% + 4px); transform:translate(-50%,4px); padding:3px 10px; border-radius:999px; background:var(--ink); color:#fff; font:700 13px/1.4 var(--sans); letter-spacing:.5px; opacity:0; pointer-events:none; transition:opacity .2s,transform .2s var(--ease); }
+    .wc-word:hover::after { opacity:1; transform:translate(-50%,0); }
+    .wc-word.is-new { animation:wordIn .8s var(--spring) both; }
+    @keyframes wordIn { from { opacity:0; transform:scale(.4); filter:blur(4px); } to { opacity:1; transform:none; filter:none; } }
+    .wc-empty { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; color:var(--muted); font-size:19px; pointer-events:none; transition:opacity .4s; }
+    .wc-empty strong { font-size:30px; font-weight:900; color:var(--olive-dark); letter-spacing:2px; }
+    .wc-empty-icon { font-size:64px; line-height:1; color:var(--olive-line); animation:floaty 3.5s ease-in-out infinite; }
+    @keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+    .wc-ellipsis i { font-style:normal; animation:blink 1.4s infinite both; }
+    .wc-ellipsis i:nth-child(2) { animation-delay:.2s; } .wc-ellipsis i:nth-child(3) { animation-delay:.4s; }
+    @keyframes blink { 0%,80%,100% { opacity:.2; } 40% { opacity:1; } }
+    .wc-canvas.has-words .wc-empty { opacity:0; }
+
+    /* ---------- 聽眾手機輸入頁（?mode=wordcloud） ---------- */
+    .audience { display:none; }
+    html.wc-mode, html.wc-mode body { overflow:auto; height:auto; min-height:100%; background:var(--paper); }
+    html.wc-mode #viewport { display:none; }
+    html.wc-mode .audience { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; padding:28px 20px 24px;
+      background:radial-gradient(circle at 110% -10%, var(--olive-soft) 0 180px, transparent 181px), radial-gradient(circle at -20% 110%, var(--terra-soft) 0 160px, transparent 161px), var(--paper); }
+    .aud-card { width:100%; max-width:440px; padding:30px 24px 26px; background:var(--card); border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow-lg); animation:riseIn .6s var(--ease) both; }
+    .aud-kicker { display:flex; align-items:center; gap:10px; margin:0 0 14px; font-size:14px; font-weight:700; letter-spacing:2px; color:var(--terra); }
+    .aud-kicker::before { content:""; width:24px; height:2px; background:var(--terra); }
+    .aud-title { font-family:var(--sans); font-size:25px; font-weight:900; line-height:1.45; letter-spacing:.5px; margin:0 0 22px; color:var(--ink); }
+    .aud-form input { width:100%; height:62px; padding:0 16px; border:2px solid var(--olive-line); border-radius:20px; background:#fff; font:500 20px var(--sans); color:var(--ink); -webkit-appearance:none; transition:border-color .2s,box-shadow .2s; }
+    .aud-form input::placeholder { color:#A89F95; font-size:14px; }
+    .aud-form input:focus { outline:none; border-color:var(--olive); box-shadow:0 0 0 5px rgba(74,107,93,.15); }
+    .aud-meta { display:flex; justify-content:space-between; margin:8px 4px 18px; font-size:13px; color:var(--muted); }
+    .aud-submit { width:100%; height:58px; border:0; border-radius:999px; background:var(--olive); color:#fff; font-size:19px; font-weight:700; letter-spacing:2px; box-shadow:0 10px 22px rgba(74,107,93,.3); transition:background .2s,transform .15s; }
+    .aud-submit:active { transform:scale(.97); }
+    .aud-submit:disabled { opacity:.6; }
+    .aud-feedback { min-height:48px; margin:18px 0 0; font-size:16px; line-height:1.55; text-align:center; color:var(--olive-dark); font-weight:600; }
+    .aud-feedback.is-error { color:var(--terra-dark); }
+    .aud-feedback.is-ok { animation:fadeSwap .4s var(--ease) both; }
+    .aud-foot { margin:22px 0 0; font-size:13px; letter-spacing:1px; color:var(--muted); }
+
+    [hidden] { display:none !important; }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+    @media print { html,body { overflow:visible; height:auto; background:white; } #viewport { position:static; overflow:visible; } #deck { position:static; transform:none !important; width:1600px; height:auto; overflow:visible; box-shadow:none; } #deck::before,#deck::after { display:none; } .slide { display:block !important; position:relative; inset:auto; width:1400px; height:700px; margin:100px; break-after:page; animation:none !important; } .slide > * { animation:none !important; } .topbar,.footer,.nav-arrow,.progress-track,.music { display:none; } }
+  </style>
+  <script>
+    // 必須在圖片載入前定義，離線缺圖時也能立即顯示備援。
+    // 同檔雙模式：網址含 ?mode=wordcloud 時顯示聽眾手機輸入頁
+    try { if (new URLSearchParams(location.search).get('mode') === 'wordcloud') document.documentElement.classList.add('wc-mode'); } catch (_) {}
+    function photoError(img) {
+      img.onerror = null;
+      img.closest('.photo').classList.add('missing');
+    }
+  </script>
+</head>
+<body>
+<div id="viewport">
+<main id="deck" aria-label="敘利亞筆友與難民議題國際教育課程簡報">
+  <div class="progress-track" role="progressbar" aria-label="簡報進度" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><div id="progress"></div></div>
+  <header class="topbar">
+    <span class="brand">國際教育 × 課程實踐</span>
+    <div class="top-actions"><span id="counter">01 / 10</span><div class="music" id="music"><button id="music-toggle" class="music-button" type="button" aria-pressed="false" aria-controls="music-panel" title="背景音樂（快捷鍵 M）"><span class="music-icon" aria-hidden="true"><svg class="music-note" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="bars"><i></i><i></i><i></i><i></i></span></span><span id="music-label">開啟音樂</span></button><div class="music-panel" id="music-panel"><label for="music-volume">音量</label><input id="music-volume" type="range" min="0" max="100" step="1" value="30" aria-label="背景音樂音量"><output id="music-volume-value" for="music-volume">30%</output></div><audio id="bgm" src="./seijakunohoshizora.mp3" loop preload="metadata"></audio></div><button id="fullscreen" class="outline-button" type="button">進入全螢幕</button></div>
+  </header>
+
+  <!-- Slide 1：封面。照片皆為相對路徑；將檔案放進同層 images 資料夾即可替換。 -->
+  <section class="slide active" id="slide-1" data-label="跨越邊界的溫柔" aria-labelledby="title-1">
+    <div class="cover-layout">
+      <div>
+        <p class="eyebrow">SYRIA PENPAL PROJECT</p>
+        <h1 id="title-1">跨越邊界的溫柔</h1>
+        <p style="font-size:35px;line-height:1.5;font-weight:700">敘利亞筆友與難民議題<br>國際教育課程</p>
+        <p class="cover-sub">7 週核心課程 × 4 週延伸公民行動</p>
+        <p class="intro">讓一張明信片，成為理解彼此的起點。</p>
+        <button class="solid-button" type="button" data-goto="2">展開課程地圖 <span aria-hidden="true">→</span></button>
+        <p class="cover-label">國際教育研習｜教師交流與課程分享</p>
+      </div>
+      <figure class="photo" data-topic="學生手繪明信片大合照" data-file="images/cover-hero.jpg">
+        <img src="images/cover-hero.jpg" alt="學生與手繪明信片的合照" onerror="photoError(this)">
+        <figcaption>讓學生的真實作品，成為故事的主角。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Slide 2：現場即時互動文字雲。聽眾以 ?mode=wordcloud 手機頁送出，資料經 Google Apps Script 同步。 -->
+  <section class="slide" id="slide-2" data-label="現場即時互動文字雲" aria-labelledby="title-wc" hidden>
+    <p class="eyebrow">LIVE WORD CLOUD / 現場即時互動</p>
+    <h2 id="title-wc">聽到「難民」的時候，你的第一個想法是什麼？</h2>
+    <div class="wc-layout">
+      <div class="wc-side">
+        <div class="wc-qr-card">
+          <div class="wc-qr" id="wc-qr"><img id="wc-qr-img" alt="掃描以開啟文字雲手機輸入頁的 QR Code" hidden><p id="wc-qr-hint" class="wc-qr-hint">上線至 GitHub Pages 後即會顯示掃碼 QR Code</p></div>
+          <div class="wc-qr-copy"><strong>拿出手機掃一掃</strong><span>輸入一個詞，<br>即時出現在大螢幕</span><code id="wc-url" class="wc-url"></code></div>
+        </div>
+        <div class="wc-stats" aria-live="polite"><span>已收集 <strong id="wc-total">0</strong> 則想法</span><span class="wc-divider" aria-hidden="true">/</span><span><strong id="wc-unique">0</strong> 個關鍵詞</span></div>
+        <form class="wc-presenter" id="wc-presenter" autocomplete="off">
+          <label for="wc-presenter-input">講者現場輸入</label>
+          <div class="wc-input-row"><input id="wc-presenter-input" type="text" maxlength="12" placeholder="輸入關鍵詞，按 Enter 送出" enterkeyhint="send"><button type="submit" class="wc-send" aria-label="加入文字雲">＋</button></div>
+        </form>
+        <div class="wc-tools"><button type="button" class="wc-chip" id="wc-demo">載入示範詞</button><button type="button" class="wc-chip" id="wc-clear">清空本機預覽</button></div>
+        <p class="wc-status" id="wc-status"><span class="wc-dot"></span><span id="wc-status-text">本機預覽模式</span></p>
+      </div>
+      <div class="wc-canvas" id="wc-canvas" aria-label="即時文字雲" role="img">
+        <div class="wc-empty" id="wc-empty"><span class="wc-empty-icon" aria-hidden="true">☁</span><strong>等待第一個想法</strong><span>請拿出手機掃描左側 QR Code<span class="wc-ellipsis"><i>.</i><i>.</i><i>.</i></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3：時間軸按鈕以 data-goto 指向從 0 起算的頁碼。 -->
+  <section class="slide" id="slide-3" data-label="課程全貌地圖" aria-labelledby="title-2" hidden>
+    <p class="eyebrow">COURSE MAP / W1–W11</p>
+    <h2 id="title-2">課程全貌：從認識一個人，到付出一份行動</h2>
+    <p class="intro">點選任一階段，直接前往課程現場。</p>
+    <div class="timeline">
+      <button class="phase" type="button" data-goto="3"><span class="phase-number">01</span><span class="tag">W1–W3｜三套前導課程</span><h3>認識與背景</h3><p>Who is he → Syrian Culture<br>→ Start of War</p><span class="jump">前往啟程篇 →</span></button>
+      <button class="phase" type="button" data-goto="5"><span class="phase-number">02</span><span class="tag">W4–W5</span><h3>明信片行動</h3><p>用英文介紹自己<br>透過 NGO 傳遞祝福</p><span class="jump">前往行動篇 →</span></button>
+      <button class="phase" type="button" data-goto="6"><span class="phase-number">03</span><span class="tag">W6–W7</span><h3>深化與同理</h3><p>看見就學困境<br>思考逃亡路上的選擇</p><span class="jump">前往深化篇 →</span></button>
+      <button class="phase" type="button" data-goto="8"><span class="phase-number">04</span><span class="tag warm">W8–W11｜四大延伸課程</span><h3>公民行動</h3><p>特展、義賣、互動故事<br>與數位桌遊體驗</p><span class="jump">前往延伸篇 →</span></button>
+    </div>
+    <p class="note" style="margin-top:28px">研習提問：哪個階段最適合帶入你的課堂？</p>
+  </section>
+
+  <!-- Slide 4：翻卡使用原生 button，支援觸控、滑鼠與 Enter／空白鍵。 -->
+  <section class="slide" id="slide-4" data-label="啟程：認識與文化" aria-labelledby="title-3" hidden>
+    <p class="eyebrow">W1–W2 / 啟程 <span class="tag">搭配 PPT 2–3</span></p>
+    <h2 id="title-3">先認識 Sami，再認識他的家鄉</h2>
+    <div class="week-grid">
+      <div class="week-card">
+        <span class="week-no">W1</span><h3 lang="en">Who is he</h3>
+        <p>6 組拼圖 × QR Code 任務，用英文問答認識 <strong>13 歲敘利亞男孩 Sami</strong>。</p>
+        <p class="qa" lang="en">Who is he? · How old is he?<br>Where's he from?</p>
+        <p class="week-key">初探關鍵字：坦克、軍人、帳篷與文化</p>
+      </div>
+      <div class="week-card">
+        <span class="week-no">W2</span><h3 lang="en">Syrian Culture</h3>
+        <p>位在亞洲｜首都大馬士革、大城阿勒坡｜問候 <span lang="ar" dir="rtl">مرحبا</span>（Marhaba，你好）</p>
+        <p><strong>護照任務（Page 7）：</strong>認識四色三星國旗，對比新舊國旗：舊旗紅白黑＋兩綠星 → 2025 年綠白黑＋三紅星。</p>
+        <p class="week-key"><strong>Sami 的故事線：</strong>一家人搭橡皮艇逃離，成為難民（refugee）。</p>
+      </div>
+      <figure class="photo" data-topic="分組拼圖課堂實景" data-file="images/w1-puzzle-class.jpg"><img src="images/w1-puzzle-class.jpg" alt="學生分組完成敘利亞主題拼圖" onerror="photoError(this)"><figcaption>W1｜從合作任務開始認識彼此</figcaption></figure>
+    </div>
+    <p class="small" style="margin:12px 0 0">W2 文化翻轉卡：點擊卡片，翻開敘利亞的生活文化。<span style="float:right;font-size:15px">國旗資料：<a href="https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/91436/constitution2.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">2012 憲法</a>／<a href="https://www.refworld.org/sites/default/files/2026-06/sryia_constituional_declaration.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">2025 憲法宣言</a>（連網）</span></p>
+    <div class="flip-grid">
+      <button class="flip" type="button" aria-pressed="false" aria-label="翻開茉莉花文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 01</span><strong>茉莉花</strong><span class="description">一朵花，能傳達什麼？</span><span class="mini">點擊翻面 →</span></span><span class="face back" aria-hidden="true"><strong>愛的象徵</strong><span class="description">以茉莉花認識城市與情感。<br>問學生：你會用什麼花<br>代表自己的家鄉？</span></span></span></button>
+      <button class="flip" type="button" aria-pressed="false" aria-label="翻開阿勒坡手工皂文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 02</span><strong>阿勒坡手工皂</strong><span class="description">日常用品裡的時間與工藝</span><span class="mini">點擊翻面 →</span></span><span class="face back" aria-hidden="true"><strong>橄欖油 × 等待</strong><span class="description">以橄欖油製皂，熟成乾燥<br>約需 6–9 個月。<br>看見地方工藝的價值。</span></span></span></button>
+      <button class="flip" type="button" aria-pressed="false" aria-label="翻開敘利亞飲食文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 03</span><strong>一起吃什麼？</strong><span class="description">用食物交換生活故事</span><span class="mini">點擊翻面 →</span></span><span class="face back" aria-hidden="true"><strong>沙威瑪與鷹嘴豆泥</strong><span class="description">Shawarma & Hummus<br>你想邀請 Sami<br>品嚐哪一道台灣料理？</span></span></span></button>
+    </div>
+  </section>
+
+  <!-- Slide 5：同一視窗切換兩張真實照片，避免以示意圖充當戰爭紀錄。 -->
+  <section class="slide" id="slide-5" data-label="衝擊：戰爭與難民" aria-labelledby="title-4" hidden>
+    <p class="eyebrow">W3 / 衝擊 <span class="tag">搭配 PPT 4</span></p>
+    <h2 id="title-4">當熟悉的城市，不再讓人安心</h2>
+    <div class="war-grid">
+      <div>
+        <h3 class="week-title"><span class="week-no">W3</span><span lang="en">Start of War</span></h3>
+        <div class="rose-note"><strong>敘利亞玫瑰</strong>可入藥、也能做成果醬：先看見戰前的日常與美好。</div>
+        <ul class="list war-list"><li><strong>2011 起因：</strong>人民訴求政治自由與民主、不滿投票舞弊，引發抗爭。</li><li><strong>內戰成形：</strong>阿薩德政府鎮壓，衝突升高為政府與反抗軍的對抗。</li><li><strong>外部勢力：</strong>俄羅斯、伊朗支持政府，美國支持部分反抗勢力，局勢更加複雜。</li><li><strong>難民流向：</strong>大量人民逃往土耳其，再前往德國等歐洲國家。</li></ul>
+        <div class="stat-row"><div class="stat"><span>阿勒坡 死亡人數</span><strong>約 79,000 人</strong></div><div class="stat"><span>難民人口飆升</span><strong>6.9 million</strong></div><div class="stat"><span>境內流離失所</span><strong>7.6 million</strong></div></div>
+      </div>
+      <div>
+        <div class="segmented" role="group" aria-label="切換城市戰前與戰後照片"><button type="button" data-compare="before" aria-pressed="true" aria-controls="city-before">戰前城市</button><button type="button" data-compare="after" aria-pressed="false" aria-controls="city-after">戰後城市</button></div>
+        <figure class="photo compare-photo" id="city-before" data-topic="戰前敘利亞的城市生活" data-file="images/w3-before.jpg"><img src="images/w3-before.jpg" alt="戰前敘利亞城市的街景" onerror="photoError(this)"><figcaption>戰前｜街道、生活與熟悉的日常</figcaption></figure>
+        <figure class="photo compare-photo" id="city-after" data-topic="戰後敘利亞城市樣貌（宜選同一地點）" data-file="images/w3-after.jpg" hidden><img src="images/w3-after.jpg" alt="受戰爭破壞的敘利亞城市街景" onerror="photoError(this)"><figcaption>戰後｜被改變的生活空間</figcaption></figure>
+        <p class="caption-text">觀察提問：除了建築物，戰爭還帶走了哪些日常？</p>
+        <p class="small">照片請標示地點、日期與來源；此頁呈現歷史與課程故事。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6：明信片正面含可編輯英文，背面放學生作品。 -->
+  <section class="slide" id="slide-6" data-label="行動：Penpal Project" aria-labelledby="title-5" hidden>
+    <p class="eyebrow">W4–W5 / Writing Letters to Syria <span class="tag">搭配 PPT 5</span></p>
+    <h2 id="title-5">Penpal Project：讓祝福真正抵達</h2>
+    <p class="intro" style="margin-bottom:10px">點擊明信片翻面：正面用英文交流，背面用畫作介紹自己。</p>
+    <div class="postcard-grid">
+      <div>
+        <button id="postcard" class="flip" type="button" aria-pressed="false" aria-label="翻轉明信片，查看英文範本與學生畫作">
+          <span class="flip-inner">
+            <span class="face front">
+              <span class="post-front-grid">
+                <span class="letter" lang="en"><strong>Dear friend,</strong><br>My name is ____.<br>I am from Taiwan.<br>I like music and drawing.<br>This is my picture of bubble tea.<br><span class="wish">I hope you are safe.<br>I wish you peace and happiness.</span><br>Your friend, ____</span>
+                <span class="photo" data-topic="學生明信片英文正面" data-file="images/w5-postcard-front.jpg"><img src="images/w5-postcard-front.jpg" alt="學生手寫英文明信片正面" onerror="photoError(this)"></span>
+              </span>
+            </span>
+            <span class="face back" aria-hidden="true"><span class="photo post-back-photo" data-topic="學生手繪作品：珍珠奶茶、臭豆腐或興趣" data-file="images/w5-postcard-back.jpg"><img src="images/w5-postcard-back.jpg" alt="學生以台灣食物或個人興趣創作的明信片背面" onerror="photoError(this)"></span></span>
+          </span>
+        </button>
+        <p id="postcard-side" class="small" style="text-align:center;margin:12px 0 0">目前：英文正面｜點擊翻至手繪背面</p>
+      </div>
+      <div>
+        <ol class="list" style="font-size:21px;line-height:1.65"><li><strong>正面寫英文：</strong>自我介紹、介紹畫作、同理心祝福句。</li><li><strong>背面畫台灣：</strong>珍珠奶茶、臭豆腐等台灣美食，或自己的興趣。</li><li><strong>交付 NGO：</strong>由援助敘利亞的組織安排志工，親手帶給敘利亞學生。</li></ol>
+        <figure class="photo ngo-photo" data-topic="將明信片交給 NGO 志工" data-file="images/w7-ngo-handover.jpg"><img src="images/w7-ngo-handover.jpg" alt="學生將完成的明信片交給 NGO 志工" onerror="photoError(this)"><figcaption>從寫作任務，走向真實交流</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7：手風琴一次展開一項，確保固定畫布內完整顯示。 -->
+  <section class="slide" id="slide-7" data-label="深化：學校與挑戰" aria-labelledby="title-6" hidden>
+    <p class="eyebrow">W6–W7 / Schools in Syria <span class="tag">搭配 PPT 6</span></p>
+    <h2 id="title-6">同樣是上學，起點卻可能很不一樣</h2>
+    <p class="intro" style="margin-bottom:10px">以影片與課堂資料比較學習條件；以下為特定受衝突影響的學校情境，並非所有敘利亞學校。</p>
+    <div class="school-grid">
+      <div>
+        <table class="school-table"><caption class="sr-only">台灣常見教室與課程中敘利亞學校情境比較</caption><thead><tr><th scope="col">觀察面向</th><th scope="col">台灣常見情境</th><th scope="col">課程中的敘利亞情境</th></tr></thead><tbody><tr><th scope="row">設備</th><td>桌椅、紙筆、電腦</td><td>缺桌椅紙筆；僅有黑板</td></tr><tr><th scope="row">課本／空間</th><td>個人課本、教室</td><td>共用課本、帳篷擁擠</td></tr><tr><th scope="row">午餐／時間</th><td>供餐、全天上課</td><td>無午餐、上下午班制</td></tr></tbody></table>
+        <figure class="photo school-photo" data-topic="課堂討論或影片觀察畫面" data-file="images/w8-school-compare.jpg"><img src="images/w8-school-compare.jpg" alt="學生觀看與討論敘利亞學校的學習條件" onerror="photoError(this)"><figcaption>比較資源，也看見孩子想學習的心</figcaption></figure>
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px">流亡土耳其後的四大挑戰 <span class="small">點擊展開</span></h3>
+        <div class="challenge"><button type="button" aria-expanded="true" aria-controls="challenge-1"><span>01　語言障礙</span><span aria-hidden="true">−</span></button><div class="challenge-body" id="challenge-1">在家說阿拉伯語，上課卻要聽懂土耳其語。如何理解課本、表達問題與交朋友？</div></div>
+        <div class="challenge"><button type="button" aria-expanded="false" aria-controls="challenge-2"><span>02　霸凌</span><span aria-hidden="true">＋</span></button><div class="challenge-body" id="challenge-2" hidden>因語言、身分或差異而被排擠。班級可以怎麼建立友善、願意互相支持的環境？</div></div>
+        <div class="challenge"><button type="button" aria-expanded="false" aria-controls="challenge-3"><span>03　心理創傷</span><span aria-hidden="true">＋</span></button><div class="challenge-body" id="challenge-3" hidden>戰爭與失去家園的經驗，可能影響安全感、睡眠與專注。支持從傾聽與穩定陪伴開始。</div></div>
+        <div class="challenge"><button type="button" aria-expanded="false" aria-controls="challenge-4"><span>04　經濟問題</span><span aria-hidden="true">＋</span></button><div class="challenge-body" id="challenge-4" hidden>課程案例提到費用高達 1,500 土耳其里拉，約新台幣 1,000 元；對流離失所的家庭是一筆負擔。</div></div>
+        <p class="small" style="margin-top:10px">金額與換算依提供的課程案例，非即時匯率；教學時可補上資料年份與費用項目。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8：節點與詳細說明透過 JS 資料表對應。 -->
+  <section class="slide" id="slide-8" data-label="同理：背包與逃亡路線" aria-labelledby="title-7" hidden>
+    <p class="eyebrow">W6–W7 / Refugee Backpack and Their Journey <span class="tag">搭配 PPT 7</span></p>
+    <h2 id="title-7">如果只能帶一個背包，你會留下什麼？</h2>
+    <p class="intro" style="margin-bottom:10px">從「露營帶什麼」出發，思考被迫離家時的需要與取捨。點選四站，追蹤中東到歐洲的路線。</p>
+    <div class="route-layout">
+      <div>
+        <div class="route-track" role="group" aria-label="四站逃亡路線示意">
+          <button class="route-node" type="button" data-route="0" aria-pressed="true" aria-controls="route-detail"><span class="num">1</span><strong>敘利亞 → 土耳其</strong><small>跨越邊境</small></button>
+          <button class="route-node" type="button" data-route="1" aria-pressed="false" aria-controls="route-detail"><span class="num">2</span><strong>土耳其 → 希臘</strong><small>危險海路</small></button>
+          <button class="route-node" type="button" data-route="2" aria-pressed="false" aria-controls="route-detail"><span class="num">3</span><strong>穿越巴爾幹半島</strong><small>漫長陸路</small></button>
+          <button class="route-node" type="button" data-route="3" aria-pressed="false" aria-controls="route-detail"><span class="num">4</span><strong>德國</strong><small>尋求庇護</small></button>
+        </div>
+        <div id="route-detail" class="panel route-detail" aria-live="polite" aria-atomic="true"><span class="tag" id="route-kicker">第 1 站｜陸路</span><h3 id="route-title" style="margin-top:17px">敘利亞 → 土耳其</h3><p id="route-copy">徒步 20 公里跨越邊境。帶著背包走向未知，同時擔心家人的安全。</p></div>
+        <p class="small" style="margin-top:13px">路線、費用與人數為提供的歷史教學案例，並非現行通行資訊或所有難民的共同經歷；德國人數統計年份待補。</p>
+      </div>
+      <div>
+        <figure class="photo backpack-photo" data-topic="難民背包教學活動照" data-file="images/w9-backpack.jpg"><img src="images/w9-backpack.jpg" alt="學生討論難民背包中應攜帶哪些物品" onerror="photoError(this)"><figcaption>背包裡的物品，也是生活的選擇</figcaption></figure>
+        <div class="prompt"><h3 style="font-size:23px;margin-bottom:8px">給學生的討論題</h3><p>水、藥、證件、照片……<br>你會選哪三樣？為什麼？</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9：ARIA 分頁模式；左右鍵在分頁列內切換，不觸發簡報換頁。 -->
+  <section class="slide" id="slide-9" data-label="延伸：四種公民行動" aria-labelledby="title-8" hidden>
+    <p class="eyebrow">W8–W11 / BEYOND THE CLASSROOM</p>
+    <h2 id="title-8">從課堂走向公民行動</h2>
+    <p class="intro">四種延伸課程，讓理解被看見、被分享，也被實踐。</p>
+    <div class="tabs" role="tablist" aria-label="延伸課程">
+      <button class="tab" id="tab-1" role="tab" type="button" aria-selected="true" aria-controls="extension-1">W8 圖書館難民特展</button>
+      <button class="tab" id="tab-2" role="tab" type="button" aria-selected="false" aria-controls="extension-2" tabindex="-1">W9 校慶敘利亞明信片義賣</button>
+      <button class="tab" id="tab-3" role="tab" type="button" aria-selected="false" aria-controls="extension-3" tabindex="-1">W10 Brothers Across Borders</button>
+      <button class="tab" id="tab-4" role="tab" type="button" aria-selected="false" aria-controls="extension-4" tabindex="-1">W11 生存之路數位桌遊</button>
+    </div>
+    <div class="tab-panel" id="extension-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0"><div class="tab-copy"><span class="tag warm">W8｜把學習帶進校園</span><h3 style="font-size:33px;margin-top:20px">圖書館難民特展</h3><p>將文化探索、難民議題與學生作品整理成展覽，邀請全校師生從故事與提問開始理解。</p><div class="note">行動提問：觀展後，你希望同學記住什麼？<br>可加入導覽、回饋卡與延伸閱讀。</div></div><figure class="photo extension-photo" data-topic="圖書館難民特展現場" data-file="images/ext1-exhibition.jpg"><img src="images/ext1-exhibition.jpg" alt="圖書館難民議題特展與學生作品" onerror="photoError(this)"><figcaption>W8｜策展與公共溝通</figcaption></figure></div>
+    <div class="tab-panel" id="extension-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W9｜讓創作成為支持</span><h3 style="font-size:33px;margin-top:20px">校慶敘利亞明信片義賣</h3><p>學生分享明信片背後的故事，練習介紹作品、說明議題與義賣目的，把關心轉化成具體行動。</p><div class="note">課程可加入分工、收支記錄與成果回報，讓行動的目的與資源流向清楚可見。</div></div><figure class="photo extension-photo" data-topic="校慶敘利亞明信片義賣" data-file="images/ext2-charity-sale.jpg"><img src="images/ext2-charity-sale.jpg" alt="學生在校慶介紹與義賣敘利亞明信片" onerror="photoError(this)"><figcaption>W9｜倡議與合作</figcaption></figure></div>
+    <div class="tab-panel" id="extension-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W10｜微電影 × 互動式小說體驗</span><h3 style="font-size:31px;margin-top:20px">《Brothers Across Borders》</h3><p>以微電影與互動式小說體驗角色處境，讓學生討論：做決定時，哪些選項其實不在自己手上？</p><a class="solid-button" href="https://brothersacrossborders.com/" target="_blank" rel="noopener noreferrer">開啟互動故事 ↗</a><p class="small" style="margin-top:15px">此連結另開分頁，需要網路；離線時可先使用截圖討論。</p></div><figure class="photo extension-photo" data-topic="Brothers Across Borders 互動作品截圖" data-file="images/ext3-brothers.jpg"><img src="images/ext3-brothers.jpg" alt="Brothers Across Borders 互動故事畫面截圖" onerror="photoError(this)"><figcaption>W10｜敘事與觀點理解</figcaption></figure></div>
+    <div class="tab-panel" id="extension-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W11｜數位桌遊體驗</span><h3 style="font-size:29px;margin-top:20px">「如果我是敘利亞難民：生存之路」</h3><p style="font-size:22px">數位桌遊中，學生模擬四個家族成員，經海路或陸路逃往歐盟；面對變賣家產、黑市交易、意外、邊界滯留與喪生等事件。</p><div class="note">活動後安排感受分享：哪些困境超出個人控制？我們能提供什麼支持？讓討論回到人的尊嚴與需要。</div></div><figure class="photo extension-photo" data-topic="生存之路數位桌遊體驗截圖" data-file="images/ext4-boardgame.jpg"><img src="images/ext4-boardgame.jpg" alt="如果我是敘利亞難民生存之路數位桌遊截圖" onerror="photoError(this)"><figcaption>W11｜選擇、限制與課後反思</figcaption></figure></div>
+  </section>
+
+  <!-- Slide 10：QR 圖保留真實資源位置，不製作無效 QR Code。 -->
+  <section class="slide" id="slide-10" data-label="結語與資源帶走" aria-labelledby="title-9" hidden>
+    <p class="eyebrow">TAKE IT FURTHER / 把溫柔帶回課堂</p>
+    <h2 id="title-9" style="font-size:47px">國際教育，從看見一個真實的人開始。</h2>
+    <div class="end-layout">
+      <div>
+        <p style="font-size:28px">讓學生不只知道「世界發生了什麼」，<br>也開始思考「我能與世界建立什麼關係」。</p>
+        <div class="value-path"><div class="value"><strong>認識文化</strong><span>從名字、城市與生活<br>建立連結</span></div><span class="value-arrow" aria-hidden="true">→</span><div class="value"><strong>同理處境</strong><span>理解限制與需要<br>看見共同的人性</span></div><span class="value-arrow" aria-hidden="true">→</span><div class="value"><strong>真實行動</strong><span>寫信、分享與倡議<br>讓關心抵達</span></div></div>
+        <div class="note" style="margin-top:30px;font-size:23px">帶走一個小起點：<br>下一堂課，你想先讓學生認識誰？又想一起完成什麼？</div>
+        <button type="button" class="outline-button" data-goto="2" style="margin-top:25px">回到課程地圖</button>
+      </div>
+      <div class="resource-card"><figure class="photo qr-photo" data-topic="掃碼帶走簡報或課程資源" data-file="images/qr-code.png"><img src="images/qr-code.png" alt="課程簡報或資源連結的 QR Code" onerror="photoError(this)"></figure><h3>掃碼，帶回你的課堂</h3><p class="small">請放入連結至實際資源的 QR Code。<br>離線投影仍可掃描；開啟線上資源需網路。</p></div>
+    </div>
+  </section>
+
+  <button id="prev" class="nav-arrow" type="button" aria-label="上一頁" disabled>‹</button>
+  <button id="next" class="nav-arrow" type="button" aria-label="下一頁">›</button>
+  <footer class="footer"><span class="footer-hint">← →／空白鍵換頁 · 左右滑動 · 點圓點跳頁</span><nav id="dots" aria-label="快速跳轉投影片"></nav><span id="section-label">跨越邊界的溫柔</span></footer>
+  <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</main>
+</div>
+<!-- 聽眾手機輸入頁：僅在 ?mode=wordcloud 時顯示 -->
+<div class="audience" id="audience">
+  <main class="aud-card">
+    <p class="aud-kicker">國際教育課程現場互動</p>
+    <h1 class="aud-title">聽到「難民」的時候，<br>你的第一個想法是什麼？</h1>
+    <form id="aud-form" class="aud-form" autocomplete="off">
+      <label for="aud-input" class="sr-only">輸入一個詞</label>
+      <input id="aud-input" type="text" maxlength="12" placeholder="輸入一個詞，例如：戰爭、帳篷、家園、勇敢…" enterkeyhint="send" required>
+      <div class="aud-meta"><span>限 12 字以內</span><span id="aud-count">0 / 12</span></div>
+      <button type="submit" id="aud-submit" class="aud-submit">送出想法</button>
+    </form>
+    <p id="aud-feedback" class="aud-feedback" aria-live="polite"></p>
+  </main>
+  <p class="aud-foot">跨越邊界的溫柔｜敘利亞筆友與難民議題</p>
+</div>
+<script>
+  'use strict';
+  // ===== 文字雲資料同步設定 =====
+  // 貼上 Google Apps Script 部署後的 /exec 網址；留空則只在本機畫面顯示。
+  // 讀取：?action=list　寫入：?action=add&word=（詞）
+  const WORDCLOUD_API_URL = "https://script.google.com/macros/s/AKfycbyMfsEkcJk5_gUAiW0IPupb1lhhcksPD5OKXtw02c48Bv2eRqoXv5bpXQcIXe2oEysEcQ/exec"; // 貼上 Google Apps Script 部署後的 /exec 網址
+  // ===== 簡報主控制：所有頁碼在程式中皆從 0 起算 =====
+  const deck = document.getElementById('deck');
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = document.getElementById('dots');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  let current = 0;
+
+  slides.forEach((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', `第 ${index + 1} 頁：${slide.dataset.label}`);
+    dot.addEventListener('click', () => goTo(index));
+    dots.appendChild(dot);
+  });
+
+  function goTo(index, updateHash = true) {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    // 避免焦點停在已隱藏頁面；側邊按鈕、底部圓點等共同控制維持原焦點。
+    const focusWasInSlide = slides[current].contains(document.activeElement);
+    current = target;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === current);
+      slide.hidden = i !== current;
+    });
+    [...dots.children].forEach((dot, i) => {
+      if (i === current) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+    document.getElementById('counter').textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progress').style.width = `${(current + 1) / slides.length * 100}%`;
+    document.querySelector('.progress-track').setAttribute('aria-valuenow', current + 1);
+    document.getElementById('section-label').textContent = slides[current].dataset.label;
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    document.getElementById('announcement').textContent = `第 ${current + 1} 頁，共 ${slides.length} 頁。${slides[current].dataset.label}`;
+    if (focusWasInSlide) {
+      const heading = slides[current].querySelector('h1,h2');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+    // 某些本機瀏覽器限制 History API，失敗不影響離線簡報。
+    if (updateHash) {
+      try { history.replaceState(null, '', `#slide-${current + 1}`); } catch (_) { /* 保留正常換頁 */ }
+    }
+  }
+  prev.addEventListener('click', () => goTo(current - 1));
+  next.addEventListener('click', () => goTo(current + 1));
+  document.querySelectorAll('[data-goto]').forEach(button => button.addEventListener('click', () => goTo(Number(button.dataset.goto))));
+
+  // 鍵盤：在互動按鈕上保留空白鍵的原生啟動行為。
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+    if (event.code === 'Space' && event.target.closest('button,a,[role="tab"]')) return;
+    if (event.key === 'ArrowRight' || event.code === 'Space') { event.preventDefault(); goTo(current + 1); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(current - 1); }
+    else if (event.key === 'Home') { event.preventDefault(); goTo(0); }
+    else if (event.key === 'End') { event.preventDefault(); goTo(slides.length - 1); }
+  });
+
+  // 觸控：只將明顯的水平單指滑動視為換頁，避免點擊翻卡時誤觸。
+  let touchStart = null;
+  deck.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1 ? { x:event.touches[0].clientX, y:event.touches[0].clientY } : null;
+  }, {passive:true});
+  deck.addEventListener('touchend', event => {
+    if (!touchStart || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touchStart.x;
+    const dy = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      suppressClickUntil = Date.now() + 450;
+      goTo(current + (dx < 0 ? 1 : -1));
+    }
+  }, {passive:true});
+  deck.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
+  // 部分行動瀏覽器滑動後仍會產生 click，防止同時翻卡或連續換頁。
+  let suppressClickUntil = 0;
+  deck.addEventListener('click', event => {
+    if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); }
+  }, true);
+
+  // ===== 翻卡（包含 3D 明信片） =====
+  document.querySelectorAll('.flip').forEach(card => {
+    card.addEventListener('click', () => {
+      const flipped = card.getAttribute('aria-pressed') !== 'true';
+      card.setAttribute('aria-pressed', String(flipped));
+      card.querySelector('.front').setAttribute('aria-hidden', String(flipped));
+      card.querySelector('.back').setAttribute('aria-hidden', String(!flipped));
+      if (card.id === 'postcard') document.getElementById('postcard-side').textContent = flipped ? '目前：手繪背面｜點擊翻至英文正面' : '目前：英文正面｜點擊翻至手繪背面';
+    });
+  });
+
+  // ===== 城市戰前／戰後切換 =====
+  document.querySelectorAll('[data-compare]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-compare]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      document.getElementById('city-before').hidden = button.dataset.compare !== 'before';
+      document.getElementById('city-after').hidden = button.dataset.compare !== 'after';
+    });
+  });
+
+  // ===== 四大挑戰手風琴：可全部收起，最多展開一項 =====
+  document.querySelectorAll('.challenge button').forEach(button => {
+    button.addEventListener('click', () => {
+      const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('.challenge button').forEach(item => {
+        const open = item === button && shouldOpen;
+        item.setAttribute('aria-expanded', String(open));
+        item.lastElementChild.textContent = open ? '−' : '＋';
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !open;
+      });
+    });
+  });
+
+  // ===== 逃亡路線資料：可在此集中修改案例文字 =====
+  const routeData = [
+    { kicker:'第 1 站｜陸路', title:'敘利亞 → 土耳其', copy:'徒步 20 公里跨越邊境。帶著背包走向未知，同時擔心家人的安全。' },
+    { kicker:'第 2 站｜海路', title:'土耳其 → 希臘', copy:'搭乘走私橡皮小艇：限載 9 人，卻擠進逾 20 人。案例費用為成人約新台幣 35,000 元、兒童約 18,000 元。' },
+    { kicker:'第 3 站｜穿越巴爾幹半島', title:'從希臘一路向北', copy:'希臘 → 保加利亞 → 塞爾維亞 → 匈牙利 → 奧地利。案例行程耗時 2–3 週，長途移動與等待交錯。' },
+    { kicker:'第 4 站｜尋求庇護', title:'終點德國：新的開始？', copy:'抵達德國尋求庇護。課程資料提及德國收容近 100 萬名敘利亞難民；安頓後，仍需面對語言、就學與生活重建。' }
+  ];
+  document.querySelectorAll('[data-route]').forEach(button => {
+    button.addEventListener('click', () => {
+      const item = routeData[Number(button.dataset.route)];
+      document.querySelectorAll('[data-route]').forEach(node => node.setAttribute('aria-pressed', String(node === button)));
+      document.getElementById('route-kicker').textContent = item.kicker;
+      document.getElementById('route-title').textContent = item.title;
+      document.getElementById('route-copy').textContent = item.copy;
+    });
+  });
+
+  // ===== 延伸課程分頁：方向鍵／Home／End 支援標準分頁鍵盤操作 =====
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(index, focus = false) {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    });
+    if (focus) tabs[index].focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(index));
+    tab.addEventListener('keydown', event => {
+      let target = index;
+      if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') target = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = tabs.length - 1;
+      else return;
+      event.preventDefault(); event.stopPropagation(); selectTab(target, true);
+    });
+  });
+
+  // ===== 全螢幕：支援標準與 Safari 前綴；不支援時仍維持滿視窗畫布 =====
+  const fullscreenButton = document.getElementById('fullscreen');
+  const isFullscreen = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  fullscreenButton.addEventListener('click', async () => {
+    try {
+      if (isFullscreen()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) await exit.call(document);
+      } else {
+        const enter = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+        if (enter) await enter.call(document.documentElement);
+        else document.getElementById('announcement').textContent = '此瀏覽器不支援全螢幕 API，已使用滿視窗顯示。';
+      }
+    } catch (_) {
+      document.getElementById('announcement').textContent = '全螢幕未能開啟，可使用瀏覽器全螢幕功能。';
+      fullscreenButton.textContent = '請用瀏覽器全螢幕';
+    }
+    if (!document.documentElement.requestFullscreen && !document.documentElement.webkitRequestFullscreen) fullscreenButton.textContent = '已使用滿視窗';
+  });
+  function updateFullscreen() { fullscreenButton.textContent = isFullscreen() ? '離開全螢幕' : '進入全螢幕'; fitDeck(); }
+  document.addEventListener('fullscreenchange', updateFullscreen);
+  document.addEventListener('webkitfullscreenchange', updateFullscreen);
+
+  // 固定 1600×900，採用 contain 等比例縮放，避免 iPad 橫向 4:3 時裁切。
+  function fitDeck() {
+    const width = document.getElementById('viewport').clientWidth;
+    const height = document.getElementById('viewport').clientHeight;
+    const scale = Math.min(width / 1600, height / 900);
+    deck.style.transform = `scale(${scale})`;
+    deck.style.left = `${(width - 1600 * scale) / 2}px`;
+    deck.style.top = `${(height - 900 * scale) / 2}px`;
+  }
+  window.addEventListener('resize', fitDeck);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitDeck);
+  function readHash() {
+    const match = location.hash.match(/^#slide-(10|[1-9])$/);
+    return match ? Number(match[1]) - 1 : 0;
+  }
+  window.addEventListener('hashchange', () => goTo(readHash(), false));
+  fitDeck();
+  goTo(readHash(), false);
+
+  // ===== 背景音樂：開啟網頁即嘗試自動播放；被瀏覽器阻擋時，於第一次點擊或按鍵時開始。0.8 秒淡入淡出 =====
+  (() => {
+    const box = document.getElementById('music');
+    const audio = document.getElementById('bgm');
+    const button = document.getElementById('music-toggle');
+    const label = document.getElementById('music-label');
+    const slider = document.getElementById('music-volume');
+    const valueText = document.getElementById('music-volume-value');
+    const FADE_MS = 800;
+    let targetVolume = 0.3, playing = false, fadeFrame = 0, unavailable = false, waitingForGesture = false;
+    audio.volume = 0;
+
+    function setState(on) {
+      playing = on;
+      button.setAttribute('aria-pressed', String(on));
+      label.textContent = on ? '音樂播放中' : '開啟音樂';
+    }
+    function markUnavailable() {
+      unavailable = true;
+      if (waitingForGesture) cancelAutoStart();
+      cancelAnimationFrame(fadeFrame);
+      setState(false);
+      box.classList.add('is-error');
+      label.textContent = '找不到音樂檔';
+      button.title = '找不到 seijakunohoshizora.mp3，請將檔案放在 index.html 同一層資料夾';
+    }
+    function fadeTo(to, done) {
+      cancelAnimationFrame(fadeFrame);
+      const from = audio.volume, start = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - start) / FADE_MS);
+        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        audio.volume = Math.max(0, Math.min(1, from + (to - from) * eased));
+        if (t < 1) fadeFrame = requestAnimationFrame(step);
+        else if (done) done();
+      };
+      fadeFrame = requestAnimationFrame(step);
+    }
+    async function toggleMusic() {
+      if (unavailable) return true;
+      if (waitingForGesture) cancelAutoStart();
+      if (playing) {
+        setState(false);
+        fadeTo(0, () => { if (!playing) audio.pause(); });
+      } else {
+        setState(true);
+        try {
+          await audio.play();
+          fadeTo(targetVolume);
+        } catch (error) {
+          if (audio.error || (error && error.name === 'NotSupportedError')) markUnavailable();
+          else { setState(false); return false; }
+        }
+      }
+      return true;
+    }
+    // 自動播放：多數瀏覽器會阻擋有聲自動播放，被擋時改為「第一次互動即開始」
+    function cancelAutoStart() {
+      waitingForGesture = false;
+      ['pointerdown', 'keydown', 'touchend'].forEach(type => document.removeEventListener(type, startOnGesture, true));
+    }
+    function startOnGesture(event) {
+      // 直接點音樂按鈕或按 M 時，交給原本的開關處理，避免開了又關
+      if (event.target.closest && event.target.closest('#music')) { cancelAutoStart(); return; }
+      if (event.type === 'keydown' && (event.key === 'm' || event.key === 'M')) { cancelAutoStart(); return; }
+      cancelAutoStart();
+      if (!playing && !unavailable) toggleMusic();
+    }
+    async function autoStart() {
+      if (unavailable || playing) return;
+      const started = await toggleMusic();
+      if (!started && !unavailable && !playing) {
+        waitingForGesture = true;
+        label.textContent = '點任意處播放音樂';
+        ['pointerdown', 'keydown', 'touchend'].forEach(type => document.addEventListener(type, startOnGesture, true));
+      }
+    }
+    audio.addEventListener('error', markUnavailable);
+    button.addEventListener('click', toggleMusic);
+    slider.addEventListener('input', () => {
+      targetVolume = Number(slider.value) / 100;
+      valueText.textContent = `${slider.value}%`;
+      if (playing) { cancelAnimationFrame(fadeFrame); audio.volume = targetVolume; }
+    });
+    // 拖曳音量滑桿時不觸發簡報的觸控換頁
+    ['touchstart', 'touchend'].forEach(type => box.addEventListener(type, event => event.stopPropagation(), {passive:true}));
+    // 快捷鍵 M：不與方向鍵、空白鍵換頁衝突；輸入框與組合鍵時不作用
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+      if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      if (event.key === 'm' || event.key === 'M') { event.preventDefault(); toggleMusic(); }
+    });
+    if (!document.documentElement.classList.contains('wc-mode')) autoStart();
+  })();
+
+  // ===== 即時互動文字雲（Slide 2 簡報端＋ ?mode=wordcloud 聽眾端） =====
+  (() => {
+    const API = (typeof WORDCLOUD_API_URL === 'string' ? WORDCLOUD_API_URL : '').trim();
+    const MAX_LEN = 12;
+    const cleanWord = raw => Array.from(String(raw || '').replace(/\s+/g, ' ').trim()).slice(0, MAX_LEN).join('');
+    const keyOf = word => word.toLowerCase();
+
+    // ---------- 聽眾手機輸入頁 ----------
+    if (document.documentElement.classList.contains('wc-mode')) {
+      document.title = '現場互動｜聽到「難民」的時候，你的第一個想法是什麼？';
+      const form = document.getElementById('aud-form');
+      const input = document.getElementById('aud-input');
+      const submit = document.getElementById('aud-submit');
+      const feedback = document.getElementById('aud-feedback');
+      const counter = document.getElementById('aud-count');
+      const say = (text, type) => { feedback.className = 'aud-feedback' + (type ? ` is-${type}` : ''); feedback.textContent = text; };
+      input.addEventListener('input', () => { counter.textContent = `${Array.from(input.value).length} / ${MAX_LEN}`; });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const word = cleanWord(input.value);
+        if (!word) { say('請先輸入一個詞喔！', 'error'); input.focus(); return; }
+        if (!API) { say('講者尚未設定接收網址，暫時無法送出。', 'error'); return; }
+        submit.disabled = true; submit.textContent = '送出中…'; say('');
+        try {
+          const response = await fetch(API + '?action=add&word=' + encodeURIComponent(word), { cache:'no-store' });
+          if (!response.ok) throw new Error(response.status);
+          say(`已送出「${word}」！你的想法即將出現在大螢幕上 ✨ 想到別的詞，也可以繼續輸入。`, 'ok');
+          input.value = ''; counter.textContent = `0 / ${MAX_LEN}`; input.focus();
+        } catch (_) {
+          say('送出時網路不穩，請稍候再試一次。', 'error');
+        } finally {
+          submit.disabled = false; submit.textContent = '送出想法';
+        }
+      });
+      return;
+    }
+
+    // ---------- 簡報端 ----------
+    const slide = document.getElementById('slide-2');
+    const canvas = document.getElementById('wc-canvas');
+    const totalEl = document.getElementById('wc-total');
+    const uniqueEl = document.getElementById('wc-unique');
+    const statusBox = document.getElementById('wc-status');
+    const statusText = document.getElementById('wc-status-text');
+    const presenterForm = document.getElementById('wc-presenter');
+    const presenterInput = document.getElementById('wc-presenter-input');
+    const COLORS = ['#4A6B5D', '#C86D51', '#2C2A29', '#9A6B4C'];
+    const DEMO = ['戰爭', '帳篷', '家園', '勇敢', '流離失所', '希望', '害怕', '海上', '孩子', '戰爭', '家園', '同理', '安全', '和平', '離開', '希望', '戰爭', '等待', '飢餓', '溫暖'];
+    const store = {
+      read(name) { try { return JSON.parse(localStorage.getItem(name) || '{}') || {}; } catch (_) { return {}; } },
+      write(name, value) { try { localStorage.setItem(name, JSON.stringify(value)); } catch (_) { /* 私密模式仍可運作 */ } }
+    };
+    let remote = {};                               // 試算表資料 { key: {word,count} }
+    let local = store.read('wc-local');            // 本機（離線、示範）資料
+    let baseline = store.read('wc-baseline');      // 「清空本機預覽」當下的試算表計數，用來隱藏舊資料
+    const order = [];                              // 詞彙首次出現順序，讓版面穩定
+    const nodes = new Map();
+    let pollTimer = 0, polling = false;
+
+    function bump(map, word, n = 1) {
+      const key = keyOf(word);
+      if (!map[key]) map[key] = { word, count:0 };
+      map[key].count += n;
+      if (map[key].count <= 0) delete map[key];
+    }
+    function setStatus(text, type) {
+      statusText.textContent = text;
+      statusBox.className = 'wc-status' + (type ? ` is-${type}` : '');
+    }
+
+    // 相容多種 Apps Script 回傳格式：["詞",…]、[{word,count}]、[[時間,詞]]、{words:[…]}、{詞:次數}
+    function normalize(data) {
+      if (typeof data === 'string') { try { data = JSON.parse(data); } catch (_) { data = data.split(/[\n,，]/); } }
+      if (data && !Array.isArray(data) && typeof data === 'object') {
+        const inner = data.words || data.data || data.list || data.items || data.result || data.values || data.rows;
+        if (inner) return normalize(inner);
+        data = Object.entries(data).filter(([, v]) => typeof v === 'number').map(([word, count]) => ({ word, count }));
+      }
+      const out = {};
+      (Array.isArray(data) ? data : []).forEach(item => {
+        let word = '', count = 1;
+        if (typeof item === 'string' || typeof item === 'number') word = String(item);
+        else if (Array.isArray(item)) {
+          if (item.length >= 2 && typeof item[1] === 'number' && typeof item[0] === 'string') { word = item[0]; count = item[1]; }
+          else { const texts = item.filter(v => typeof v === 'string' && v.trim() && isNaN(Date.parse(v))); word = texts[texts.length - 1] || ''; }
+        } else if (item && typeof item === 'object') {
+          word = item.word ?? item.text ?? item.keyword ?? item.name ?? item.term ?? (typeof item.value === 'string' ? item.value : '');
+          const c = item.count ?? item.weight ?? item.times ?? item.n ?? (typeof item.value === 'number' ? item.value : 1);
+          count = Number(c) || 1;
+        }
+        word = cleanWord(word);
+        if (word) bump(out, word, count);
+      });
+      return out;
+    }
+
+    function merged() {
+      const all = {};
+      Object.entries(remote).forEach(([key, item]) => {
+        const shown = item.count - ((baseline[key] && baseline[key].count) || 0);
+        if (shown > 0) all[key] = { word:item.word, count:shown };
+      });
+      Object.entries(local).forEach(([key, item]) => {
+        if (all[key]) all[key].count += item.count; else all[key] = { word:item.word, count:item.count };
+      });
+      Object.keys(all).forEach(key => { if (!order.includes(key)) order.push(key); });
+      return all;
+    }
+
+    // ---------- 文字雲排版：阿基米德螺線放置，不重疊 ----------
+    const measureCtx = document.createElement('canvas').getContext('2d');
+    const FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+    function layout(entries, width, height) {
+      const max = Math.max(...entries.map(e => e.count));
+      for (let scale = 1; scale > .35; scale *= .88) {
+        const placed = [], boxes = [];
+        let ok = true;
+        for (const entry of entries) {
+          const ratio = max > 1 ? (entry.count - 1) / (max - 1) : .35;
+          const size = Math.round((24 + 64 * Math.sqrt(ratio)) * scale);
+          const weight = ratio > .6 ? 900 : ratio > .25 ? 700 : 500;
+          measureCtx.font = `${weight} ${size}px ${FONT}`;
+          const w = Math.ceil(measureCtx.measureText(entry.word).width) + 14, h = Math.ceil(size * 1.2);
+          let spot = null;
+          for (let t = 0; t < 600; t += .12) {
+            const r = 3.2 * t;
+            const x = width / 2 + r * Math.cos(t) * 1.35 - w / 2, y = height / 2 + r * Math.sin(t) * .78 - h / 2;
+            if (x < 14 || y < 14 || x + w > width - 14 || y + h > height - 14) { if (r > width) break; continue; }
+            if (boxes.every(b => x + w + 6 < b.x || b.x + b.w + 6 < x || y + h + 2 < b.y || b.y + b.h + 2 < y)) { spot = { x, y }; break; }
+          }
+          if (!spot) { ok = false; break; }
+          boxes.push({ x:spot.x, y:spot.y, w, h });
+          placed.push({ ...entry, x:spot.x, y:spot.y, size, weight });
+        }
+        if (ok) return placed;
+      }
+      return [];
+    }
+    const colorOf = word => { let h = 0; for (const ch of word) h = (h * 31 + ch.codePointAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+
+    let lastTotal = -1, lastUnique = -1;
+    function render() {
+      const all = merged();
+      const entries = order.filter(key => all[key]).map(key => ({ key, ...all[key] }))
+        .sort((a, b) => b.count - a.count || order.indexOf(a.key) - order.indexOf(b.key)).slice(0, 70);
+      const total = Object.values(all).reduce((sum, item) => sum + item.count, 0);
+      const unique = Object.keys(all).length;
+      if (total !== lastTotal) { totalEl.textContent = total; totalEl.classList.remove('bump'); void totalEl.offsetWidth; if (lastTotal >= 0) totalEl.classList.add('bump'); }
+      if (unique !== lastUnique) { uniqueEl.textContent = unique; uniqueEl.classList.remove('bump'); void uniqueEl.offsetWidth; if (lastUnique >= 0) uniqueEl.classList.add('bump'); }
+      lastTotal = total; lastUnique = unique;
+      canvas.classList.toggle('has-words', entries.length > 0);
+      canvas.setAttribute('aria-label', entries.length ? `即時文字雲：${entries.slice(0, 10).map(e => `${e.word}（${e.count}）`).join('、')}` : '即時文字雲：尚未收到回應');
+      const placed = entries.length ? layout(entries, canvas.clientWidth || 940, canvas.clientHeight || 548) : [];
+      const keep = new Set();
+      placed.forEach(item => {
+        keep.add(item.key);
+        let node = nodes.get(item.key);
+        if (!node) {
+          node = document.createElement('span');
+          node.className = 'wc-word is-new';
+          node.addEventListener('animationend', () => node.classList.remove('is-new'), { once:true });
+          nodes.set(item.key, node);
+          canvas.appendChild(node);
+        }
+        node.textContent = item.word;
+        node.dataset.count = `出現 ${item.count} 次`;
+        node.title = `「${item.word}」出現 ${item.count} 次`;
+        node.style.cssText = `left:${item.x}px;top:${item.y}px;font-size:${item.size}px;font-weight:${item.weight};color:${colorOf(item.word)};`;
+      });
+      nodes.forEach((node, key) => { if (!keep.has(key)) { node.remove(); nodes.delete(key); } });
+    }
+
+    // ---------- 資料同步：僅在 Slide 2 時每 3 秒輪詢 ----------
+    async function fetchList() {
+      if (!API || document.hidden) return;
+      try {
+        const response = await fetch(API + '?action=list&_t=' + Date.now(), { cache:'no-store' });
+        if (!response.ok) throw new Error(response.status);
+        const text = await response.text();
+        remote = normalize(text);
+        const time = new Date().toLocaleTimeString('zh-TW', { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false });
+        setStatus(`已連線同步・每 3 秒更新（${time}）`, 'live');
+        render();
+      } catch (_) {
+        setStatus('暫時無法連線，先顯示本機資料', 'error');
+      }
+    }
+    function startPolling() {
+      if (polling || !API) return;
+      polling = true;
+      const loop = async () => { if (!polling) return; await fetchList(); if (polling) pollTimer = setTimeout(loop, 3000); };
+      loop();
+    }
+    function stopPolling() { polling = false; clearTimeout(pollTimer); }
+    const syncWithSlide = () => {
+      if (slide.classList.contains('active')) { startPolling(); render(); } else stopPolling();
+    };
+    new MutationObserver(syncWithSlide).observe(slide, { attributes:true, attributeFilter:['class'] });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && polling) fetchList(); });
+
+    // ---------- 講者輸入與工具按鈕 ----------
+    presenterForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const word = cleanWord(presenterInput.value);
+      if (!word) return;
+      presenterInput.value = '';
+      if (!API) { bump(local, word); store.write('wc-local', local); render(); return; }
+      bump(remote, word); render();             // 先樂觀顯示，下次同步以試算表為準
+      try {
+        const response = await fetch(API + '?action=add&word=' + encodeURIComponent(word), { cache:'no-store' });
+        if (!response.ok) throw new Error(response.status);
+      } catch (_) {
+        bump(remote, word, -1); bump(local, word); store.write('wc-local', local);
+        setStatus('寫入試算表失敗，已先顯示在本機畫面', 'error');
+        render();
+      }
+    });
+    document.getElementById('wc-demo').addEventListener('click', () => {
+      DEMO.forEach(word => bump(local, word)); store.write('wc-local', local); render();
+    });
+    document.getElementById('wc-clear').addEventListener('click', () => {
+      local = {}; store.write('wc-local', local);
+      baseline = JSON.parse(JSON.stringify(remote)); store.write('wc-baseline', baseline);
+      order.length = 0; render();
+    });
+
+    // ---------- QR Code：依目前網址自動產生 ----------
+    const qrImg = document.getElementById('wc-qr-img');
+    const qrHint = document.getElementById('wc-qr-hint');
+    const urlText = document.getElementById('wc-url');
+    if (/^https?:$/.test(location.protocol)) {
+      const target = `${location.origin}${location.pathname}?mode=wordcloud`;
+      urlText.textContent = target.replace(/^https?:\/\//, '');
+      qrImg.addEventListener('load', () => { qrImg.hidden = false; qrHint.hidden = true; });
+      qrImg.addEventListener('error', () => { qrImg.hidden = true; qrHint.hidden = false; qrHint.textContent = '無法載入 QR Code，請確認網路連線'; });
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&color=2C2A29&data=' + encodeURIComponent(target);
+    }
+    setStatus(API ? '已設定試算表同步，進入本頁後開始更新' : '本機預覽模式（未設定試算表網址）', '');
+    window.addEventListener('resize', () => { if (slide.classList.contains('active')) render(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+    syncWithSlide();
+  })();
+</script>
+</body>
+</html>
