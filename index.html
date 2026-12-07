@@ -181,10 +181,15 @@
     .solid-button:active { transform:translateY(0) scale(.97); box-shadow:0 4px 10px rgba(74,107,93,.3); }
 
     /* 01 封面 */
-    .cover-layout { display:grid; grid-template-columns:1.1fr 1fr; gap:64px; height:100%; align-items:center; }
-    .cover-layout h1 { position:relative; padding-bottom:22px; }
+    .cover-layout { display:grid; grid-template-columns:minmax(560px,.85fr) 1.35fr; gap:2.5rem; height:100%; align-items:center; }
+    .cover-layout h1 { position:relative; padding-bottom:22px; white-space:nowrap; }
     .cover-layout h1::after { content:""; position:absolute; left:2px; bottom:0; width:88px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--terra) 0 60%,var(--olive) 60%); }
-    .cover-layout .photo { height:620px; border-radius:140px 28px 28px 28px; box-shadow:26px 26px 0 -4px var(--terra-soft),var(--shadow-lg); }
+    /* 封面照片：相框鎖定原圖比例 1447×982，照片完整顯示不裁切；圖說移到相框下方 */
+    .cover-layout .photo.cover-photo { justify-self:start; width:100%; max-width:calc(620px * 1447 / 982); height:auto; overflow:visible; background:none; border-radius:0; box-shadow:none; isolation:auto; }
+    .cover-frame { display:block; width:100%; aspect-ratio:1447 / 982; max-height:620px; border-radius:48px 24px 24px 24px; overflow:hidden; background:var(--paper-deep); box-shadow:22px 22px 0 -4px var(--terra-soft),var(--shadow-lg); }
+    .cover-frame img { width:100%; height:100%; object-fit:cover; }
+    .cover-photo:hover .cover-frame img { transform:none; }
+    .cover-layout .photo.cover-photo figcaption { position:static; padding:16px 6px 0; background:none; color:var(--muted); font-size:16px; font-weight:500; letter-spacing:1.5px; }
     .cover-layout .photo.missing::before { font-size:24px; }
     .cover-sub { display:inline-block; font-size:22px; font-weight:700; color:var(--olive-dark); background:var(--olive-soft); padding:6px 16px; border-radius:10px; margin-bottom:18px; }
     .cover-label { margin-top:28px; font-size:17px; letter-spacing:2px; color:var(--muted); }
@@ -494,14 +499,14 @@
       <div>
         <p class="eyebrow">SYRIA PENPAL PROJECT</p>
         <h1 id="title-1">跨越邊界的溫柔</h1>
-        <p style="font-size:35px;line-height:1.5;font-weight:700">敘利亞筆友與難民議題<br>國際教育課程</p>
+        <p style="font-size:35px;line-height:1.5;font-weight:700">高雄市文府國中<br>敘利亞筆友與難民議題<br>國際教育課程</p>
         <p class="cover-sub">7 週核心課程 × 4 週延伸公民行動</p>
         <p class="intro">讓一張明信片，成為理解彼此的起點。</p>
         <button class="solid-button" type="button" data-goto="2">展開課程地圖 <span aria-hidden="true">→</span></button>
         <p class="cover-label">國際教育研習｜教師交流與課程分享</p>
       </div>
-      <figure class="photo" data-topic="學生手繪明信片大合照" data-file="images/cover-hero.jpg">
-        <img src="images/cover-hero.jpg" alt="學生與手繪明信片的合照" onerror="photoError(this)">
+      <figure class="photo cover-photo" data-topic="學生手繪明信片大合照" data-file="images/cover-hero.jpg">
+        <span class="cover-frame"><img src="images/cover-hero.jpg" alt="學生與手繪明信片的合照" onerror="photoError(this)"></span>
         <figcaption>讓學生的真實作品，成為故事的主角。</figcaption>
       </figure>
     </div>
