@@ -102,6 +102,17 @@
     .photo { position:relative; display:block; margin:0; background:var(--paper-deep); border-radius:22px; overflow:hidden; min-width:0; box-shadow:var(--shadow-md); isolation:isolate; }
     .photo img { display:block; width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--ease); }
     .photo:hover img { transform:scale(1.035); }
+    /* 實景照：維持滿版裁切，焦點偏中上，避免切到人物頭部 */
+    .photo[data-file$="cover-hero.jpg"] img, .photo[data-file$="w1-puzzle-class.jpg"] img, .photo[data-file$="w7-ngo-handover.jpg"] img,
+    .photo[data-file$="w8-school-compare.jpg"] img, .photo[data-file$="w9-backpack.jpg"] img,
+    .photo[data-file$="ext1-exhibition.jpg"] img, .photo[data-file$="ext2-charity-sale.jpg"] img { object-fit:cover; object-position:center 25%; }
+    /* 文字與介面圖：完整顯示不裁切，四周以柔和底色留白 */
+    .photo[data-file$="w5-postcard-front.jpg"], .photo[data-file$="w5-postcard-back.jpg"],
+    .photo[data-file$="ext3-brothers.jpg"], .photo[data-file$="ext4-boardgame.jpg"] { background:var(--paper-deep); }
+    .photo[data-file$="w5-postcard-front.jpg"] img, .photo[data-file$="w5-postcard-back.jpg"] img,
+    .photo[data-file$="ext3-brothers.jpg"] img, .photo[data-file$="ext4-boardgame.jpg"] img { object-fit:contain; object-position:center; }
+    .photo[data-file$="w5-postcard-front.jpg"]:hover img, .photo[data-file$="w5-postcard-back.jpg"]:hover img,
+    .photo[data-file$="ext3-brothers.jpg"]:hover img, .photo[data-file$="ext4-boardgame.jpg"]:hover img { transform:none; }
     .photo figcaption { position:absolute; bottom:0; left:0; right:0; padding:36px 22px 15px; background:linear-gradient(180deg,rgba(28,26,25,0) 0%,rgba(28,26,25,.55) 45%,rgba(28,26,25,.82) 100%); color:#fff; font-size:17px; font-weight:500; line-height:1.4; letter-spacing:.5px; }
 
     /* 缺圖備援：設計稿中的「待置入相框」——裁切角標、圖示、主題與檔名標籤 */
