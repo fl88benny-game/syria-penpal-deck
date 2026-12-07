@@ -504,12 +504,12 @@
       <div class="wc-side">
         <div class="wc-qr-card">
           <div class="wc-qr" id="wc-qr"><img id="wc-qr-img" alt="掃描以開啟文字雲手機輸入頁的 QR Code" hidden><p id="wc-qr-hint" class="wc-qr-hint">上線至 GitHub Pages 後即會顯示掃碼 QR Code</p></div>
-          <div class="wc-qr-copy"><strong>拿出手機掃一掃</strong><span>輸入一個詞，<br>即時出現在大螢幕</span><code id="wc-url" class="wc-url"></code></div>
+          <div class="wc-qr-copy"><strong>拿出手機掃一掃</strong><span>輸入一個詞或一句話，<br>即時出現在大螢幕</span><code id="wc-url" class="wc-url"></code></div>
         </div>
         <div class="wc-stats" aria-live="polite"><span>已收集 <strong id="wc-total">0</strong> 則想法</span><span class="wc-divider" aria-hidden="true">/</span><span><strong id="wc-unique">0</strong> 個關鍵詞</span></div>
         <form class="wc-presenter" id="wc-presenter" autocomplete="off">
           <label for="wc-presenter-input">講者現場輸入</label>
-          <div class="wc-input-row"><input id="wc-presenter-input" type="text" maxlength="12" placeholder="輸入關鍵詞，按 Enter 送出" enterkeyhint="send"><button type="submit" class="wc-send" aria-label="加入文字雲">＋</button></div>
+          <div class="wc-input-row"><input id="wc-presenter-input" type="text" maxlength="30" placeholder="輸入關鍵詞，按 Enter 送出" enterkeyhint="send"><button type="submit" class="wc-send" aria-label="加入文字雲">＋</button></div>
         </form>
         <div class="wc-tools"><button type="button" class="wc-chip" id="wc-demo">載入示範詞</button><button type="button" class="wc-chip" id="wc-clear">清空本機預覽</button></div>
         <p class="wc-status" id="wc-status"><span class="wc-dot"></span><span id="wc-status-text">本機預覽模式</span></p>
@@ -698,8 +698,8 @@
     <h1 class="aud-title">聽到「難民」的時候，<br>你的第一個想法是什麼？</h1>
     <form id="aud-form" class="aud-form" autocomplete="off">
       <label for="aud-input" class="sr-only">輸入一個詞或一句話</label>
-      <input id="aud-input" type="text" maxlength="12" placeholder="輸入一個詞或一句話" enterkeyhint="send" required>
-      <div class="aud-meta"><span>限 12 字以內</span><span id="aud-count">0 / 12</span></div>
+      <input id="aud-input" type="text" maxlength="30" placeholder="輸入一個詞或一句話" enterkeyhint="send" required>
+      <div class="aud-meta"><span>限 30 字以內</span><span id="aud-count">0 / 30</span></div>
       <button type="submit" id="aud-submit" class="aud-submit">送出想法</button>
     </form>
     <p id="aud-feedback" class="aud-feedback" aria-live="polite"></p>
@@ -1009,7 +1009,7 @@
   // ===== 即時互動文字雲（Slide 2 簡報端＋ ?mode=wordcloud 聽眾端） =====
   (() => {
     const API = (typeof WORDCLOUD_API_URL === 'string' ? WORDCLOUD_API_URL : '').trim();
-    const MAX_LEN = 12;
+    const MAX_LEN = 30;
     const cleanWord = raw => Array.from(String(raw || '').replace(/\s+/g, ' ').trim()).slice(0, MAX_LEN).join('');
     const keyOf = word => word.toLowerCase();
 
@@ -1120,15 +1120,24 @@
     const FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
     function layout(entries, width, height) {
       const max = Math.max(...entries.map(e => e.count));
-      for (let scale = 1; scale > .35; scale *= .88) {
+      // 最後一輪（lenient）放不下的詞先略過，避免一句長句讓整個文字雲空白
+      for (let scale = 1, lenient = false; scale > .3; scale *= .88) {
+        if (scale <= .35) lenient = true;
         const placed = [], boxes = [];
         let ok = true;
         for (const entry of entries) {
           const ratio = max > 1 ? (entry.count - 1) / (max - 1) : .35;
-          const size = Math.round((24 + 64 * Math.sqrt(ratio)) * scale);
           const weight = ratio > .6 ? 900 : ratio > .25 ? 700 : 500;
+          let size = Math.round((24 + 64 * Math.sqrt(ratio)) * scale);
           measureCtx.font = `${weight} ${size}px ${FONT}`;
-          const w = Math.ceil(measureCtx.measureText(entry.word).width) + 14, h = Math.ceil(size * 1.2);
+          let w = Math.ceil(measureCtx.measureText(entry.word).width) + 14;
+          // 長句：縮小字級到畫布寬度內
+          if (w > width - 32) {
+            size = Math.max(16, Math.floor(size * (width - 32) / w));
+            measureCtx.font = `${weight} ${size}px ${FONT}`;
+            w = Math.ceil(measureCtx.measureText(entry.word).width) + 14;
+          }
+          const h = Math.ceil(size * 1.2);
           let spot = null;
           for (let t = 0; t < 600; t += .12) {
             const r = 3.2 * t;
@@ -1136,7 +1145,7 @@
             if (x < 14 || y < 14 || x + w > width - 14 || y + h > height - 14) { if (r > width) break; continue; }
             if (boxes.every(b => x + w + 6 < b.x || b.x + b.w + 6 < x || y + h + 2 < b.y || b.y + b.h + 2 < y)) { spot = { x, y }; break; }
           }
-          if (!spot) { ok = false; break; }
+          if (!spot) { if (lenient) continue; ok = false; break; }
           boxes.push({ x:spot.x, y:spot.y, w, h });
           placed.push({ ...entry, x:spot.x, y:spot.y, size, weight });
         }
