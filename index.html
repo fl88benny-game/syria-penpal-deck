@@ -509,7 +509,7 @@
         <div class="wc-stats" aria-live="polite"><span>已收集 <strong id="wc-total">0</strong> 則想法</span><span class="wc-divider" aria-hidden="true">/</span><span><strong id="wc-unique">0</strong> 個關鍵詞</span></div>
         <form class="wc-presenter" id="wc-presenter" autocomplete="off">
           <label for="wc-presenter-input">講者現場輸入</label>
-          <div class="wc-input-row"><input id="wc-presenter-input" type="text" maxlength="30" placeholder="輸入關鍵詞，按 Enter 送出" enterkeyhint="send"><button type="submit" class="wc-send" aria-label="加入文字雲">＋</button></div>
+          <div class="wc-input-row"><input id="wc-presenter-input" type="text" maxlength="20" placeholder="輸入關鍵詞，按 Enter 送出" enterkeyhint="send"><button type="submit" class="wc-send" aria-label="加入文字雲">＋</button></div>
         </form>
         <div class="wc-tools"><button type="button" class="wc-chip" id="wc-demo">載入示範詞</button><button type="button" class="wc-chip" id="wc-clear">清空本機預覽</button></div>
         <p class="wc-status" id="wc-status"><span class="wc-dot"></span><span id="wc-status-text">本機預覽模式</span></p>
@@ -698,8 +698,8 @@
     <h1 class="aud-title">聽到「難民」的時候，<br>你的第一個想法是什麼？</h1>
     <form id="aud-form" class="aud-form" autocomplete="off">
       <label for="aud-input" class="sr-only">輸入一個詞或一句話</label>
-      <input id="aud-input" type="text" maxlength="30" placeholder="輸入一個詞或一句話" enterkeyhint="send" required>
-      <div class="aud-meta"><span>限 30 字以內</span><span id="aud-count">0 / 30</span></div>
+      <input id="aud-input" type="text" maxlength="20" placeholder="輸入一個詞或一句話" enterkeyhint="send" required>
+      <div class="aud-meta"><span>限 20 字以內</span><span id="aud-count">0 / 20</span></div>
       <button type="submit" id="aud-submit" class="aud-submit">送出想法</button>
     </form>
     <p id="aud-feedback" class="aud-feedback" aria-live="polite"></p>
@@ -1009,7 +1009,7 @@
   // ===== 即時互動文字雲（Slide 2 簡報端＋ ?mode=wordcloud 聽眾端） =====
   (() => {
     const API = (typeof WORDCLOUD_API_URL === 'string' ? WORDCLOUD_API_URL : '').trim();
-    const MAX_LEN = 30;
+    const MAX_LEN = 20; // 與 Apps Script 端的長度上限一致
     const cleanWord = raw => Array.from(String(raw || '').replace(/\s+/g, ' ').trim()).slice(0, MAX_LEN).join('');
     const keyOf = word => word.toLowerCase();
 
