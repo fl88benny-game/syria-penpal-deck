@@ -697,8 +697,8 @@
     <p class="aud-kicker">國際教育課程現場互動</p>
     <h1 class="aud-title">聽到「難民」的時候，<br>你的第一個想法是什麼？</h1>
     <form id="aud-form" class="aud-form" autocomplete="off">
-      <label for="aud-input" class="sr-only">輸入一個詞</label>
-      <input id="aud-input" type="text" maxlength="12" placeholder="輸入一個詞，例如：戰爭、帳篷、家園、勇敢…" enterkeyhint="send" required>
+      <label for="aud-input" class="sr-only">輸入一個詞或一句話</label>
+      <input id="aud-input" type="text" maxlength="12" placeholder="輸入一個詞或一句話" enterkeyhint="send" required>
       <div class="aud-meta"><span>限 12 字以內</span><span id="aud-count">0 / 12</span></div>
       <button type="submit" id="aud-submit" class="aud-submit">送出想法</button>
     </form>
@@ -1026,7 +1026,7 @@
       form.addEventListener('submit', async event => {
         event.preventDefault();
         const word = cleanWord(input.value);
-        if (!word) { say('請先輸入一個詞喔！', 'error'); input.focus(); return; }
+        if (!word) { say('請先輸入一個詞或一句話喔！', 'error'); input.focus(); return; }
         if (!API) { say('講者尚未設定接收網址，暫時無法送出。', 'error'); return; }
         submit.disabled = true; submit.textContent = '送出中…'; say('');
         try {
