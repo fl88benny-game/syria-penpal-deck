@@ -111,7 +111,6 @@
     .photo[data-file$="ext3-brothers.jpg"], .photo[data-file$="ext4-boardgame.jpg"] { background:var(--paper-deep); }
     .photo[data-file$="w5-postcard-front.jpg"] img, .photo[data-file$="w5-postcard-back.jpg"] img,
     .photo[data-file$="ext3-brothers.jpg"] img, .photo[data-file$="ext4-boardgame.jpg"] img { object-fit:contain; object-position:center; }
-    .photo[data-file$="w5-postcard-front.jpg"]:hover img, .photo[data-file$="w5-postcard-back.jpg"]:hover img,
     .photo[data-file$="ext3-brothers.jpg"]:hover img, .photo[data-file$="ext4-boardgame.jpg"]:hover img { transform:none; }
     .photo figcaption { position:absolute; bottom:0; left:0; right:0; padding:36px 22px 15px; background:linear-gradient(180deg,rgba(28,26,25,0) 0%,rgba(28,26,25,.55) 45%,rgba(28,26,25,.82) 100%); color:#fff; font-size:17px; font-weight:500; line-height:1.4; letter-spacing:.5px; }
 
@@ -185,14 +184,14 @@
     .cover-layout h1 { position:relative; padding-bottom:22px; white-space:nowrap; }
     .cover-layout h1::after { content:""; position:absolute; left:2px; bottom:0; width:88px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--terra) 0 60%,var(--olive) 60%); }
     /* 封面照片：相框鎖定原圖比例 1447×982，照片完整顯示不裁切；圖說移到相框下方 */
-    .cover-layout .photo.cover-photo { justify-self:start; width:100%; max-width:calc(620px * 1447 / 982); height:auto; overflow:visible; background:none; border-radius:0; box-shadow:none; isolation:auto; }
-    .cover-frame { display:block; width:100%; aspect-ratio:1447 / 982; max-height:620px; border-radius:48px 24px 24px 24px; overflow:hidden; background:var(--paper-deep); box-shadow:22px 22px 0 -4px var(--terra-soft),var(--shadow-lg); }
+    .cover-layout .photo.cover-photo { justify-self:start; width:100%; max-width:calc(522px * 1447 / 982); height:auto; overflow:visible; background:none; border-radius:0; box-shadow:none; isolation:auto; }
+    .cover-frame { display:block; width:100%; aspect-ratio:1447 / 982; max-height:522px; border-radius:48px 24px 24px 24px; overflow:hidden; background:var(--paper-deep); box-shadow:22px 22px 0 -4px var(--terra-soft),var(--shadow-lg); }
     .cover-frame img { width:100%; height:100%; object-fit:cover; }
     /* 滑鼠移入時整個相框微微放大，照片本身不裁切 */
     .cover-frame { transition:transform 1.2s var(--ease), box-shadow 1.2s var(--ease); transform-origin:center; }
     .cover-photo:hover .cover-frame { transform:scale(1.025); }
     .cover-photo:hover .cover-frame img { transform:none; }
-    .cover-layout .photo.cover-photo figcaption { position:static; padding:16px 6px 0; background:none; color:var(--muted); font-size:16px; font-weight:500; letter-spacing:1.5px; }
+    .cover-layout .photo.cover-photo figcaption { position:static; margin:32px 0 0; padding:0 6px; overflow:visible; line-height:1.6; background:none; color:var(--muted); font-size:16px; font-weight:500; letter-spacing:1.5px; }
     .cover-layout .photo.missing::before { font-size:24px; }
     .cover-sub { display:inline-block; font-size:22px; font-weight:700; color:var(--olive-dark); background:var(--olive-soft); padding:6px 16px; border-radius:10px; margin-bottom:18px; }
     .cover-label { margin-top:28px; font-size:17px; letter-spacing:2px; color:var(--muted); }
@@ -210,6 +209,8 @@
     .phase:nth-child(4) .phase-number { background:var(--terra); box-shadow:0 0 0 6px var(--card),0 0 0 7px #E9C3B5; }
     .phase:hover .phase-number { transform:scale(1.1) rotate(-6deg); }
     .phase h3 { margin-top:16px; font-size:28px; }
+    /* 課程地圖標籤：略縮字級與內距，四張卡片單行顯示，主標題維持同一高度 */
+    .phase .tag { font-size:14px; padding:5px 11px; letter-spacing:0; white-space:nowrap; max-width:100%; }
     .phase p { font-size:20px; line-height:1.65; color:var(--muted); }
     .phase .jump { position:absolute; left:28px; bottom:26px; color:var(--olive); font-size:17px; font-weight:700; letter-spacing:.5px; transition:color .25s,letter-spacing .35s var(--ease); }
     .phase:hover .jump { color:var(--terra); letter-spacing:2px; }
@@ -233,6 +234,11 @@
     .face.back { transform:rotateY(180deg); background:linear-gradient(150deg,var(--olive) 0%,var(--olive-dark) 100%); border-color:transparent; color:#fff; }
     .face.back strong { color:#fff; }
     .face.back .description { color:rgba(255,255,255,.88); }
+    /* 文化卡背面：左文右圖，三張圖片尺寸一致（白底插圖放在暖白圓角底襯上） */
+    .face.back.has-img { flex-direction:row; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px 20px 28px; }
+    .face.back.has-img strong { margin:0 0 6px; }
+    .face.back .back-text { display:flex; flex-direction:column; justify-content:center; min-width:0; flex:1 1 auto; }
+    .face.back .back-img { width:96px; height:96px; flex-shrink:0; object-fit:contain; padding:6px; border-radius:16px; background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.18),0 6px 16px rgba(20,35,28,.28); }
     .face strong { display:block; font-size:29px; font-weight:900; margin:8px 0; }
     .face .description { font-size:21px; line-height:1.6; color:var(--ink-soft); }
     .face .mini { font-size:15px; font-weight:700; letter-spacing:2.5px; color:var(--terra); }
@@ -244,6 +250,21 @@
     .war-grid h3 { color:var(--olive-dark); }
     .compare-photo { height:395px; }
     .compare-photo:not([hidden]) { animation:fadeSwap .55s var(--ease) both; }
+    /* W3 對照圖：右欄上移與主標題頂部對齊；固定相框高度，兩張不同比例的圖完整顯示不裁切 */
+    #slide-5 h2 { max-width:611px; }
+    #slide-5 .war-grid > div:last-child { margin-top:-77px; }
+    #slide-5 .compare-bar { display:flex; align-items:stretch; gap:12px; margin-bottom:16px; white-space:nowrap; }
+    #slide-5 .compare-bar .segmented { margin-bottom:0; }
+    .live-compare { display:inline-flex; align-items:center; gap:6px; padding:0 24px; border:1px solid #C86D51; border-radius:999px; background:#FFFDF8; color:#C86D51; font-size:19px; font-weight:600; text-decoration:none; transition:background .3s var(--ease),color .25s,transform .25s var(--ease),box-shadow .3s; }
+    .live-compare:hover, .live-compare:focus-visible { background:#C86D51; color:#fff; transform:translateY(-2px); box-shadow:0 6px 16px rgba(200,109,81,.3); }
+    .live-compare:active { transform:translateY(0) scale(.97); }
+    #slide-5 .compare-photo { height:485px; background:#F4EFE7; }
+    #slide-5 .compare-photo img { object-fit:contain; object-position:center; }
+    /* 對照圖 Hover Zoom：靜止時完整顯示，滑鼠移入時在圓角相框內微微放大並加深陰影 */
+    #slide-5 .compare-photo { overflow:hidden; transition:box-shadow .45s cubic-bezier(0.22, 1, 0.36, 1); }
+    #slide-5 .compare-photo img { transition:transform .45s cubic-bezier(0.22, 1, 0.36, 1); }
+    #slide-5 .compare-photo:hover { box-shadow:var(--shadow-lg); }
+    #slide-5 .compare-photo:hover img { transform:scale(1.05); }
     .segmented { display:inline-flex; gap:4px; margin-bottom:16px; padding:5px; background:var(--paper-deep); border:1px solid var(--line); border-radius:999px; }
     .segmented button { padding:9px 26px; font-size:19px; font-weight:600; border:0; background:transparent; border-radius:999px; color:var(--muted); transition:background .3s var(--ease),color .25s,box-shadow .3s,transform .15s; }
     .segmented button:hover { color:var(--ink); background:rgba(255,255,255,.7); }
@@ -260,18 +281,35 @@
     #postcard:hover .face { box-shadow:var(--shadow-lg); }
     #postcard:hover .flip-inner { transform:translateY(-6px) rotateX(2deg); }
     #postcard[aria-pressed="true"]:hover .flip-inner { transform:translateY(-6px) rotateY(180deg) rotateX(-2deg); }
-    #postcard .face.back { padding:14px; background:#FFFDF8; border-color:var(--line); }
-    .post-front-grid { display:grid; grid-template-columns:1.25fr .85fr; gap:26px; height:100%; align-items:center; }
+    #postcard .face.back { background:#FFFDF8; border-color:var(--line); color:var(--ink-soft); }
+    .post-front-grid { display:grid; grid-template-columns:37fr 63fr; gap:24px; height:100%; align-items:center; }
     .letter { font-family:Georgia,"Times New Roman",var(--serif); font-size:22px; line-height:1.7; color:var(--ink-soft); }
     .letter strong { font-size:25px; font-style:italic; color:var(--olive-dark); }
     .letter .wish { color:var(--terra-dark); font-style:italic; font-weight:700; font-size:21px; }
-    .post-front-grid .photo { height:305px; border-radius:8px; box-shadow:0 2px 8px rgba(44,42,41,.1); transform:rotate(1.5deg); }
+    .post-front-grid .photo { width:100%; height:auto; aspect-ratio:800 / 566; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(44,42,41,.1); transform:rotate(1.5deg); }
+    /* 明信片照片：完整顯示，滑鼠移入時在圓角框內微微放大 */
+    #postcard .post-photo img { object-fit:contain; transition:transform .45s cubic-bezier(0.22, 1, 0.36, 1); }
+    #postcard .post-photo:hover img { transform:scale(1.05); }
+    #postcard .letter { font-size:17px; line-height:1.6; }
+    #postcard .letter strong { font-size:21px; color:var(--olive-dark); margin:0; display:inline; }
+    #postcard .letter .wish { font-size:16.5px; }
+    .draw-note { display:flex; flex-direction:column; gap:10px; font-size:19px; line-height:1.7; color:var(--ink-soft); }
+    #postcard .draw-note strong { font-size:27px; font-weight:900; color:var(--olive-dark); margin:0; }
+    #postcard .draw-note .mini { color:var(--terra); }
     .post-front-grid .photo.missing::before { font-size:18px; padding-top:58px; background-size:48px 48px; }
     .post-front-grid .photo.missing::after { font-size:12px; padding:3px 10px 3px 26px; background-position:9px center,0 0; }
     .post-back-photo { height:100%; border-radius:8px; }
     #postcard-side { font-weight:600; color:var(--olive-dark) !important; }
     .postcard-grid .list strong { color:var(--terra-dark); }
     .ngo-photo { height:200px; margin-top:18px; }
+    /* 外連小按鈕（放在眉標列，與「動態對照圖」同配色） */
+    .eyebrow .eyebrow-link { margin-left:-2px; padding:5px 14px; font-size:15px; font-weight:700; letter-spacing:1px; text-transform:none; line-height:1.4; }
+    /* Slide 6：右欄上移與主標題頂部齊平，NGO 照片拉高到與明信片底部對齊 */
+    #slide-6 .postcard-grid { align-items:start; }
+    #slide-6 h2, #slide-6 .intro { max-width:828px; }
+    #slide-6 .postcard-grid > div:last-child { margin-top:-124px; display:flex; flex-direction:column; }
+    #slide-6 .ngo-photo { height:339px; }
+    #slide-6 .ngo-path { margin:17px 0 0; text-align:center; white-space:nowrap; }
 
     /* 06 學校與挑戰 */
     .school-grid { display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:20px; }
@@ -284,6 +322,12 @@
     .school-table tbody tr { transition:background .2s; }
     .school-table tbody tr:hover td { background:#FBF6F0; }
     .school-photo { height:175px; margin-top:18px; }
+    #slide-7 .school-grid { grid-template-columns:.94fr 1.06fr; margin-top:14px; }
+    #slide-7 .school-grid > div:last-child { display:flex; flex-direction:column; }
+    #slide-7 .school-table th, #slide-7 .school-table td { padding:6px 16px; line-height:1.35; }
+    #slide-7 .school-photo { width:100%; height:auto; aspect-ratio:1600 / 900; margin-top:12px; overflow:hidden; }
+    #slide-7 .school-photo img { width:100%; height:100%; object-fit:cover; object-position:center; }
+    #slide-7 .school-note { margin:auto 0 0; }
     .challenge { border:1px solid var(--line); background:var(--card); border-radius:16px; margin-bottom:10px; overflow:hidden; box-shadow:0 1px 2px rgba(44,42,41,.04); transition:box-shadow .3s var(--ease),border-color .3s; position:relative; }
     .challenge::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--terra); transform:scaleY(0); transition:transform .35s var(--ease); }
     .challenge:has(button[aria-expanded="true"]) { box-shadow:var(--shadow-md); border-color:transparent; }
@@ -332,6 +376,7 @@
     .extension-photo { height:365px; }
     .tab-copy p { font-size:23px; line-height:1.7; }
     .tab-copy .note { font-size:18px; }
+    .ext-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
 
     /* 09 結語 */
     .end-layout { display:grid; grid-template-columns:1.6fr .8fr; gap:56px; align-items:center; margin-top:34px; }
@@ -348,6 +393,19 @@
     .qr-photo img { object-fit:contain; padding:12px; }
     .qr-photo:hover img { transform:none; }
     .resource-card h3 { margin-top:22px; color:var(--olive-dark); }
+    #slide-10 .end-layout { grid-template-columns:54fr 46fr; gap:48px; }
+    #slide-10 .value-path { gap:12px; }
+    #slide-10 .value { padding:20px 16px; }
+    #slide-10 .value span { white-space:nowrap; }
+    #slide-10 .end-side { display:flex; flex-direction:column; align-items:stretch; gap:16px; width:100%; max-width:420px; justify-self:center; min-width:0; }
+    #slide-10 .collage-photo { width:100%; height:auto; aspect-ratio:915 / 805; margin:0; border-radius:22px; overflow:hidden; background:var(--paper-deep); box-shadow:var(--shadow-md); }
+    #slide-10 .collage-photo img { width:100%; height:100%; object-fit:contain; }
+    #slide-10 .collage-photo:hover img { transform:scale(1.035); }
+    #slide-10 .resource-card { display:flex; align-items:center; gap:18px; padding:14px 20px 14px 14px; text-align:left; border-radius:22px; }
+    #slide-10 .qr-photo { width:124px; height:124px; flex-shrink:0; margin:0; border-radius:14px; }
+    #slide-10 .qr-photo img { object-fit:contain; padding:4px; image-rendering:pixelated; }
+    #slide-10 .resource-copy h3 { margin:0 0 6px; font-size:21px; white-space:nowrap; }
+    #slide-10 .resource-copy p { margin:0; font-size:16px; line-height:1.55; color:var(--ink-soft); }
 
     /* W1／W2 週次卡與 W3 新增區塊 */
     .week-grid { display:grid; grid-template-columns:1fr 1.25fr .78fr; gap:24px; margin-top:16px; align-items:stretch; }
@@ -546,11 +604,11 @@
     <p class="intro">點選任一階段，直接前往課程現場。</p>
     <div class="timeline">
       <button class="phase" type="button" data-goto="3"><span class="phase-number">01</span><span class="tag">W1–W3｜三套前導課程</span><h3>認識與背景</h3><p>Who is he → Syrian Culture<br>→ Start of War</p><span class="jump">前往啟程篇 →</span></button>
-      <button class="phase" type="button" data-goto="5"><span class="phase-number">02</span><span class="tag">W4–W5</span><h3>明信片行動</h3><p>用英文介紹自己<br>透過 NGO 傳遞祝福</p><span class="jump">前往行動篇 →</span></button>
-      <button class="phase" type="button" data-goto="6"><span class="phase-number">03</span><span class="tag">W6–W7</span><h3>深化與同理</h3><p>看見就學困境<br>思考逃亡路上的選擇</p><span class="jump">前往深化篇 →</span></button>
+      <button class="phase" type="button" data-goto="5"><span class="phase-number">02</span><span class="tag">W4–W5｜真實 × 一對一 × 書信交流</span><h3>明信片行動</h3><p>用英文介紹自己<br>透過 NGO 傳遞祝福</p><span class="jump">前往行動篇 →</span></button>
+      <button class="phase" type="button" data-goto="6"><span class="phase-number">03</span><span class="tag">W6–W7｜兩套深化課程</span><h3>深化與同理</h3><p>看見就學困境<br>思考逃亡路上的選擇</p><span class="jump">前往深化篇 →</span></button>
       <button class="phase" type="button" data-goto="8"><span class="phase-number">04</span><span class="tag warm">W8–W11｜四大延伸課程</span><h3>公民行動</h3><p>特展、義賣、互動故事<br>與數位桌遊體驗</p><span class="jump">前往延伸篇 →</span></button>
     </div>
-    <p class="note" style="margin-top:28px">研習提問：哪個階段最適合帶入你的課堂？</p>
+    <p class="note" style="margin-top:28px">研習提問：為什麼明信片書寫不是放在最後才做？</p>
   </section>
 
   <!-- Slide 4：翻卡使用原生 button，支援觸控、滑鼠與 Enter／空白鍵。 -->
@@ -572,11 +630,11 @@
       </div>
       <figure class="photo" data-topic="分組拼圖課堂實景" data-file="images/w1-puzzle-class.jpg"><img src="images/w1-puzzle-class.jpg" alt="學生分組完成敘利亞主題拼圖" onerror="photoError(this)"><figcaption>W1｜從合作任務開始認識彼此</figcaption></figure>
     </div>
-    <p class="small" style="margin:12px 0 0">W2 文化翻轉卡：點擊卡片，翻開敘利亞的生活文化。<span style="float:right;font-size:15px">國旗資料：<a href="https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/91436/constitution2.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">2012 憲法</a>／<a href="https://www.refworld.org/sites/default/files/2026-06/sryia_constituional_declaration.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">2025 憲法宣言</a>（連網）</span></p>
+    <p class="small" style="margin:12px 0 0">W2 文化翻轉卡：點擊卡片，翻開敘利亞的生活文化。<span style="float:right;font-size:15px">一次意外的錯誤，讓我們發現謹慎查證很重要．．．</span></p>
     <div class="flip-grid">
-      <button class="flip" type="button" aria-pressed="false" aria-label="翻開茉莉花文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 01</span><strong>茉莉花</strong><span class="description">一朵花，能傳達什麼？</span><span class="mini">點擊翻面 →</span></span><span class="face back" aria-hidden="true"><strong>愛的象徵</strong><span class="description">以茉莉花認識城市與情感。<br>問學生：你會用什麼花<br>代表自己的家鄉？</span></span></span></button>
-      <button class="flip" type="button" aria-pressed="false" aria-label="翻開阿勒坡手工皂文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 02</span><strong>阿勒坡手工皂</strong><span class="description">日常用品裡的時間與工藝</span><span class="mini">點擊翻面 →</span></span><span class="face back" aria-hidden="true"><strong>橄欖油 × 等待</strong><span class="description">以橄欖油製皂，熟成乾燥<br>約需 6–9 個月。<br>看見地方工藝的價值。</span></span></span></button>
-      <button class="flip" type="button" aria-pressed="false" aria-label="翻開敘利亞飲食文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 03</span><strong>一起吃什麼？</strong><span class="description">用食物交換生活故事</span><span class="mini">點擊翻面 →</span></span><span class="face back" aria-hidden="true"><strong>沙威瑪與鷹嘴豆泥</strong><span class="description">Shawarma & Hummus<br>你想邀請 Sami<br>品嚐哪一道台灣料理？</span></span></span></button>
+      <button class="flip" type="button" aria-pressed="false" aria-label="翻開茉莉花文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 01</span><strong>茉莉花</strong><span class="description">一朵花，能傳達什麼？</span><span class="mini">點擊翻面 →</span></span><span class="face back has-img" aria-hidden="true"><span class="back-text"><strong>愛的象徵</strong><span class="description">以茉莉花認識城市與情感。<br>問學生：你會用什麼花<br>代表自己的家鄉？</span></span><img class="back-img" src="images/jasmine.png" alt=""></span></span></button>
+      <button class="flip" type="button" aria-pressed="false" aria-label="翻開阿勒坡手工皂文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 02</span><strong>阿勒坡手工皂</strong><span class="description">日常用品裡的時間與工藝</span><span class="mini">點擊翻面 →</span></span><span class="face back has-img" aria-hidden="true"><span class="back-text"><strong>橄欖油 × 等待</strong><span class="description">以橄欖油製皂，熟成乾燥<br>約需 6–9 個月。<br>看見地方工藝的價值。</span></span><img class="back-img" src="images/soap.png" alt=""></span></span></button>
+      <button class="flip" type="button" aria-pressed="false" aria-label="翻開敘利亞飲食文化卡"><span class="flip-inner"><span class="face front"><span class="mini">CULTURE 03</span><strong>一起吃什麼？</strong><span class="description">用食物交換生活故事</span><span class="mini">點擊翻面 →</span></span><span class="face back has-img" aria-hidden="true"><span class="back-text"><strong>沙威瑪與鷹嘴豆泥</strong><span class="description">Shawarma & Hummus<br>你想邀請 Sami<br>品嚐哪一道台灣料理？</span></span><img class="back-img" src="images/hummus.png" alt=""></span></span></button>
     </div>
   </section>
 
@@ -592,38 +650,44 @@
         <div class="stat-row"><div class="stat"><span>阿勒坡 死亡人數</span><strong>約 79,000 人</strong></div><div class="stat"><span>難民人口飆升</span><strong>6.9 million</strong></div><div class="stat"><span>境內流離失所</span><strong>7.6 million</strong></div></div>
       </div>
       <div>
-        <div class="segmented" role="group" aria-label="切換城市戰前與戰後照片"><button type="button" data-compare="before" aria-pressed="true" aria-controls="city-before">戰前城市</button><button type="button" data-compare="after" aria-pressed="false" aria-controls="city-after">戰後城市</button></div>
-        <figure class="photo compare-photo" id="city-before" data-topic="戰前敘利亞的城市生活" data-file="images/w3-before.jpg"><img src="images/w3-before.jpg" alt="戰前敘利亞城市的街景" onerror="photoError(this)"><figcaption>戰前｜街道、生活與熟悉的日常</figcaption></figure>
-        <figure class="photo compare-photo" id="city-after" data-topic="戰後敘利亞城市樣貌（宜選同一地點）" data-file="images/w3-after.jpg" hidden><img src="images/w3-after.jpg" alt="受戰爭破壞的敘利亞城市街景" onerror="photoError(this)"><figcaption>戰後｜被改變的生活空間</figcaption></figure>
+        <div class="compare-bar"><div class="segmented" role="group" aria-label="切換戰爭前後對照圖"><button type="button" data-compare="before" aria-pressed="true" aria-controls="city-before">對照圖1</button><button type="button" data-compare="after" aria-pressed="false" aria-controls="city-after">對照圖2</button></div><a class="live-compare" href="https://view.genially.com/6b17e19244ccf331739d1656" target="_blank" rel="noopener noreferrer">動態對照圖 <span aria-hidden="true">↗</span><span class="sr-only">（另開新分頁）</span></a></div>
+        <figure class="photo compare-photo" id="city-before" data-topic="戰前敘利亞的城市生活" data-file="images/w3-before.jpg"><img src="images/w3-before.jpg" alt="戰前敘利亞城市的街景" onerror="photoError(this)"></figure>
+        <figure class="photo compare-photo" id="city-after" data-topic="戰後敘利亞城市樣貌（宜選同一地點）" data-file="images/w3-after.jpg" hidden><img src="images/w3-after.jpg" alt="受戰爭破壞的敘利亞城市街景" onerror="photoError(this)"></figure>
         <p class="caption-text">觀察提問：除了建築物，戰爭還帶走了哪些日常？</p>
-        <p class="small">照片請標示地點、日期與來源；此頁呈現歷史與課程故事。</p>
+        <p class="small">敘利亞首都大馬士革與世界古都阿勒坡於戰爭前後的差異</p>
       </div>
     </div>
   </section>
 
   <!-- Slide 6：明信片正面含可編輯英文，背面放學生作品。 -->
   <section class="slide" id="slide-6" data-label="行動：Penpal Project" aria-labelledby="title-5" hidden>
-    <p class="eyebrow">W4–W5 / Writing Letters to Syria <span class="tag">搭配 PPT 5</span></p>
+    <p class="eyebrow">W4–W5 / Writing Letters to Syria <span class="tag">搭配 PPT 5</span><a class="live-compare eyebrow-link" href="https://www.zywfjh.kh.edu.tw/" target="_blank" rel="noopener noreferrer">歷年作品 <span aria-hidden="true">↗</span><span class="sr-only">（另開新分頁）</span></a></p>
     <h2 id="title-5">Penpal Project：讓祝福真正抵達</h2>
-    <p class="intro" style="margin-bottom:10px">點擊明信片翻面：正面用英文交流，背面用畫作介紹自己。</p>
+    <p class="intro" style="margin-bottom:10px">點擊明信片翻面：正面用畫作介紹自己，背面用英文交流。</p>
     <div class="postcard-grid">
       <div>
-        <button id="postcard" class="flip" type="button" aria-pressed="false" aria-label="翻轉明信片，查看英文範本與學生畫作">
+        <button id="postcard" class="flip" type="button" aria-pressed="false" aria-label="翻轉明信片，查看學生畫作與英文範本">
           <span class="flip-inner">
             <span class="face front">
               <span class="post-front-grid">
-                <span class="letter" lang="en"><strong>Dear friend,</strong><br>My name is ____.<br>I am from Taiwan.<br>I like music and drawing.<br>This is my picture of bubble tea.<br><span class="wish">I hope you are safe.<br>I wish you peace and happiness.</span><br>Your friend, ____</span>
-                <span class="photo" data-topic="學生明信片英文正面" data-file="images/w5-postcard-front.jpg"><img src="images/w5-postcard-front.jpg" alt="學生手寫英文明信片正面" onerror="photoError(this)"></span>
+                <span class="draw-note"><span class="mini">FRONT｜手繪正面</span><strong>用畫作介紹自己</strong>畫出珍珠奶茶、臭豆腐等台灣美食，或自己的興趣，讓圖像先替我們打招呼。</span>
+                <span class="photo post-photo" data-topic="學生手繪作品：珍珠奶茶、臭豆腐或興趣" data-file="images/w5-postcard-back.jpg"><img src="images/w5-postcard-back.jpg" alt="學生以台灣食物或個人興趣創作的手繪明信片正面" onerror="photoError(this)"></span>
               </span>
             </span>
-            <span class="face back" aria-hidden="true"><span class="photo post-back-photo" data-topic="學生手繪作品：珍珠奶茶、臭豆腐或興趣" data-file="images/w5-postcard-back.jpg"><img src="images/w5-postcard-back.jpg" alt="學生以台灣食物或個人興趣創作的明信片背面" onerror="photoError(this)"></span></span>
+            <span class="face back" aria-hidden="true">
+              <span class="post-front-grid">
+                <span class="letter" lang="en"><strong>Dear friend,</strong><br>My name is ____.<br>I am from Taiwan.<br>I like music and drawing.<br>This is my picture of bubble tea.<br><span class="wish">I hope you are safe.<br>I wish you peace and happiness.</span><br>Your friend, ____</span>
+                <span class="photo post-photo" data-topic="學生明信片英文背面" data-file="images/w5-postcard-front.jpg"><img src="images/w5-postcard-front.jpg" alt="學生手寫英文明信片背面" onerror="photoError(this)"></span>
+              </span>
+            </span>
           </span>
         </button>
-        <p id="postcard-side" class="small" style="text-align:center;margin:12px 0 0">目前：英文正面｜點擊翻至手繪背面</p>
+        <p id="postcard-side" class="small" style="text-align:center;margin:12px 0 0">目前：手繪正面｜點擊翻至英文背面</p>
       </div>
       <div>
-        <ol class="list" style="font-size:21px;line-height:1.65"><li><strong>正面寫英文：</strong>自我介紹、介紹畫作、同理心祝福句。</li><li><strong>背面畫台灣：</strong>珍珠奶茶、臭豆腐等台灣美食，或自己的興趣。</li><li><strong>交付 NGO：</strong>由援助敘利亞的組織安排志工，親手帶給敘利亞學生。</li></ol>
+        <ol class="list" style="font-size:21px;line-height:1.65"><li><strong>正面畫台灣：</strong>珍珠奶茶、臭豆腐等台灣美食，或自己的興趣。</li><li><strong>背面寫英文：</strong>自我介紹、介紹畫作、同理心祝福句。</li><li><strong>交付 NGO：</strong>由援助敘利亞的組織安排志工，親手帶給敘利亞學生。</li></ol>
         <figure class="photo ngo-photo" data-topic="將明信片交給 NGO 志工" data-file="images/w7-ngo-handover.jpg"><img src="images/w7-ngo-handover.jpg" alt="學生將完成的明信片交給 NGO 志工" onerror="photoError(this)"><figcaption>從寫作任務，走向真實交流</figcaption></figure>
+        <p class="small ngo-path">歷年作品路徑：文府校網 → 國際雙語學習 → 左欄相片集</p>
       </div>
     </div>
   </section>
@@ -643,15 +707,15 @@
         <div class="challenge"><button type="button" aria-expanded="true" aria-controls="challenge-1"><span>01　語言障礙</span><span aria-hidden="true">−</span></button><div class="challenge-body" id="challenge-1">在家說阿拉伯語，上課卻要聽懂土耳其語。如何理解課本、表達問題與交朋友？</div></div>
         <div class="challenge"><button type="button" aria-expanded="false" aria-controls="challenge-2"><span>02　霸凌</span><span aria-hidden="true">＋</span></button><div class="challenge-body" id="challenge-2" hidden>因語言、身分或差異而被排擠。班級可以怎麼建立友善、願意互相支持的環境？</div></div>
         <div class="challenge"><button type="button" aria-expanded="false" aria-controls="challenge-3"><span>03　心理創傷</span><span aria-hidden="true">＋</span></button><div class="challenge-body" id="challenge-3" hidden>戰爭與失去家園的經驗，可能影響安全感、睡眠與專注。支持從傾聽與穩定陪伴開始。</div></div>
-        <div class="challenge"><button type="button" aria-expanded="false" aria-controls="challenge-4"><span>04　經濟問題</span><span aria-hidden="true">＋</span></button><div class="challenge-body" id="challenge-4" hidden>課程案例提到費用高達 1,500 土耳其里拉，約新台幣 1,000 元；對流離失所的家庭是一筆負擔。</div></div>
-        <p class="small" style="margin-top:10px">金額與換算依提供的課程案例，非即時匯率；教學時可補上資料年份與費用項目。</p>
+        <div class="challenge"><button type="button" aria-expanded="false" aria-controls="challenge-4"><span>04　經濟問題</span><span aria-hidden="true">＋</span></button><div class="challenge-body" id="challenge-4" hidden>與我們合作的敘利亞老師提到，他們的學費高達 1,500 土耳其里拉，約新台幣 1,000 元；對流離失所的家庭是一筆負擔。</div></div>
+        <p class="note school-note">研習提問：看到敘利亞難民營裡的學校，我們的學生通常會說什麼？</p>
       </div>
     </div>
   </section>
 
   <!-- Slide 8：節點與詳細說明透過 JS 資料表對應。 -->
   <section class="slide" id="slide-8" data-label="同理：背包與逃亡路線" aria-labelledby="title-7" hidden>
-    <p class="eyebrow">W6–W7 / Refugee Backpack and Their Journey <span class="tag">搭配 PPT 7</span></p>
+    <p class="eyebrow">W6–W7 / Refugee Backpack and Their Journey <span class="tag">搭配 PPT 7</span><a class="live-compare eyebrow-link" href="https://view.genially.com/68a4e6125795e420ecb0f3bf" target="_blank" rel="noopener noreferrer">黑夜行 <span aria-hidden="true">↗</span><span class="sr-only">（另開新分頁）</span></a></p>
     <h2 id="title-7">如果只能帶一個背包，你會留下什麼？</h2>
     <p class="intro" style="margin-bottom:10px">從「露營帶什麼」出發，思考被迫離家時的需要與取捨。點選四站，追蹤中東到歐洲的路線。</p>
     <div class="route-layout">
@@ -683,10 +747,10 @@
       <button class="tab" id="tab-3" role="tab" type="button" aria-selected="false" aria-controls="extension-3" tabindex="-1">W10 Brothers Across Borders</button>
       <button class="tab" id="tab-4" role="tab" type="button" aria-selected="false" aria-controls="extension-4" tabindex="-1">W11 生存之路數位桌遊</button>
     </div>
-    <div class="tab-panel" id="extension-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0"><div class="tab-copy"><span class="tag warm">W8｜把學習帶進校園</span><h3 style="font-size:33px;margin-top:20px">圖書館難民特展</h3><p>將文化探索、難民議題與學生作品整理成展覽，邀請全校師生從故事與提問開始理解。</p><div class="note">行動提問：觀展後，你希望同學記住什麼？<br>可加入導覽、回饋卡與延伸閱讀。</div></div><figure class="photo extension-photo" data-topic="圖書館難民特展現場" data-file="images/ext1-exhibition.jpg"><img src="images/ext1-exhibition.jpg" alt="圖書館難民議題特展與學生作品" onerror="photoError(this)"><figcaption>W8｜策展與公共溝通</figcaption></figure></div>
+    <div class="tab-panel" id="extension-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0"><div class="tab-copy"><span class="tag warm">W8｜把學習帶進校園</span><h3 style="font-size:33px;margin-top:20px">圖書館難民特展</h3><p>將文化探索、難民議題與學生作品整理成展覽，邀請全校師生從故事與提問開始理解。</p><div class="note">行動提問：觀展後，你希望同學記住什麼？<br>可加入導覽、回饋卡與延伸閱讀。</div><div class="ext-links"><a class="solid-button" href="https://drive.google.com/drive/folders/1UQqWrckvo9IRidar2zKfDXeMcuSYlFDw?usp=sharing" target="_blank" rel="noopener noreferrer">海報閱覽 ↗</a><a class="solid-button" href="https://view.genially.com/6906bd87043d90a6d8e5ba7d" target="_blank" rel="noopener noreferrer">數位闖關 ↗</a></div></div><figure class="photo extension-photo" data-topic="圖書館難民特展現場" data-file="images/ext1-exhibition.jpg"><img src="images/ext1-exhibition.jpg" alt="圖書館難民議題特展與學生作品" onerror="photoError(this)"><figcaption>W8｜策展與公共溝通</figcaption></figure></div>
     <div class="tab-panel" id="extension-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W9｜讓創作成為支持</span><h3 style="font-size:33px;margin-top:20px">校慶敘利亞明信片義賣</h3><p>學生分享明信片背後的故事，練習介紹作品、說明議題與義賣目的，把關心轉化成具體行動。</p><div class="note">課程可加入分工、收支記錄與成果回報，讓行動的目的與資源流向清楚可見。</div></div><figure class="photo extension-photo" data-topic="校慶敘利亞明信片義賣" data-file="images/ext2-charity-sale.jpg"><img src="images/ext2-charity-sale.jpg" alt="學生在校慶介紹與義賣敘利亞明信片" onerror="photoError(this)"><figcaption>W9｜倡議與合作</figcaption></figure></div>
     <div class="tab-panel" id="extension-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W10｜微電影 × 互動式小說體驗</span><h3 style="font-size:31px;margin-top:20px">《Brothers Across Borders》</h3><p>以微電影與互動式小說體驗角色處境，讓學生討論：做決定時，哪些選項其實不在自己手上？</p><a class="solid-button" href="https://brothersacrossborders.com/" target="_blank" rel="noopener noreferrer">開啟互動故事 ↗</a><p class="small" style="margin-top:15px">此連結另開分頁，需要網路；離線時可先使用截圖討論。</p></div><figure class="photo extension-photo" data-topic="Brothers Across Borders 互動作品截圖" data-file="images/ext3-brothers.jpg"><img src="images/ext3-brothers.jpg" alt="Brothers Across Borders 互動故事畫面截圖" onerror="photoError(this)"><figcaption>W10｜敘事與觀點理解</figcaption></figure></div>
-    <div class="tab-panel" id="extension-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W11｜數位桌遊體驗</span><h3 style="font-size:29px;margin-top:20px">「如果我是敘利亞難民：生存之路」</h3><p style="font-size:22px">數位桌遊中，學生模擬四個家族成員，經海路或陸路逃往歐盟；面對變賣家產、黑市交易、意外、邊界滯留與喪生等事件。</p><div class="note">活動後安排感受分享：哪些困境超出個人控制？我們能提供什麼支持？讓討論回到人的尊嚴與需要。</div></div><figure class="photo extension-photo" data-topic="生存之路數位桌遊體驗截圖" data-file="images/ext4-boardgame.jpg"><img src="images/ext4-boardgame.jpg" alt="如果我是敘利亞難民生存之路數位桌遊截圖" onerror="photoError(this)"><figcaption>W11｜選擇、限制與課後反思</figcaption></figure></div>
+    <div class="tab-panel" id="extension-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W11｜數位桌遊體驗</span><h3 style="font-size:29px;margin-top:20px">「如果我是敘利亞難民：生存之路」</h3><p style="font-size:22px">數位桌遊中，學生模擬四個家族成員，經海路或陸路逃往歐盟；面對變賣家產、黑市交易、意外、邊界滯留與喪生等事件。</p><div class="note">活動後安排感受分享：哪些困境超出個人控制？我們能提供什麼支持？讓討論回到人的尊嚴與需要。</div><a class="solid-button" href="https://view.genially.com/6a5b6e9256f44ac5a6a537c0" target="_blank" rel="noopener noreferrer" style="margin-top:14px">開啟互動遊戲 ↗</a></div><figure class="photo extension-photo" data-topic="生存之路數位桌遊體驗截圖" data-file="images/ext4-boardgame.jpg"><img src="images/ext4-boardgame.jpg" alt="如果我是敘利亞難民生存之路數位桌遊截圖" onerror="photoError(this)"><figcaption>W11｜選擇、限制與課後反思</figcaption></figure></div>
   </section>
 
   <!-- Slide 10：QR 圖保留真實資源位置，不製作無效 QR Code。 -->
@@ -700,7 +764,10 @@
         <div class="note" style="margin-top:30px;font-size:23px">帶走一個小起點：<br>下一堂課，你想先讓學生認識誰？又想一起完成什麼？</div>
         <button type="button" class="outline-button" data-goto="2" style="margin-top:25px">回到課程地圖</button>
       </div>
-      <div class="resource-card"><figure class="photo qr-photo" data-topic="掃碼帶走簡報或課程資源" data-file="images/qr-code.png"><img src="images/qr-code.png" alt="課程簡報或資源連結的 QR Code" onerror="photoError(this)"></figure><h3>掃碼，帶回你的課堂</h3><p class="small">請放入連結至實際資源的 QR Code。<br>離線投影仍可掃描；開啟線上資源需網路。</p></div>
+      <div class="end-side">
+        <figure class="photo collage-photo" data-topic="敘利亞孩童拼貼照" data-file="images/collage.jpg"><img src="images/collage.jpg" alt="敘利亞孩童照片拼貼" onerror="photoError(this)"></figure>
+        <div class="resource-card"><figure class="photo qr-photo" data-topic="掃碼填寫研習回饋表單" data-file="images/qrcode.png"><img src="images/qrcode.png" alt="研習回饋表單的 QR Code" onerror="photoError(this)"></figure><div class="resource-copy"><h3>掃碼回饋，帶回你的課堂</h3><p>歡迎掃碼填寫研習心得，提交後即可取得本次投影片與學習資源。</p></div></div>
+      </div>
     </div>
   </section>
 
@@ -821,7 +888,7 @@
       card.setAttribute('aria-pressed', String(flipped));
       card.querySelector('.front').setAttribute('aria-hidden', String(flipped));
       card.querySelector('.back').setAttribute('aria-hidden', String(!flipped));
-      if (card.id === 'postcard') document.getElementById('postcard-side').textContent = flipped ? '目前：手繪背面｜點擊翻至英文正面' : '目前：英文正面｜點擊翻至手繪背面';
+      if (card.id === 'postcard') document.getElementById('postcard-side').textContent = flipped ? '目前：英文背面｜點擊翻回手繪正面' : '目前：手繪正面｜點擊翻至英文背面';
     });
   });
 
