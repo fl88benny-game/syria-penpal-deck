@@ -51,7 +51,7 @@
 
     /* ---------- 頂部進度與資訊列 ---------- */
     .progress-track { position:absolute; top:0; left:0; width:100%; height:6px; background:rgba(74,107,93,.12); z-index:10; }
-    #progress { height:100%; width:10%; background:linear-gradient(90deg,var(--olive) 0%,var(--olive) 70%,var(--terra) 100%); border-radius:0 6px 6px 0; transition:width .6s var(--ease); }
+    #progress { height:100%; width:7.69%; background:linear-gradient(90deg,var(--olive) 0%,var(--olive) 70%,var(--terra) 100%); border-radius:0 6px 6px 0; transition:width .6s var(--ease); }
     .topbar { position:absolute; top:26px; left:100px; right:100px; height:44px; display:flex; justify-content:space-between; align-items:center; gap:20px; z-index:4; }
     .brand { display:inline-flex; align-items:center; gap:12px; font-size:16px; font-weight:700; letter-spacing:4px; color:var(--ink-soft); }
     .brand::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--terra); box-shadow:16px 0 0 -2px var(--olive); margin-right:16px; }
@@ -393,19 +393,19 @@
     .qr-photo img { object-fit:contain; padding:12px; }
     .qr-photo:hover img { transform:none; }
     .resource-card h3 { margin-top:22px; color:var(--olive-dark); }
-    #slide-10 .end-layout { grid-template-columns:54fr 46fr; gap:48px; }
-    #slide-10 .value-path { gap:12px; }
-    #slide-10 .value { padding:20px 16px; }
-    #slide-10 .value span { white-space:nowrap; }
-    #slide-10 .end-side { display:flex; flex-direction:column; align-items:stretch; gap:16px; width:100%; max-width:420px; justify-self:center; min-width:0; }
-    #slide-10 .collage-photo { width:100%; height:auto; aspect-ratio:915 / 805; margin:0; border-radius:22px; overflow:hidden; background:var(--paper-deep); box-shadow:var(--shadow-md); }
-    #slide-10 .collage-photo img { width:100%; height:100%; object-fit:contain; }
-    #slide-10 .collage-photo:hover img { transform:scale(1.035); }
-    #slide-10 .resource-card { display:flex; align-items:center; gap:18px; padding:14px 20px 14px 14px; text-align:left; border-radius:22px; }
-    #slide-10 .qr-photo { width:124px; height:124px; flex-shrink:0; margin:0; border-radius:14px; }
-    #slide-10 .qr-photo img { object-fit:contain; padding:4px; image-rendering:pixelated; }
-    #slide-10 .resource-copy h3 { margin:0 0 6px; font-size:21px; white-space:nowrap; }
-    #slide-10 .resource-copy p { margin:0; font-size:16px; line-height:1.55; color:var(--ink-soft); }
+    #slide-13 .end-layout { grid-template-columns:54fr 46fr; gap:48px; }
+    #slide-13 .value-path { gap:12px; }
+    #slide-13 .value { padding:20px 16px; }
+    #slide-13 .value span { white-space:nowrap; }
+    #slide-13 .end-side { display:flex; flex-direction:column; align-items:stretch; gap:16px; width:100%; max-width:420px; justify-self:center; min-width:0; }
+    #slide-13 .collage-photo { width:100%; height:auto; aspect-ratio:915 / 805; margin:0; border-radius:22px; overflow:hidden; background:var(--paper-deep); box-shadow:var(--shadow-md); }
+    #slide-13 .collage-photo img { width:100%; height:100%; object-fit:contain; }
+    #slide-13 .collage-photo:hover img { transform:scale(1.035); }
+    #slide-13 .resource-card { display:flex; align-items:center; gap:18px; padding:14px 20px 14px 14px; text-align:left; border-radius:22px; }
+    #slide-13 .qr-photo { width:124px; height:124px; flex-shrink:0; margin:0; border-radius:14px; }
+    #slide-13 .qr-photo img { object-fit:contain; padding:4px; image-rendering:pixelated; }
+    #slide-13 .resource-copy h3 { margin:0 0 6px; font-size:21px; white-space:nowrap; }
+    #slide-13 .resource-copy p { margin:0; font-size:16px; line-height:1.55; color:var(--ink-soft); }
 
     /* W1／W2 週次卡與 W3 新增區塊 */
     .week-grid { display:grid; grid-template-columns:1fr 1.25fr .78fr; gap:24px; margin-top:16px; align-items:stretch; }
@@ -534,6 +534,194 @@
     [hidden] { display:none !important; }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
     @media print { html,body { overflow:visible; height:auto; background:white; } #viewport { position:static; overflow:visible; } #deck { position:static; transform:none !important; width:1600px; height:auto; overflow:visible; box-shadow:none; } #deck::before,#deck::after { display:none; } .slide { display:block !important; position:relative; inset:auto; width:1400px; height:700px; margin:100px; break-after:page; animation:none !important; } .slide > * { animation:none !important; } .topbar,.footer,.nav-arrow,.progress-track,.music { display:none; } }
+
+    /* ==========================================================
+       10 W11 深度解析：生存之路數位桌遊改編（家庭翻轉卡＋六大事件時間軸）
+       ========================================================== */
+    #slide-10 .eyebrow { margin-bottom:10px; }
+    #slide-10 .eyebrow .tag { padding:4px 12px; font-size:14px; }
+    #slide-10 h2 { font-size:38px; margin-bottom:8px; }
+    .adapt-intro { margin:0 0 16px; font-size:17.5px; line-height:1.6; color:var(--muted); max-width:1380px; }
+    .adapt-intro strong { color:var(--olive-dark); font-weight:700; }
+    .adapt-intro em { font-style:normal; color:var(--terra-dark); font-weight:700; }
+    .family-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .family-card.flip { height:338px; }
+    .family-card .face { justify-content:flex-start; padding:22px 22px 18px; border-radius:20px; }
+    .family-card .face.front::before { content:""; position:absolute; left:0; top:0; right:0; height:5px; background:var(--olive); }
+    .family-card:nth-child(even) .face.front::before { background:var(--terra); }
+    .family-card .face.front::after { content:""; position:absolute; right:-52px; bottom:-52px; width:140px; height:140px; border-radius:50%; border:16px solid var(--olive-soft); pointer-events:none; transition:transform .5s var(--ease); }
+    .family-card:nth-child(even) .face.front::after { border-color:var(--terra-soft); }
+    .family-card:hover .face.front::after { transform:scale(1.15); }
+    .fam-no { display:block; font-family:Georgia,"Times New Roman",var(--serif); font-size:46px; font-weight:700; line-height:1; color:var(--terra); letter-spacing:1px; }
+    .fam-kicker { display:block; margin-top:14px; font-size:13px; font-weight:700; letter-spacing:2.5px; color:var(--muted); }
+    .family-card .face strong.fam-name { font-size:27px; margin:4px 0 6px; }
+    .fam-theme { display:block; font-size:19px; font-weight:700; color:var(--olive-dark); }
+    .fam-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+    .fam-tags span { padding:3px 10px; border-radius:999px; background:var(--paper-deep); border:1px solid var(--line); font-size:14px; font-weight:600; color:var(--ink-soft); }
+    .fam-hint { position:absolute; left:22px; bottom:18px; font-size:14px; font-weight:700; letter-spacing:1px; color:var(--olive); transition:transform .3s var(--ease),color .25s; }
+    .family-card:hover .fam-hint { transform:translateX(6px); color:var(--terra); }
+    .family-card .face.back { padding:18px 20px 16px; }
+    .fam-back-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,.28); }
+    .fam-back-head b { font-size:19px; font-weight:900; color:#fff; }
+    .fam-back-head small { font-size:13px; font-weight:700; letter-spacing:1px; color:#F3C9B8; white-space:nowrap; }
+    .fam-members { list-style:none; margin:8px 0 0; padding:0; font-size:15.5px; line-height:1.5; color:rgba(255,255,255,.94); }
+    .fam-members li { position:relative; padding-left:14px; margin-bottom:3px; }
+    .fam-members li::before { content:""; position:absolute; left:0; top:.62em; width:6px; height:6px; border-radius:50%; background:#F3C9B8; }
+    .fam-members b { color:#fff; font-weight:700; }
+    .fam-members li.fam-more { padding-left:0; color:rgba(255,255,255,.72); font-size:14.5px; }
+    .fam-members li.fam-more::before { display:none; }
+    .fam-func { margin-top:auto; padding:8px 12px; border-radius:10px; background:rgba(255,255,255,.12); font-size:14.5px; line-height:1.5; color:#fff; }
+    .fam-func b { display:block; font-size:12.5px; letter-spacing:2px; color:#F3C9B8; }
+    .event-strip { display:grid; grid-template-columns:200px 1fr; gap:22px; align-items:center; margin-top:18px; padding:14px 22px 12px; background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-sm); }
+    .event-title b { display:block; font-size:19px; font-weight:900; color:var(--ink); }
+    .event-title span { display:block; margin-top:2px; font-size:13px; font-weight:700; letter-spacing:2px; color:var(--terra); }
+    .event-line { position:relative; display:grid; grid-template-columns:repeat(6,1fr); list-style:none; margin:0; padding:0; }
+    .event-line::before { content:""; position:absolute; left:calc(100%/12); right:calc(100%/12); top:15px; border-top:2px dashed var(--olive-line); }
+    .event-line li { position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
+    .event-line .ev-no { display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--olive); color:#fff; font-size:13px; font-weight:700; box-shadow:0 0 0 5px var(--card); }
+    .event-line li:nth-child(4) .ev-no, .event-line li:nth-child(6) .ev-no { background:var(--terra); }
+    .event-line .ev-name { font-size:16.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap; }
+    .event-note { grid-column:1 / -1; margin:0; padding-top:8px; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
+    .event-note strong { color:var(--olive-dark); }
+
+    /* ==========================================================
+       11 W11 機制：45 分鐘精簡規則 × 路線兩難 × 實機畫面 × 人口販賣命運卡
+       截圖框鎖定 16:9（width:100%; height:auto），與 1917×1080／1915×1080 截圖比例一致。
+       ========================================================== */
+    #slide-11 .eyebrow { margin-bottom:10px; }
+    #slide-11 h2 { font-size:38px; margin-bottom:6px; }
+    .s11-sub { margin:0 0 18px; font-size:18px; line-height:1.6; color:var(--muted); }
+    /* 標題列右側放截圖頁籤，讓 16:9 截圖框以欄寬 100% 呈現仍可單頁完整顯示 */
+    .s11-head { display:grid; grid-template-columns:46fr 54fr; gap:30px; align-items:end; margin-bottom:14px; }
+    .s11-head .s11-sub { margin:0; }
+    .s11-grid { display:grid; grid-template-columns:46fr 54fr; gap:30px; align-items:stretch; }
+    .s11-left, .s11-right { display:flex; flex-direction:column; min-width:0; min-height:0; }
+    .rule-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .rule-card { position:relative; padding:16px 18px 15px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-sm); transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s; }
+    .rule-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:var(--olive-line); }
+    .rule-card .rule-no { position:absolute; top:14px; right:16px; font-family:Georgia,"Times New Roman",var(--serif); font-size:20px; font-weight:700; color:var(--olive-line); line-height:1; }
+    .rule-card h3 { margin:0 0 7px; padding-right:30px; font-size:20px; font-weight:900; line-height:1.35; color:var(--olive-dark); }
+    .rule-card:nth-child(2) h3, .rule-card:nth-child(3) h3 { color:var(--terra-dark); }
+    .rule-card h3 em { font-style:normal; color:var(--terra); }
+    .rule-card p { margin:0; font-size:16px; line-height:1.6; color:var(--ink-soft); }
+    .rule-card p b, .rule-card p strong { color:var(--ink); font-weight:700; }
+    .rule-card p strong { color:var(--terra-dark); }
+    .dilemma-note { flex:1; display:flex; flex-direction:column; justify-content:center; margin-top:16px; padding:18px 28px; border-left-width:4px; border-left-color:#C86D51; }
+    .dilemma-title { display:block; margin-bottom:10px; font-size:23px; font-weight:900; color:var(--terra-dark); letter-spacing:.5px; }
+    .dilemma-note p { margin:0; font-size:19px; line-height:1.75; color:var(--ink-soft); }
+    .game-tabs { justify-self:start; margin:0; }
+    .game-tabs button { padding:7px 22px; font-size:17px; }
+    .game-frame { position:relative; flex:none; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:18px; overflow:hidden; }
+    .game-frame .game-shot { position:absolute; inset:0; height:auto; border-radius:18px; overflow:hidden; background:linear-gradient(180deg,#EFEAE2,#E7E1D7); border:1px solid var(--line); box-shadow:var(--shadow-md); }
+    .game-frame .game-shot:not([hidden]) { animation:fadeSwap .45s var(--ease) both; }
+    .game-frame .game-shot img { object-fit:contain; object-position:center; }
+    .game-frame .game-shot:hover img { transform:scale(1.04); }
+    .game-caption { flex:1; display:flex; align-items:center; gap:14px; margin:12px 0 0; padding:10px 18px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-sm); font-size:16px; line-height:1.55; color:var(--ink-soft); }
+    .game-caption b { flex:none; padding:3px 12px; border-radius:999px; background:var(--olive-soft); color:var(--olive-dark); font-size:14px; letter-spacing:1px; }
+    /* 逃難風險分頁：與截圖同一 16:9 外框，切換不跳動 */
+    .risk-panel { position:absolute; inset:0; display:flex; flex-direction:column; padding:16px 20px 18px; background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-md); }
+    .risk-panel[hidden], .risk-group[hidden] { display:none; }
+    .risk-panel:not([hidden]) { animation:fadeSwap .45s var(--ease) both; }
+    .risk-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .risk-switch { display:inline-flex; gap:3px; padding:4px; background:var(--paper-deep); border:1px solid var(--line); border-radius:999px; }
+    .risk-switch button { padding:5px 16px; border:0; border-radius:999px; background:transparent; font-size:15px; font-weight:600; color:var(--muted); transition:background .3s var(--ease),color .25s,box-shadow .3s; }
+    .risk-switch button:hover { color:var(--ink); background:rgba(255,255,255,.7); }
+    .risk-switch button[aria-pressed="true"] { background:var(--terra); color:#fff; box-shadow:0 3px 10px rgba(200,109,81,.3); }
+    .risk-actions { display:flex; gap:8px; }
+    .risk-group { flex:1; display:flex; flex-direction:column; min-height:0; }
+    .risk-group:not([hidden]) { animation:fadeSwap .4s var(--ease) both; }
+    .fate-head { display:flex; align-items:baseline; gap:12px; margin-bottom:10px; white-space:nowrap; }
+    .fate-head b { font-size:20px; font-weight:900; color:var(--ink); }
+    .fate-hint { font-size:14px; color:var(--muted); letter-spacing:.3px; }
+    .fate-all { padding:4px 14px; border:1px solid var(--olive-line); border-radius:999px; background:rgba(255,253,250,.8); font-size:13.5px; font-weight:600; color:var(--olive-dark); transition:background .2s,color .2s,border-color .2s; }
+    .fate-all:hover { background:var(--olive); border-color:var(--olive); color:#fff; }
+    .fate-row { flex:1; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; min-height:0; }
+    .fate-row.is-three { grid-template-columns:repeat(3,1fr); }
+    .fate-card { position:relative; padding:0; border:0; background:transparent; perspective:1200px; min-height:120px; }
+    .fate-inner { display:block; position:relative; width:100%; height:100%; transition:transform .7s var(--ease); transform-style:preserve-3d; }
+    .fate-card:hover .fate-inner { transform:translateY(-4px); }
+    .fate-card[aria-pressed="true"] .fate-inner { transform:rotateY(180deg); }
+    .fate-card[aria-pressed="true"]:hover .fate-inner { transform:translateY(-4px) rotateY(180deg); }
+    .fate-face { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border-radius:16px; backface-visibility:hidden; -webkit-backface-visibility:hidden; text-align:center; }
+    .fate-front { background:radial-gradient(circle at 50% 0%,#4A4542 0%,#353130 70%); color:#F1ECE4; box-shadow:0 6px 16px rgba(44,42,41,.22); border:1px solid #4F4945; }
+    .fate-front::before { content:""; position:absolute; inset:7px; border:1px dashed rgba(241,236,228,.22); border-radius:11px; pointer-events:none; }
+    .fate-q { font-size:19px; font-weight:600; letter-spacing:1.5px; color:#D8D0C6; }
+    .fate-q b { font-family:Georgia,"Times New Roman",var(--serif); font-size:34px; color:#fff; letter-spacing:0; }
+    .fate-tap { font-size:13.5px; letter-spacing:2px; color:rgba(241,236,228,.55); transition:color .25s; }
+    .fate-card:hover .fate-tap { color:var(--terra-soft); }
+    .fate-back { transform:rotateY(180deg); background:var(--card); border:1.5px solid var(--terra); border-top:7px solid #9E3B2E; box-shadow:var(--shadow-sm); }
+    .fate-result { font-size:26px; font-weight:900; color:#9E3B2E; letter-spacing:1px; }
+    .fate-price { font-family:Georgia,"Times New Roman",var(--serif); font-size:32px; font-weight:700; color:var(--terra); line-height:1; }
+    .fate-en { font-size:16px; font-weight:700; letter-spacing:3px; color:var(--olive); text-transform:uppercase; }
+    .fate-odds { font-size:16px; font-weight:700; letter-spacing:1px; color:var(--muted); }
+    .fate-card.is-safe .fate-back { border-color:var(--olive); border-top-color:var(--olive); background:var(--olive-soft); }
+    .fate-card.is-safe .fate-result { color:var(--olive-dark); }
+    .fate-card.is-amber .fate-back { border-color:#D29A4A; border-top-color:#C27F2A; }
+    .fate-card.is-amber .fate-result { color:#A9661C; }
+    .fate-card.is-amber .fate-odds { color:#B57A33; }
+    .fate-card.is-grave .fate-back { border-color:#5A5350; border-top-color:#2C2A29; background:#F3F0EC; }
+    .fate-card.is-grave .fate-result { color:#2C2A29; }
+    .fate-card.is-grave .fate-odds { color:#5A5350; }
+
+    /* ==========================================================
+       12 W11 課堂實戰：8:24:13 節奏條 × 16:9 結算截圖 × 計分公式 × 反思聚焦卡
+       ========================================================== */
+    #slide-12 .eyebrow { margin-bottom:6px; }
+    .s12-head { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:8px; }
+    .s12-head h2 { margin:0; font-size:34px; line-height:1.25; }
+    .s12-play { flex:none; padding:10px 22px; font-size:17px; gap:10px; box-shadow:0 6px 16px rgba(74,107,93,.26); }
+    .flow-bar { display:grid; grid-template-columns:8fr 24fr 13fr; gap:4px; list-style:none; margin:0 0 10px; padding:0; }
+    .flow-seg { position:relative; padding:6px 14px 6px; background:var(--olive-soft); border-top:4px solid var(--olive); min-width:0; }
+    .flow-seg:first-child { border-radius:12px 0 0 12px; }
+    .flow-seg.is-main { background:#EDF2EE; border-top-color:var(--olive-dark); }
+    .flow-seg.is-end { background:var(--terra-soft); border-top-color:var(--terra); border-radius:0 12px 12px 0; }
+    .flow-top { display:flex; align-items:baseline; gap:8px; white-space:nowrap; }
+    .flow-no { font-family:Georgia,"Times New Roman",var(--serif); font-size:15px; color:var(--olive); }
+    .flow-seg.is-end .flow-no { color:var(--terra); }
+    .flow-top strong { font-size:16.5px; font-weight:900; color:var(--ink); }
+    .flow-top em { margin-left:auto; font-style:normal; font-size:14px; font-weight:700; color:var(--olive-dark); }
+    .flow-seg.is-end .flow-top em { color:var(--terra-dark); }
+    .flow-desc { display:block; margin-top:2px; font-size:13.5px; line-height:1.35; color:var(--ink-soft); }
+    .s12-grid { display:grid; grid-template-columns:51fr 49fr; gap:28px; align-items:stretch; }
+    .s12-left, .s12-right { display:flex; flex-direction:column; min-width:0; }
+    .photo.score-shot { flex:none; width:100%; height:auto; aspect-ratio:16 / 9; border-radius:16px; overflow:hidden; background:linear-gradient(180deg,#EFEAE2,#E7E1D7); border:1px solid var(--line); }
+    .photo.score-shot img { object-fit:contain; object-position:center; }
+    .photo.score-shot:hover img { transform:scale(1.04); }
+    .formula-card { margin-top:8px; padding:8px 18px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow-sm); }
+    .formula { margin:0; font-size:17px; font-weight:700; line-height:1.5; color:var(--ink); white-space:nowrap; }
+    .formula b { color:var(--ink); font-weight:900; }
+    .formula em { font-style:normal; font-family:Georgia,"Times New Roman",var(--serif); font-size:20px; }
+    .formula .num-olive { color:var(--olive); }
+    .formula .num-terra { color:var(--terra); }
+    .formula-note { margin:2px 0 0; font-size:13px; line-height:1.45; color:var(--muted); }
+    .formula-note strong { color:var(--terra-dark); }
+    .reflect-head { display:flex; align-items:baseline; gap:12px; margin-bottom:10px; }
+    .reflect-head b { font-size:21px; font-weight:900; color:var(--ink); }
+    .reflect-head span { font-size:14px; color:var(--muted); letter-spacing:.5px; }
+    .reflect-list { flex:1; display:flex; flex-direction:column; gap:12px; }
+    .reflect-card { flex:1; display:flex; align-items:center; gap:18px; width:100%; padding:12px 22px 12px 18px; text-align:left; border:1px solid transparent; border-left:4px solid #C86D51; border-radius:0 14px 14px 0; background:linear-gradient(90deg,#F5EBE3,#F7F1EA); color:var(--ink-soft); transition:box-shadow .3s var(--ease),border-color .3s,transform .3s var(--ease),background .3s,opacity .3s; }
+    .reflect-card:hover { transform:translateX(4px); }
+    .reflect-q { flex:none; display:flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:50%; background:var(--card); color:var(--terra); font-family:Georgia,"Times New Roman",var(--serif); font-size:18px; font-weight:700; box-shadow:var(--shadow-sm); transition:background .3s,color .3s; }
+    .reflect-body { display:flex; flex-direction:column; gap:3px; }
+    .reflect-body strong { font-size:19px; font-weight:900; color:var(--terra-dark); }
+    .reflect-body span { font-size:17px; line-height:1.55; }
+    .reflect-list.has-focus .reflect-card:not([aria-pressed="true"]) { opacity:.62; }
+    .reflect-card[aria-pressed="true"] { background:var(--card); border-color:var(--terra); border-left-width:6px; box-shadow:0 0 0 3px rgba(200,109,81,.16),var(--shadow-md); transform:translateX(6px); }
+    .reflect-card[aria-pressed="true"] .reflect-q { background:var(--terra); color:#fff; }
+    .s12-license { margin:8px 0 0; font-size:12.5px; line-height:1.6; color:#8A827B; letter-spacing:.2px; }
+
+    /* ==========================================================
+       站內跳轉按鈕：暖白底＋橄欖綠細邊框，與「↗ 另開新分頁」的實心外連按鈕區隔
+       ========================================================== */
+    .solid-button.inner-jump { background:var(--card); color:var(--olive-dark); box-shadow:inset 0 0 0 2px var(--olive), 0 6px 16px rgba(74,107,93,.12); }
+    .solid-button.inner-jump:hover { background:var(--olive-soft); color:var(--olive-dark); box-shadow:inset 0 0 0 2px var(--olive-dark), 0 10px 22px rgba(74,107,93,.2); }
+    .back-jump { margin-left:auto; padding:3px 12px; line-height:1.4; border:1px solid var(--olive-line); border-radius:999px; background:rgba(255,253,250,.75); color:var(--olive-dark); font-size:13.5px; font-weight:600; letter-spacing:1px; text-transform:none; transition:background .25s var(--ease),color .25s,border-color .25s,transform .2s var(--ease); }
+    .back-jump:hover { background:var(--olive); border-color:var(--olive); color:#fff; transform:translateX(-2px); }
+
+    /* 11–12 佔位頁（下一步填入內容） */
+    .placeholder-box { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; height:470px; margin-top:10px; border-radius:24px; border:2px dashed var(--olive-line); background:repeating-linear-gradient(-45deg,rgba(74,107,93,.035) 0 1.5px,transparent 1.5px 14px),var(--card); color:var(--muted); text-align:center; }
+    .placeholder-box b { font-family:Georgia,"Times New Roman",var(--serif); font-size:64px; line-height:1; color:var(--olive-line); }
+    .placeholder-box span { font-size:20px; font-weight:600; letter-spacing:1px; }
   </style>
   <script>
     // 必須在圖片載入前定義，離線缺圖時也能立即顯示備援。
@@ -548,10 +736,10 @@
 <body>
 <div id="viewport">
 <main id="deck" aria-label="敘利亞筆友與難民議題國際教育課程簡報">
-  <div class="progress-track" role="progressbar" aria-label="簡報進度" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><div id="progress"></div></div>
+  <div class="progress-track" role="progressbar" aria-label="簡報進度" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1"><div id="progress"></div></div>
   <header class="topbar">
     <span class="brand">國際教育 × 課程實踐</span>
-    <div class="top-actions"><span id="counter">01 / 10</span><div class="music" id="music"><button id="music-toggle" class="music-button" type="button" aria-pressed="false" aria-controls="music-panel" title="背景音樂（快捷鍵 M）"><span class="music-icon" aria-hidden="true"><svg class="music-note" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="bars"><i></i><i></i><i></i><i></i></span></span><span id="music-label">開啟音樂</span></button><div class="music-panel" id="music-panel"><label for="music-volume">音量</label><input id="music-volume" type="range" min="0" max="100" step="1" value="30" aria-label="背景音樂音量"><output id="music-volume-value" for="music-volume">30%</output></div><audio id="bgm" src="./seijakunohoshizora.mp3" loop preload="metadata"></audio></div><button id="fullscreen" class="outline-button" type="button">進入全螢幕</button></div>
+    <div class="top-actions"><span id="counter">01 / 13</span><div class="music" id="music"><button id="music-toggle" class="music-button" type="button" aria-pressed="false" aria-controls="music-panel" title="背景音樂（快捷鍵 M）"><span class="music-icon" aria-hidden="true"><svg class="music-note" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="bars"><i></i><i></i><i></i><i></i></span></span><span id="music-label">開啟音樂</span></button><div class="music-panel" id="music-panel"><label for="music-volume">音量</label><input id="music-volume" type="range" min="0" max="100" step="1" value="30" aria-label="背景音樂音量"><output id="music-volume-value" for="music-volume">30%</output></div><audio id="bgm" src="./seijakunohoshizora.mp3" loop preload="metadata"></audio></div><button id="fullscreen" class="outline-button" type="button">進入全螢幕</button></div>
   </header>
 
   <!-- Slide 1：封面。照片皆為相對路徑；將檔案放進同層 images 資料夾即可替換。 -->
@@ -750,11 +938,112 @@
     <div class="tab-panel" id="extension-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0"><div class="tab-copy"><span class="tag warm">W8｜把學習帶進校園</span><h3 style="font-size:33px;margin-top:20px">圖書館難民特展</h3><p>將文化探索、難民議題與學生作品整理成展覽，邀請全校師生從故事與提問開始理解。</p><div class="note">行動提問：觀展後，你希望同學記住什麼？<br>可加入導覽、回饋卡與延伸閱讀。</div><div class="ext-links"><a class="solid-button" href="https://drive.google.com/drive/folders/1UQqWrckvo9IRidar2zKfDXeMcuSYlFDw?usp=sharing" target="_blank" rel="noopener noreferrer">海報閱覽 ↗</a><a class="solid-button" href="https://view.genially.com/6906bd87043d90a6d8e5ba7d" target="_blank" rel="noopener noreferrer">數位闖關 ↗</a></div></div><figure class="photo extension-photo" data-topic="圖書館難民特展現場" data-file="images/ext1-exhibition.jpg"><img src="images/ext1-exhibition.jpg" alt="圖書館難民議題特展與學生作品" onerror="photoError(this)"><figcaption>W8｜策展與公共溝通</figcaption></figure></div>
     <div class="tab-panel" id="extension-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W9｜讓創作成為支持</span><h3 style="font-size:33px;margin-top:20px">校慶敘利亞明信片義賣</h3><p>學生分享明信片背後的故事，練習介紹作品、說明議題與義賣目的，把關心轉化成具體行動。</p><div class="note">課程可加入分工、收支記錄與成果回報，讓行動的目的與資源流向清楚可見。</div></div><figure class="photo extension-photo" data-topic="校慶敘利亞明信片義賣" data-file="images/ext2-charity-sale.jpg"><img src="images/ext2-charity-sale.jpg" alt="學生在校慶介紹與義賣敘利亞明信片" onerror="photoError(this)"><figcaption>W9｜倡議與合作</figcaption></figure></div>
     <div class="tab-panel" id="extension-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W10｜微電影 × 互動式小說體驗</span><h3 style="font-size:31px;margin-top:20px">《Brothers Across Borders》</h3><p>以微電影與互動式小說體驗角色處境，讓學生討論：做決定時，哪些選項其實不在自己手上？</p><a class="solid-button" href="https://brothersacrossborders.com/" target="_blank" rel="noopener noreferrer">開啟互動故事 ↗</a><p class="small" style="margin-top:15px">此連結另開分頁，需要網路；離線時可先使用截圖討論。</p></div><figure class="photo extension-photo" data-topic="Brothers Across Borders 互動作品截圖" data-file="images/ext3-brothers.jpg"><img src="images/ext3-brothers.jpg" alt="Brothers Across Borders 互動故事畫面截圖" onerror="photoError(this)"><figcaption>W10｜敘事與觀點理解</figcaption></figure></div>
-    <div class="tab-panel" id="extension-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W11｜數位桌遊體驗</span><h3 style="font-size:29px;margin-top:20px">「如果我是敘利亞難民：生存之路」</h3><p style="font-size:22px">數位桌遊中，學生模擬四個家族成員，經海路或陸路逃往歐盟；面對變賣家產、黑市交易、意外、邊界滯留與喪生等事件。</p><div class="note">活動後安排感受分享：哪些困境超出個人控制？我們能提供什麼支持？讓討論回到人的尊嚴與需要。</div><a class="solid-button" href="https://view.genially.com/6a5b6e9256f44ac5a6a537c0" target="_blank" rel="noopener noreferrer" style="margin-top:14px">開啟互動遊戲 ↗</a></div><figure class="photo extension-photo" data-topic="生存之路數位桌遊體驗截圖" data-file="images/ext4-boardgame.jpg"><img src="images/ext4-boardgame.jpg" alt="如果我是敘利亞難民生存之路數位桌遊截圖" onerror="photoError(this)"><figcaption>W11｜選擇、限制與課後反思</figcaption></figure></div>
+    <div class="tab-panel" id="extension-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden><div class="tab-copy"><span class="tag warm">W11｜數位桌遊體驗</span><h3 style="font-size:29px;margin-top:20px">「如果我是敘利亞難民：生存之路」</h3><p style="font-size:22px">數位桌遊中，學生模擬四個家族成員，經海路或陸路逃往歐盟；面對變賣家產、黑市交易、意外、邊界滯留與喪生等事件。</p><div class="note">活動後安排感受分享：哪些困境超出個人控制？我們能提供什麼支持？讓討論回到人的尊嚴與需要。</div><div class="ext-links"><a class="solid-button" href="https://view.genially.com/6a5b6e9256f44ac5a6a537c0" target="_blank" rel="noopener noreferrer">開啟互動遊戲 ↗</a><button class="solid-button inner-jump" type="button" data-goto="9">深入了解桌遊設計 <span aria-hidden="true">→</span></button></div></div><figure class="photo extension-photo" data-topic="生存之路數位桌遊體驗截圖" data-file="images/ext4-boardgame.jpg"><img src="images/ext4-boardgame.jpg" alt="如果我是敘利亞難民生存之路數位桌遊截圖" onerror="photoError(this)"><figcaption>W11｜選擇、限制與課後反思</figcaption></figure></div>
   </section>
 
-  <!-- Slide 10：QR 圖保留真實資源位置，不製作無效 QR Code。 -->
-  <section class="slide" id="slide-10" data-label="結語與資源帶走" aria-labelledby="title-9" hidden>
+  <!-- Slide 10：W11 深度解析。家庭卡沿用 .flip 翻卡邏輯，並另外阻止點擊冒泡，避免誤觸換頁。 -->
+  <section class="slide" id="slide-10" data-label="W11 生存之路：為什麼改編" aria-labelledby="title-s10" hidden>
+    <p class="eyebrow">W11 DEEP DIVE / BORDERLINES DIGITAL ADAPTATION <span class="tag">單節 45 分鐘課堂</span><span class="tag warm">免安裝・免帳號</span><button class="back-jump" type="button" data-goto="8" data-goto-tab="tab-4">← 返回公民行動總覽</button></p>
+    <h2 id="title-s10">為什麼改編？從 24 枚棋子到 4 個敘利亞家庭</h2>
+    <p class="adapt-intro">改編自香港 OM Hong Kong 實體桌遊<strong>《穿越邊界 Borderlines》</strong>（原創設計 Alpha Au），克服國中<strong>單節 45 分鐘</strong>與實體購置限制，<strong>2–4 人共用一台平板或電腦</strong>即可開玩；將原版 24 枚抽象存活棋子轉化為 <em>4 個真實家庭</em>以建立情感連結，結算仍維持原版「<em>不依職業或健康加權</em>」的純粹存活計分。</p>
+    <div class="family-grid">
+      <button class="flip family-card" type="button" aria-pressed="false" aria-label="翻開阿米爾的家庭卡，查看成員與設計巧思"><span class="flip-inner"><span class="face front"><span class="fam-no">01</span><span class="fam-kicker">FAMILY 01</span><strong class="fam-name">阿米爾的家庭</strong><span class="fam-theme">教育者的堅持</span><span class="fam-tags"><span>6 人</span><span>老幼同行</span><span>氣喘藥物</span></span><span class="fam-hint">點擊查看成員與設計巧思 →</span></span><span class="face back" aria-hidden="true"><span class="fam-back-head"><b>阿米爾的家庭</b><small>代表成員（每家共 6 人）</small></span><ul class="fam-members"><li><b>阿米爾</b>｜38 歲國中老師</li><li><b>蘇哈</b>｜護士</li><li><b>莎拉</b>｜10 歲・氣喘需藥物</li><li><b>卡立</b>｜2 歲幼童</li><li><b>奈比</b>｜70 歲・行動緩慢的父親</li><li class="fam-more">……等共 6 位家人</li></ul><span class="fam-func"><b>教學功能</b>呈現老幼與慢性病患隨行的家庭牽掛感。</span></span></span></button>
+      <button class="flip family-card" type="button" aria-pressed="false" aria-label="翻開尤瑟夫的家庭卡，查看成員與設計巧思"><span class="flip-inner"><span class="face front"><span class="fam-no">02</span><span class="fam-kicker">FAMILY 02</span><strong class="fam-name">尤瑟夫的家庭</strong><span class="fam-theme">帶著傷痛前行</span><span class="fam-tags"><span>6 人</span><span>戰火創傷</span><span>跨世代照護</span></span><span class="fam-hint">點擊查看成員與設計巧思 →</span></span><span class="face back" aria-hidden="true"><span class="fam-back-head"><b>尤瑟夫的家庭</b><small>代表成員（每家共 6 人）</small></span><ul class="fam-members"><li><b>尤瑟夫</b>｜腿傷退伍軍人</li><li><b>蕾娜</b>｜前社工</li><li><b>妮莎</b>｜8 歲・帶著畫冊</li><li><b>阿米娜</b>｜65 歲・血壓偏高需藥物</li><li class="fam-more">……等共 6 位家人</li></ul><span class="fam-func"><b>教學功能</b>呈現戰火創傷與跨世代照護責任。</span></span></span></button>
+      <button class="flip family-card" type="button" aria-pressed="false" aria-label="翻開哈桑的家庭卡，查看成員與設計巧思"><span class="flip-inner"><span class="face front"><span class="fam-no">03</span><span class="fam-kicker">FAMILY 03</span><strong class="fam-name">哈桑的家庭</strong><span class="fam-theme">文化與故事的力量</span><span class="fam-tags"><span>6 人</span><span>烏德琴</span><span>心理安撫</span></span><span class="fam-hint">點擊查看成員與設計巧思 →</span></span><span class="face back" aria-hidden="true"><span class="fam-back-head"><b>哈桑的家庭</b><small>代表成員（每家共 6 人）</small></span><ul class="fam-members"><li><b>哈桑</b>｜樂師・帶著烏德琴</li><li><b>芙拉</b>｜會唱歌安撫孩子</li><li><b>賽伊德</b>｜6 歲・容易驚慌</li><li class="fam-more">……等共 6 位家人</li></ul><span class="fam-func"><b>教學功能</b>呈現戰亂中文化記憶與心理安撫的連結。</span></span></span></button>
+      <button class="flip family-card" type="button" aria-pressed="false" aria-label="翻開卡里姆的家庭卡，查看成員與設計巧思"><span class="flip-inner"><span class="face front"><span class="fam-no">04</span><span class="fam-kicker">FAMILY 04</span><strong class="fam-name">卡里姆的家庭</strong><span class="fam-theme">工匠之家</span><span class="fam-tags"><span>6 人</span><span>生存技能</span><span>尊長情誼</span></span><span class="fam-hint">點擊查看成員與設計巧思 →</span></span><span class="face back" aria-hidden="true"><span class="fam-back-head"><b>卡里姆的家庭</b><small>代表成員（每家共 6 人）</small></span><ul class="fam-members"><li><b>卡里姆</b>｜木工匠</li><li><b>萊拉</b>｜懂得省食的廚師</li><li><b>賽瑪</b>｜72 歲祖母・需較多休息</li><li class="fam-more">……等共 6 位家人</li></ul><span class="fam-func"><b>教學功能</b>呈現平民家庭務實生存技能與尊長情誼。</span></span></span></button>
+    </div>
+    <div class="event-strip">
+      <div class="event-title"><b>敘利亞內戰六大事件</b><span>6 ROUNDS · 沿用原版順序</span></div>
+      <ol class="event-line" aria-label="六回合歷史事件時間軸"><li><span class="ev-no">01</span><span class="ev-name">敘利亞政府軍</span></li><li><span class="ev-no">02</span><span class="ev-name">自由敘利亞軍</span></li><li><span class="ev-no">03</span><span class="ev-name">庫德族</span></li><li><span class="ev-no">04</span><span class="ev-name">化學武器</span></li><li><span class="ev-no">05</span><span class="ev-name">伊斯蘭國</span></li><li><span class="ev-no">06</span><span class="ev-name">俄羅斯空襲</span></li></ol>
+      <p class="event-note">遊戲<strong>六回合</strong>依序推進歷史事件，路線涵蓋<strong>敘利亞境內 → 中繼鄰國 → 難民營 → 歐盟（EU）</strong>。</p>
+    </div>
+  </section>
+
+  <!-- Slide 11：45 分鐘精簡機制 × 路線兩難。截圖切換與命運卡皆阻止點擊冒泡，不會觸發換頁。 -->
+  <section class="slide" id="slide-11" data-label="W11 生存之路：資源、路線與兩難" aria-labelledby="title-s11" hidden>
+    <p class="eyebrow">W11 MECHANICS / RESOURCES, ROUTES &amp; DILEMMAS</p>
+    <div class="s11-head">
+      <div><h2 id="title-s11">逃難的殘酷算術：資源、路線與兩難</h2>
+      <p class="s11-sub">配合 45 分鐘課堂精簡規則流程，讓學生把時間留給資源取捨與風險評估。</p></div>
+      <div class="segmented game-tabs" role="group" aria-label="切換遊戲實機畫面"><button type="button" data-gameview="board" aria-pressed="true" aria-controls="game-board-shot">遊戲地圖與資產</button><button type="button" data-gameview="market" aria-pressed="false" aria-controls="game-market-shot">黑市交易介面</button><button type="button" data-gameview="risk" aria-pressed="false" aria-controls="risk-panel">逃難風險</button></div>
+    </div>
+    <div class="s11-grid">
+      <div class="s11-left">
+        <div class="rule-grid">
+          <div class="rule-card"><span class="rule-no">01</span><h3>起始資產（總值 <em>$80</em>）</h3><p>現金 <b>$40</b> ＋ 房屋 1 棟（<b>$25</b>）＋ 家庭資產珠寶與手錶（<b>$15</b>），旅途中可變賣籌措旅費。</p></div>
+          <div class="rule-card"><span class="rule-no">02</span><h3>限時六回合節奏</h3><p>改為每回合 <b>4 分鐘</b>限時計時；移除轟炸擲骰、邊界管制與敘利亞區域卡，節奏更流暢。</p></div>
+          <div class="rule-card"><span class="rule-no">03</span><h3>黑市交易簡化</h3><p>決定移動人數、步數與陸／海路；由原版每回合滑動付費（$25–$10），簡化為<strong>首次支付 $50 後持續使用</strong>。</p></div>
+          <div class="rule-card"><span class="rule-no">04</span><h3>兩次定點人道援助</h3><p>特定回合觸發世界展望會（World Vision）與新紅月 NGO（Red Crescent）物資或資金支援。</p></div>
+        </div>
+        <div class="note dilemma-note">
+          <b class="dilemma-title">雙路徑逃難的現實取捨</b>
+          <p>從敘利亞經<strong>中繼鄰國、難民營</strong>前往<strong>歐盟（EU）</strong>。當黑市名額受限（如本回合僅能帶 2 人），<strong>誰先走、誰留下？</strong>沿途城市亦設有人數上限，客滿即無法進入或須滯留等待。</p>
+        </div>
+      </div>
+      <div class="s11-right">
+        <div class="game-frame">
+          <figure class="photo game-shot" id="game-board-shot" data-topic="生存之路：遊戲地圖與資產畫面" data-file="images/game-board.png"><img src="images/game-board.png" alt="生存之路數位桌遊的地圖畫面：敘利亞、土耳其、希臘到歐盟的陸路與海路路線、回合計時與事件卡" onerror="photoError(this)"></figure>
+          <figure class="photo game-shot" id="game-market-shot" data-topic="生存之路：黑市交易介面" data-file="images/game-market.png" hidden><img src="images/game-market.png" alt="生存之路數位桌遊的黑市交易介面：房屋與資產交易、現金，以及各回合黑市卡的人數與步數" onerror="photoError(this)" loading="lazy"></figure>
+          <div class="risk-panel" id="risk-panel" role="region" aria-label="逃難風險互動翻轉卡" hidden>
+            <div class="risk-bar">
+              <div class="risk-switch" role="group" aria-label="切換陸路或海路風險"><button type="button" data-risk="land" aria-pressed="true" aria-controls="risk-land">陸路風險（1/4）</button><button type="button" data-risk="sea" aria-pressed="false" aria-controls="risk-sea">海路風險（1/3）</button></div>
+              <div class="risk-actions"><button type="button" class="fate-all" data-fate-action="reveal">全部揭曉</button><button type="button" class="fate-all" data-fate-action="reset">重置</button></div>
+            </div>
+            <div class="risk-group" id="risk-land">
+              <div class="fate-head"><b>陸路風險：人口販賣事件</b><span class="fate-hint">1/4 等機率設定・點擊逐張揭曉</span></div>
+              <div class="fate-row" role="group" aria-label="四張陸路人口販賣事件命運卡">
+              <button type="button" class="fate-card is-safe" aria-pressed="false" aria-label="命運卡 1，點擊揭曉"><span class="fate-inner"><span class="fate-face fate-front"><span class="fate-q">命運 <b>1/4</b></span><span class="fate-tap">點擊揭曉</span></span><span class="fate-face fate-back"><span class="fate-result">安全</span><span class="fate-en">Safe</span></span></span></button>
+              <button type="button" class="fate-card" aria-pressed="false" aria-label="命運卡 2，點擊揭曉"><span class="fate-inner"><span class="fate-face fate-front"><span class="fate-q">命運 <b>1/4</b></span><span class="fate-tap">點擊揭曉</span></span><span class="fate-face fate-back"><span class="fate-result">強制勞動</span><span class="fate-price">$5</span></span></span></button>
+              <button type="button" class="fate-card" aria-pressed="false" aria-label="命運卡 3，點擊揭曉"><span class="fate-inner"><span class="fate-face fate-front"><span class="fate-q">命運 <b>1/4</b></span><span class="fate-tap">點擊揭曉</span></span><span class="fate-face fate-back"><span class="fate-result">販賣器官</span><span class="fate-price">$15</span></span></span></button>
+              <button type="button" class="fate-card" aria-pressed="false" aria-label="命運卡 4，點擊揭曉"><span class="fate-inner"><span class="fate-face fate-front"><span class="fate-q">命運 <b>1/4</b></span><span class="fate-tap">點擊揭曉</span></span><span class="fate-face fate-back"><span class="fate-result">性勞動</span><span class="fate-price">$20</span></span></span></button>
+              </div>
+            </div>
+            <div class="risk-group" id="risk-sea" hidden>
+              <div class="fate-head"><b>海路風險：渡海突發事件</b><span class="fate-hint">1/3 等機率設定・點擊逐張揭曉</span></div>
+              <div class="fate-row is-three" role="group" aria-label="三張海路渡海突發事件命運卡">
+              <button type="button" class="fate-card is-safe" aria-pressed="false" aria-label="命運卡 1，點擊揭曉"><span class="fate-inner"><span class="fate-face fate-front"><span class="fate-q">命運 <b>1/3</b></span><span class="fate-tap">點擊揭曉</span></span><span class="fate-face fate-back"><span class="fate-result">安全</span><span class="fate-en">Safe</span></span></span></button>
+              <button type="button" class="fate-card is-amber" aria-pressed="false" aria-label="命運卡 2，點擊揭曉"><span class="fate-inner"><span class="fate-face fate-front"><span class="fate-q">命運 <b>1/3</b></span><span class="fate-tap">點擊揭曉</span></span><span class="fate-face fate-back"><span class="fate-result">遣返</span><span class="fate-odds">1/3 機率</span></span></span></button>
+              <button type="button" class="fate-card is-grave" aria-pressed="false" aria-label="命運卡 3，點擊揭曉"><span class="fate-inner"><span class="fate-face fate-front"><span class="fate-q">命運 <b>1/3</b></span><span class="fate-tap">點擊揭曉</span></span><span class="fate-face fate-back"><span class="fate-result">死亡</span><span class="fate-odds">1/3 機率</span></span></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="game-caption" id="game-caption" aria-live="polite"><b>觀察重點</b><span id="game-caption-text">左側為回合計時；橘線為陸路、藍線為海路，各城市與難民營設有人數上限。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12：45 分鐘課堂實戰。外連按鈕與反思卡皆阻止點擊冒泡，不會觸發換頁。 -->
+  <section class="slide" id="slide-12" data-label="W11 生存之路：課堂實戰與反思" aria-labelledby="title-s12" hidden>
+    <p class="eyebrow">W11 CLASSROOM GUIDE / 45-MIN FLOW, SCORING &amp; REFLECTION</p>
+    <div class="s12-head"><h2 id="title-s12">45 分鐘課堂實戰：從分數結算走向同理反思</h2><a class="solid-button s12-play" href="https://view.genially.com/6a5b6e9256f44ac5a6a537c0" target="_blank" rel="noopener noreferrer">開啟互動遊戲 <span aria-hidden="true">↗</span><span class="sr-only">（另開新分頁）</span></a></div>
+    <ol class="flow-bar" aria-label="45 分鐘課堂節奏">
+      <li class="flow-seg"><span class="flow-top"><b class="flow-no">01</b><strong>情境導入與規則</strong><em>8 分鐘</em></span><span class="flow-desc">說明內戰背景與介面，小組選定家庭角色。</span></li>
+      <li class="flow-seg is-main"><span class="flow-top"><b class="flow-no">02</b><strong>六回合逃難實作</strong><em>24 分鐘</em></span><span class="flow-desc">每回合限時 4 分鐘，即時協商資產與路線。</span></li>
+      <li class="flow-seg is-end"><span class="flow-top"><b class="flow-no">03</b><strong>結算與反思引導</strong><em>13 分鐘</em></span><span class="flow-desc">統計存活人數與總分，展開全班人權討論。</span></li>
+    </ol>
+    <div class="s12-grid">
+      <div class="s12-left">
+        <figure class="photo score-shot" data-topic="生存之路：遊戲結算畫面" data-file="images/game-score.png"><img src="images/game-score.png" alt="生存之路數位桌遊的結算畫面：每位存活者加 10 分、剩餘每 1 元加 1 分、每位抵達歐盟者加 5 分" onerror="photoError(this)" loading="lazy"></figure>
+        <div class="formula-card">
+          <p class="formula"><b>總分</b> ＝ (最終存活人數 × <em class="num-olive">10</em>) ＋ (成功抵達歐盟人數 × <em class="num-terra">5</em>) ＋ (剩餘現金 × <em class="num-olive">1</em>)</p>
+          <p class="formula-note">抵達歐盟每人合計 <strong>15 分</strong>（並保留抵達歐盟之金錢獎勵機制）；<strong>角色個人背景不影響分數權重</strong>，聚焦資金控管與風險抉擇。</p>
+        </div>
+      </div>
+      <div class="s12-right">
+        <div class="reflect-head"><b>課後反思引導</b><span>13 分鐘全班對話・點擊聚焦題目</span></div>
+        <div class="reflect-list" role="group" aria-label="課後三大反思引導提問">
+          <button type="button" class="reflect-card" aria-pressed="false"><span class="reflect-q">Q1</span><span class="reflect-body"><strong>資產與生存代價</strong><span>為什麼必須變賣房屋與珠寶，才能支付黑市費用？</span></span></button>
+          <button type="button" class="reflect-card" aria-pressed="false"><span class="reflect-q">Q2</span><span class="reflect-body"><strong>逃難策略與生存關鍵</strong><span>面對境內兩次無差別的全面攻擊，為什麼「讓全員盡早撤離敘利亞」成了活下來的關鍵策略？</span></span></button>
+          <button type="button" class="reflect-card" aria-pressed="false"><span class="reflect-q">Q3</span><span class="reflect-body"><strong>資源與命運落差</strong><span>資金較充裕與資金短缺的家庭，在逃難選擇上有何差異？</span></span></button>
+        </div>
+      </div>
+    </div>
+    <p class="s12-license">版權與授權聲明：改編自 OM Hong Kong 出版之實體桌遊《穿越邊界 Borderlines》（原創設計：Alpha Au），僅供非營利教育與學術推廣使用，不進行商業販售亦不公開原始碼下載；鼓勵各校與機構支持訂購實體桌遊，共同關懷全球難民救援事工。</p>
+  </section>
+
+  <!-- Slide 13：結語。QR 圖保留真實資源位置，不製作無效 QR Code。 -->
+  <section class="slide" id="slide-13" data-label="結語與資源帶走" aria-labelledby="title-9" hidden>
     <p class="eyebrow">TAKE IT FURTHER / 把溫柔帶回課堂</p>
     <h2 id="title-9" style="font-size:47px">國際教育，從看見一個真實的人開始。</h2>
     <div class="end-layout">
@@ -891,6 +1180,10 @@
       if (card.id === 'postcard') document.getElementById('postcard-side').textContent = flipped ? '目前：英文背面｜點擊翻回手繪正面' : '目前：手繪正面｜點擊翻至英文背面';
     });
   });
+  // Slide 10 家庭卡：翻面點擊不向外冒泡，確保不會觸發任何簡報層級的換頁。
+  document.querySelectorAll('.family-card').forEach(card => {
+    card.addEventListener('click', event => event.stopPropagation());
+  });
 
   // ===== 城市戰前／戰後切換 =====
   document.querySelectorAll('[data-compare]').forEach(button => {
@@ -900,6 +1193,56 @@
       document.getElementById('city-after').hidden = button.dataset.compare !== 'after';
     });
   });
+
+  // ===== Slide 11：三分頁（地圖／黑市／逃難風險）共用固定 16:9 外框；陸路 1/4、海路 1/3 翻轉卡。所有點擊皆不冒泡，避免誤觸換頁 =====
+  const gameViews = { board:'game-board-shot', market:'game-market-shot', risk:'risk-panel' };
+  const gameCaptions = {
+    board:'左側為回合計時；橘線為陸路、藍線為海路，各城市與難民營設有人數上限。',
+    market:'左側可變賣房屋與資產換取現金；右側黑市卡決定每回合可移動人數、步數與是否搭船。',
+    risk:'陸路以 1/4、海路以 1/3 等機率決定命運；揭曉後討論：這些代價由誰承擔？'
+  };
+  document.querySelectorAll('[data-gameview]').forEach(button => {
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const view = button.dataset.gameview;
+      document.querySelectorAll('[data-gameview]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      Object.entries(gameViews).forEach(([key, id]) => { document.getElementById(id).hidden = key !== view; });
+      document.getElementById('game-caption-text').textContent = gameCaptions[view];
+    });
+  });
+  function setFate(card, open) {
+    const cards = [...card.parentElement.querySelectorAll('.fate-card')];
+    const index = cards.indexOf(card) + 1;
+    card.setAttribute('aria-pressed', String(open));
+    card.setAttribute('aria-label', open ? `命運卡 ${index}：${card.querySelector('.fate-back').textContent.trim()}` : `命運卡 ${index}，點擊揭曉`);
+  }
+  document.querySelectorAll('.fate-card').forEach(card => card.addEventListener('click', event => {
+    event.stopPropagation();
+    setFate(card, card.getAttribute('aria-pressed') !== 'true');
+  }));
+  document.querySelectorAll('[data-risk]').forEach(button => button.addEventListener('click', event => {
+    event.stopPropagation();
+    document.querySelectorAll('[data-risk]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    document.getElementById('risk-land').hidden = button.dataset.risk !== 'land';
+    document.getElementById('risk-sea').hidden = button.dataset.risk !== 'sea';
+  }));
+  document.querySelectorAll('[data-fate-action]').forEach(button => button.addEventListener('click', event => {
+    event.stopPropagation();
+    const group = document.querySelector('.risk-group:not([hidden])');
+    const reveal = button.dataset.fateAction === 'reveal';
+    group.querySelectorAll('.fate-card').forEach((card, i) => setTimeout(() => setFate(card, reveal), reveal ? i * 140 : 0));
+  }));
+  document.querySelector('.risk-panel').addEventListener('click', event => event.stopPropagation());
+
+  // ===== Slide 12：反思題聚焦（一次一題，再點一次取消）；外連按鈕不冒泡 =====
+  const reflectCards = [...document.querySelectorAll('.reflect-card')];
+  reflectCards.forEach(card => card.addEventListener('click', event => {
+    event.stopPropagation();
+    const focusOn = card.getAttribute('aria-pressed') !== 'true';
+    reflectCards.forEach(item => item.setAttribute('aria-pressed', String(item === card && focusOn)));
+    card.parentElement.classList.toggle('has-focus', focusOn);
+  }));
+  document.querySelectorAll('.s12-play').forEach(link => link.addEventListener('click', event => event.stopPropagation()));
 
   // ===== 四大挑戰手風琴：可全部收起，最多展開一項 =====
   document.querySelectorAll('.challenge button').forEach(button => {
@@ -942,6 +1285,11 @@
     });
     if (focus) tabs[index].focus();
   }
+  // 站內跳轉若指定分頁（Slide 10 返回鈕 → Slide 9 的 W11 分頁），換頁同時切換到該分頁
+  document.querySelectorAll('[data-goto-tab]').forEach(button => button.addEventListener('click', () => {
+    const index = tabs.findIndex(tab => tab.id === button.dataset.gotoTab);
+    if (index >= 0) selectTab(index);
+  }));
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(index));
     tab.addEventListener('keydown', event => {
@@ -990,7 +1338,7 @@
   window.addEventListener('resize', fitDeck);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', fitDeck);
   function readHash() {
-    const match = location.hash.match(/^#slide-(10|[1-9])$/);
+    const match = location.hash.match(/^#slide-(1[0-3]|[1-9])$/);
     return match ? Number(match[1]) - 1 : 0;
   }
   window.addEventListener('hashchange', () => goTo(readHash(), false));
