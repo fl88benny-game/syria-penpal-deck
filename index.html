@@ -531,6 +531,44 @@
     .aud-feedback.is-ok { animation:fadeSwap .4s var(--ease) both; }
     .aud-foot { margin:22px 0 0; font-size:13px; letter-spacing:1px; color:var(--muted); }
 
+    /* ===== Slide 13：敘利亞真實聲音（按鈕列＋聆聽與字幕視窗） ===== */
+    #slide-13 .end-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:25px; }
+    .voice-trigger { display:inline-flex; align-items:center; gap:10px; border:0; border-radius:999px; padding:11px 26px 11px 14px; background:var(--terra); color:#fff; font-size:17px; font-weight:700; letter-spacing:.5px; box-shadow:0 6px 18px rgba(200,109,81,.32); transition:background .25s var(--ease),transform .2s var(--ease),box-shadow .25s; }
+    .voice-trigger:hover { background:var(--terra-dark); transform:translateY(-2px); box-shadow:0 10px 24px rgba(160,81,58,.36); }
+    .voice-trigger:active { transform:translateY(0) scale(.97); box-shadow:0 3px 10px rgba(160,81,58,.3); }
+    .voice-trigger-icon { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.22); }
+    .voice-modal { position:absolute; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:40px; background:rgba(44,32,26,.58); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); opacity:0; visibility:hidden; transition:opacity .35s var(--ease),visibility 0s .35s; }
+    .voice-modal.is-open { opacity:1; visibility:visible; transition:opacity .35s var(--ease),visibility 0s; }
+    .voice-dialog { position:relative; width:1200px; max-width:100%; max-height:100%; overflow:auto; padding:44px 64px 46px; background:var(--card); border-radius:30px; border-top:6px solid var(--terra); box-shadow:0 30px 80px rgba(0,0,0,.35); transform:translateY(18px) scale(.98); transition:transform .4s var(--ease); }
+    .voice-modal.is-open .voice-dialog { transform:none; }
+    .voice-dialog .eyebrow { margin-bottom:10px; }
+    .voice-dialog h2 { font-size:42px; margin-bottom:26px; }
+    .voice-close { position:absolute; top:22px; right:22px; width:48px; height:48px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--paper); color:var(--ink-soft); font-size:22px; line-height:1; transition:background .2s,color .2s,transform .2s var(--ease); }
+    .voice-close:hover { background:var(--ink); color:#fff; transform:rotate(90deg); }
+    .voice-player { display:flex; align-items:center; gap:24px; padding:18px 26px 18px 18px; background:var(--paper); border:1px solid var(--line); border-radius:999px; }
+    .voice-play { position:relative; flex:none; width:74px; height:74px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--terra); color:#fff; box-shadow:0 6px 16px rgba(200,109,81,.35); transition:background .2s,transform .2s var(--ease); }
+    .voice-play:hover { background:var(--terra-dark); transform:scale(1.04); }
+    .voice-play::before { content:""; position:absolute; inset:-8px; border-radius:50%; border:3px solid rgba(200,109,81,.4); opacity:0; pointer-events:none; }
+    .voice-modal.is-playing .voice-play::before { animation:voiceBreath 2.2s ease-in-out infinite; }
+    @keyframes voiceBreath { 0%,100% { opacity:.15; transform:scale(.94); } 50% { opacity:1; transform:scale(1.08); } }
+    .voice-play .icon-pause { display:none; }
+    .voice-modal.is-playing .voice-play .icon-play { display:none; }
+    .voice-modal.is-playing .voice-play .icon-pause { display:block; }
+    .voice-progress { position:relative; flex:1; height:30px; display:flex; align-items:center; cursor:pointer; touch-action:none; }
+    .voice-progress:focus-visible { outline:3px solid var(--terra); outline-offset:4px; border-radius:8px; }
+    .voice-track { position:relative; width:100%; height:10px; border-radius:999px; background:var(--line); }
+    .voice-fill { position:absolute; left:0; top:0; bottom:0; width:0; border-radius:999px; background:linear-gradient(90deg,var(--olive),var(--terra)); }
+    .voice-knob { position:absolute; top:50%; left:0; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#fff; border:4px solid var(--terra); box-shadow:0 2px 6px rgba(0,0,0,.18); transition:transform .15s; }
+    .voice-progress:hover .voice-knob,.voice-progress.is-dragging .voice-knob { transform:scale(1.2); }
+    .voice-time { flex:none; min-width:150px; text-align:center; font-size:21px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums; letter-spacing:.5px; }
+    .voice-replay { flex:none; width:50px; height:50px; display:grid; place-items:center; border:1.5px solid var(--olive-line); border-radius:50%; background:var(--card); color:var(--olive-dark); transition:background .2s,color .2s,transform .3s var(--ease); }
+    .voice-replay:hover { background:var(--olive); color:#fff; transform:rotate(-40deg); }
+    .voice-status { min-height:22px; margin:10px 0 0 22px; font-size:16px; font-weight:600; color:var(--muted); }
+    .voice-status.is-error { color:var(--terra-dark); }
+    .voice-subs { margin:16px 0 0; padding:0 0 0 30px; border-left:5px solid var(--terra); }
+    .voice-subs p { margin:0 0 20px; font-size:29px; font-weight:600; line-height:1.72; color:var(--ink); letter-spacing:.5px; }
+    .voice-subs p:last-child { margin-bottom:0; }
+
     [hidden] { display:none !important; }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
     @media print { html,body { overflow:visible; height:auto; background:white; } #viewport { position:static; overflow:visible; } #deck { position:static; transform:none !important; width:1600px; height:auto; overflow:visible; box-shadow:none; } #deck::before,#deck::after { display:none; } .slide { display:block !important; position:relative; inset:auto; width:1400px; height:700px; margin:100px; break-after:page; animation:none !important; } .slide > * { animation:none !important; } .topbar,.footer,.nav-arrow,.progress-track,.music { display:none; } }
@@ -1051,7 +1089,10 @@
         <p style="font-size:28px">讓學生不只知道「世界發生了什麼」，<br>也開始思考「我能與世界建立什麼關係」。</p>
         <div class="value-path"><div class="value"><strong>認識文化</strong><span>從名字、城市與生活<br>建立連結</span></div><span class="value-arrow" aria-hidden="true">→</span><div class="value"><strong>同理處境</strong><span>理解限制與需要<br>看見共同的人性</span></div><span class="value-arrow" aria-hidden="true">→</span><div class="value"><strong>真實行動</strong><span>寫信、分享與倡議<br>讓關心抵達</span></div></div>
         <div class="note" style="margin-top:30px;font-size:23px">帶走一個小起點：<br>下一堂課，你想先讓學生認識誰？又想一起完成什麼？</div>
-        <button type="button" class="outline-button" data-goto="2" style="margin-top:25px">回到課程地圖</button>
+        <div class="end-actions">
+          <button type="button" class="outline-button" data-goto="2">回到課程地圖</button>
+          <button type="button" class="voice-trigger" id="voice-trigger" aria-haspopup="dialog" aria-controls="voice-modal"><span class="voice-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></span>聽聽她的真實聲音</button>
+        </div>
       </div>
       <div class="end-side">
         <figure class="photo collage-photo" data-topic="敘利亞孩童拼貼照" data-file="images/collage.jpg"><img src="images/collage.jpg" alt="敘利亞孩童照片拼貼" onerror="photoError(this)"></figure>
@@ -1064,6 +1105,33 @@
   <button id="next" class="nav-arrow" type="button" aria-label="下一頁">›</button>
   <footer class="footer"><span class="footer-hint">← →／空白鍵換頁 · 左右滑動 · 點圓點跳頁</span><nav id="dots" aria-label="快速跳轉投影片"></nav><span id="section-label">跨越邊界的溫柔</span></footer>
   <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Slide 13 壓軸：敘利亞真實聲音（audio.m4a 放在 index.html 同一層） -->
+  <div class="voice-modal" id="voice-modal" aria-hidden="true">
+    <div class="voice-dialog" role="dialog" aria-modal="true" aria-labelledby="voice-title">
+      <button type="button" class="voice-close" id="voice-close" aria-label="關閉視窗（Esc）">✕</button>
+      <p class="eyebrow">A REAL VOICE FROM SYRIA / 來自敘利亞的真實聲音</p>
+      <h2 id="voice-title">回家，為什麼沒有想像中容易？</h2>
+      <audio id="voice-audio" preload="metadata"><source src="./audio.m4a" type="audio/mp4"></audio>
+      <div class="voice-player">
+        <button type="button" class="voice-play" id="voice-play" aria-label="播放錄音（空白鍵）">
+          <svg class="icon-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <div class="voice-progress" id="voice-progress" role="slider" tabindex="0" aria-label="播放進度" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="00:00">
+          <div class="voice-track"><div class="voice-fill" id="voice-fill"></div><span class="voice-knob" id="voice-knob"></span></div>
+        </div>
+        <span class="voice-time" id="voice-time">00:00 / --:--</span>
+        <button type="button" class="voice-replay" id="voice-replay" aria-label="從頭重播" title="從頭重播"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+      </div>
+      <p class="voice-status" id="voice-status" aria-live="polite"></p>
+      <blockquote class="voice-subs" lang="zh-Hant">
+        <p>「是的，現在已經有一些敘利亞人慢慢回到自己的國家了。不過，還是有一些住在土耳其的家庭不太敢回去，因為他們沒有足夠的經濟能力搬回去，或者覺得現在的情況還不夠穩定。」</p>
+        <p>「比如說我自己的家庭，我們的經濟條件算是普通。如果我們現在回去，但是那邊的情況還是不穩定，我們可能會很難繼續生活下去。」</p>
+        <p>「所以，我覺得可以先讓那些想要回去創業，或者本來就在敘利亞有事業的人回去，慢慢幫助國家發展，讓敘利亞變得更好。」</p>
+      </blockquote>
+    </div>
+  </div>
 </main>
 </div>
 <!-- 聽眾手機輸入頁：僅在 ?mode=wordcloud 時顯示 -->
@@ -1393,7 +1461,8 @@
         setState(true);
         try {
           await audio.play();
-          fadeTo(targetVolume);
+          // 播放啟動期間若已被關閉（例如真實聲音錄音開始），不再把音量拉回
+          if (playing) fadeTo(targetVolume);
         } catch (error) {
           if (audio.error || (error && error.name === 'NotSupportedError')) markUnavailable();
           else { setState(false); return false; }
@@ -1410,6 +1479,8 @@
       // 直接點音樂按鈕或按 M 時，交給原本的開關處理，避免開了又關
       if (event.target.closest && event.target.closest('#music')) { cancelAutoStart(); return; }
       if (event.type === 'keydown' && (event.key === 'm' || event.key === 'M')) { cancelAutoStart(); return; }
+      // 點「聽聽她的真實聲音」或在聆聽視窗內操作時，不啟動背景音樂（等下一次一般互動再開始）
+      if (event.target.closest && event.target.closest('#voice-trigger,#voice-modal')) return;
       cancelAutoStart();
       if (!playing && !unavailable) toggleMusic();
     }
@@ -1437,7 +1508,198 @@
       if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
       if (event.key === 'm' || event.key === 'M') { event.preventDefault(); toggleMusic(); }
     });
+    // 給 Slide 13 真實聲音使用：查詢／暫停／恢復背景音樂
+    window.deckMusic = {
+      isPlaying: () => playing,
+      pause: () => { if (playing) toggleMusic(); },
+      resume: () => { if (!playing && !unavailable) toggleMusic(); }
+    };
     if (!document.documentElement.classList.contains('wc-mode')) autoStart();
+  })();
+
+  // ===== Slide 13：敘利亞真實聲音（自訂播放條、背景音樂避讓、防誤觸換頁） =====
+  (() => {
+    const modal = document.getElementById('voice-modal');
+    const trigger = document.getElementById('voice-trigger');
+    if (!modal || !trigger) return;
+    const voice = document.getElementById('voice-audio');
+    const playBtn = document.getElementById('voice-play');
+    const replayBtn = document.getElementById('voice-replay');
+    const closeBtn = document.getElementById('voice-close');
+    const bar = document.getElementById('voice-progress');
+    const fill = document.getElementById('voice-fill');
+    const knob = document.getElementById('voice-knob');
+    const timeText = document.getElementById('voice-time');
+    const status = document.getElementById('voice-status');
+    const slide13 = document.getElementById('slide-13');
+    let isOpen = false, dragging = false, ducked = false, bgmWasPlaying = false, failed = false;
+
+    const fmt = sec => {
+      if (!isFinite(sec) || sec < 0) return '--:--';
+      const total = Math.floor(sec);
+      return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+    };
+    const duration = () => (isFinite(voice.duration) && voice.duration > 0 ? voice.duration : 0);
+    function render(time = voice.currentTime) {
+      const d = duration();
+      const pct = d ? Math.min(100, Math.max(0, time / d * 100)) : 0;
+      fill.style.width = `${pct}%`;
+      knob.style.left = `${pct}%`;
+      timeText.textContent = `${fmt(time)} / ${d ? fmt(d) : '--:--'}`;
+      bar.setAttribute('aria-valuemax', String(Math.round(d)));
+      bar.setAttribute('aria-valuenow', String(Math.round(time)));
+      bar.setAttribute('aria-valuetext', fmt(time));
+    }
+    function setStatus(text, isError = false) {
+      status.textContent = text;
+      status.classList.toggle('is-error', isError);
+    }
+
+    // 背景音樂避讓：錄音開始時記住狀態並暫停；錄音停下時依原狀態恢復（原本沒開就維持關閉）
+    function duckMusic() {
+      if (ducked || !window.deckMusic) return;
+      ducked = true;
+      bgmWasPlaying = window.deckMusic.isPlaying();
+      if (bgmWasPlaying) window.deckMusic.pause();
+    }
+    function restoreMusic() {
+      if (!ducked) return;
+      ducked = false;
+      if (bgmWasPlaying && window.deckMusic && !window.deckMusic.isPlaying()) window.deckMusic.resume();
+      bgmWasPlaying = false;
+    }
+
+    async function play() {
+      if (failed) return;
+      if (voice.ended) voice.currentTime = 0;
+      duckMusic(); // 先避讓，避免兩段聲音重疊
+      try {
+        await voice.play();
+        setStatus('');
+      } catch (error) {
+        if (voice.error || (error && error.name === 'NotSupportedError')) markFailed();
+        else setStatus('按下播放鍵開始聆聽'); // 被瀏覽器阻擋自動播放：安全退回手動播放
+        restoreMusic();
+      }
+    }
+    function pause() { voice.pause(); }
+    function toggle() { if (voice.paused) play(); else pause(); }
+    function stop() {
+      voice.pause();
+      try { voice.currentTime = 0; } catch (_) { /* 尚未載入 */ }
+      render(0);
+      restoreMusic();
+    }
+    function markFailed() {
+      failed = true;
+      modal.classList.remove('is-playing');
+      setStatus('找不到 audio.m4a，請確認檔案與 index.html 放在同一層資料夾（檔名需全小寫）', true);
+      restoreMusic();
+    }
+
+    voice.addEventListener('play', () => { duckMusic(); modal.classList.add('is-playing'); playBtn.setAttribute('aria-label', '暫停錄音（空白鍵）'); });
+    voice.addEventListener('pause', () => { modal.classList.remove('is-playing'); playBtn.setAttribute('aria-label', '播放錄音（空白鍵）'); if (!dragging) restoreMusic(); });
+    voice.addEventListener('ended', () => { render(duration()); restoreMusic(); });
+    voice.addEventListener('timeupdate', () => { if (!dragging) render(); });
+    voice.addEventListener('loadedmetadata', () => render());
+    voice.addEventListener('durationchange', () => render());
+    voice.addEventListener('error', markFailed, true);
+    voice.querySelector('source').addEventListener('error', markFailed);
+
+    // 進度條：點擊跳轉、拖曳、方向鍵微調（僅在進度條取得焦點時）
+    function timeFromEvent(event) {
+      const rect = bar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      return ratio * duration();
+    }
+    let resumeAfterDrag = false;
+    bar.addEventListener('pointerdown', event => {
+      if (!duration()) return;
+      event.preventDefault();
+      dragging = true;
+      resumeAfterDrag = !voice.paused;
+      bar.classList.add('is-dragging');
+      bar.setPointerCapture(event.pointerId);
+      render(timeFromEvent(event));
+    });
+    bar.addEventListener('pointermove', event => { if (dragging) render(timeFromEvent(event)); });
+    const endDrag = event => {
+      if (!dragging) return;
+      dragging = false;
+      bar.classList.remove('is-dragging');
+      voice.currentTime = timeFromEvent(event);
+      render();
+      if (resumeAfterDrag && voice.paused) play();
+    };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', () => { dragging = false; bar.classList.remove('is-dragging'); render(); });
+
+    function open() {
+      if (isOpen) return;
+      isOpen = true;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      failed = false;
+      setStatus('');
+      if (voice.error || voice.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) voice.load();
+      render(0);
+      playBtn.focus({preventScroll:true});
+      play(); // 開啟即嘗試播放；被阻擋則等講者手動按下
+    }
+    function close() {
+      if (!isOpen) return;
+      isOpen = false;
+      stop();
+      modal.classList.remove('is-open', 'is-playing');
+      modal.setAttribute('aria-hidden', 'true');
+      if (!slide13.hidden) trigger.focus({preventScroll:true});
+    }
+
+    trigger.addEventListener('click', event => { event.stopPropagation(); open(); });
+    closeBtn.addEventListener('click', close);
+    playBtn.addEventListener('click', toggle);
+    replayBtn.addEventListener('click', () => { voice.currentTime = 0; render(0); play(); });
+    modal.addEventListener('click', event => { if (event.target === modal) close(); }); // 點暗色遮罩關閉
+    // 視窗內的觸控不觸發簡報的左右滑動換頁
+    ['touchstart', 'touchend'].forEach(type => modal.addEventListener(type, event => event.stopPropagation(), {passive:true}));
+
+    // 鍵盤：視窗開啟時攔截所有換頁鍵（捕獲階段，早於簡報的換頁處理）
+    window.addEventListener('keydown', event => {
+      if (!isOpen) return;
+      const key = event.key;
+      if (key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); close(); return; }
+      if (event.code === 'Space' || key === ' ') {
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (!event.repeat) toggle();
+        return;
+      }
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', 'Enter'].includes(key)) {
+        // 只有進度條取得焦點時，左右鍵用來倒轉／快轉 5 秒；Enter 保留給按鈕原生行為
+        if (key === 'Enter' && event.target.closest('button')) { event.stopImmediatePropagation(); return; }
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (event.target === bar && duration() && (key === 'ArrowLeft' || key === 'ArrowRight')) {
+          voice.currentTime = Math.min(duration(), Math.max(0, voice.currentTime + (key === 'ArrowRight' ? 5 : -5)));
+          render();
+        }
+        return;
+      }
+      if (key === 'Tab') { // 焦點留在視窗內
+        const items = [...modal.querySelectorAll('button,[tabindex="0"]')];
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        else if (!modal.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+      }
+    }, true);
+    // 空白鍵在按鈕上的原生「放開即點擊」也要攔下，避免播放／暫停被觸發兩次
+    window.addEventListener('keyup', event => {
+      if (isOpen && (event.code === 'Space' || event.key === ' ')) { event.preventDefault(); event.stopImmediatePropagation(); }
+    }, true);
+
+    // 離開 Slide 13（圓點、網址 #slide-N 等任何方式）時，關閉視窗並停止錄音
+    new MutationObserver(() => { if (slide13.hidden) { close(); stop(); } }).observe(slide13, { attributes:true, attributeFilter:['hidden'] });
+    // 切到其他分頁／縮小視窗時暫停錄音
+    document.addEventListener('visibilitychange', () => { if (document.hidden && !voice.paused) pause(); });
   })();
 
   // ===== 即時互動文字雲（Slide 2 簡報端＋ ?mode=wordcloud 聽眾端） =====
